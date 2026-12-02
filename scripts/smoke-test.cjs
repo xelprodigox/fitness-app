@@ -88,7 +88,7 @@ async function accent(page) {
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('button:has-text("Backup sichern")')]);
   const backupPath = path.join(shotDir || require('os').tmpdir(), download.suggestedFilename());
   await download.saveAs(backupPath);
-  check('Backup-Datei heruntergeladen', /^fitness-backup-\d{4}-\d{2}-\d{2}\.zip$/.test(download.suggestedFilename()), download.suggestedFilename());
+  check('Backup-Datei heruntergeladen', /^keepgoing-backup-\d{4}-\d{2}-\d{2}\.zip$/.test(download.suggestedFilename()), download.suggestedFilename());
   await page.waitForSelector('text=Letztes Backup am');
   check('„Letztes Backup am …“ wird angezeigt', true);
   await shot('04-backup');

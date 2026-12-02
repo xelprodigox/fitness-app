@@ -1,4 +1,4 @@
-# Fitness-App (Arbeitstitel)
+# Keep.Going
 
 Fitness-App als PWA fürs iPhone: Training live mitschreiben, individueller Trainingsplan aus einem
 belegten Regelwerk, Check-ins mit Fotos, Motivation und Level-System. Kern der App: **dranbleiben**.

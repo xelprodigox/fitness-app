@@ -1,14 +1,19 @@
 /**
- * Zentrale App-Einstellungen.
- * Der App-Name ist noch ein Arbeitstitel – hier an einer Stelle änderbar.
+ * Zentrale App-Einstellungen. Der App-Name wird von hier aus überall eingesetzt
+ * (auch in index.html über %APP_NAME% / %APP_SHORT_NAME%).
  */
-export const APP_NAME = 'Fitness-App';
-export const APP_SHORT_NAME = 'Fitness';
+export const APP_NAME = 'Keep.Going';
+export const APP_SHORT_NAME = 'Keep.Going';
 export const APP_DESCRIPTION =
   'Training live mitschreiben, Plan, Check-ins und Fortschritt. Alle Daten bleiben auf deinem Gerät.';
 
-/** Kennung in Backup-Dateien, damit nur passende Dateien importiert werden. */
+/**
+ * Kennung in Backup-Dateien, damit nur passende Dateien importiert werden.
+ * Bleibt bewusst 'fitness-app' (alter Arbeitstitel), damit ältere Backups weiter funktionieren.
+ */
 export const BACKUP_APP_ID = 'fitness-app';
+/** Anfang des Dateinamens von Backups. */
+export const BACKUP_FILE_PREFIX = 'keepgoing-backup';
 
 /** Die drei Akzentfarben zur Auswahl. `ink` ist die Textfarbe auf der Akzentfläche. */
 export const ACCENTS = {

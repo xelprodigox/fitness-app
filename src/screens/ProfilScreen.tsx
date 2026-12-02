@@ -7,7 +7,7 @@ import { useApp } from '../hooks/useApp';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Upcoming } from '../components/Upcoming';
 import { formatDate } from '../lib/dates';
-import { formatBytes, getStorageStatus, type StorageStatus } from '../lib/storage';
+import { formatBytes, getStorageStatus, requestPersistentStorage, type StorageStatus } from '../lib/storage';
 import { isStandalone } from '../lib/platform';
 
 export function ProfilScreen() {
@@ -21,6 +21,11 @@ export function ProfilScreen() {
   }, []);
 
   const chooseAccent = (accent: AccentId) => void db.settings.update(profileId, { accent });
+
+  const askPersist = async () => {
+    await requestPersistentStorage();
+    setStorage(await getStorageStatus());
+  };
 
   const resetAll = async () => {
     setResetting(true);
@@ -105,10 +110,18 @@ export function ProfilScreen() {
           </div>
         </div>
         {storage?.persisted === false && (
-          <p className="section-text" style={{ marginTop: 'var(--space-3)' }}>
-            Der Browser hat dauerhaften Speicher noch nicht zugesagt. Das ist im Safari-Tab normal. Nutze die App vom
-            Home-Bildschirm und mach regelmäßig ein Backup.
-          </p>
+          <>
+            <p className="section-text" style={{ marginTop: 'var(--space-3)' }}>
+              Deine Daten sind trotzdem gespeichert. „Nicht bestätigt“ heißt nur: Wird der Speicher deines iPhones
+              extrem knapp, dürfte das System sie löschen. Safari entscheidet selbst, wann es zusagt. Am ehesten klappt
+              es in der App vom Home-Bildschirm. Dein echter Schutz sind regelmäßige Backups.
+            </p>
+            <div className="btn-row">
+              <button className="btn btn-secondary" onClick={() => void askPersist()}>
+                Erneut anfragen
+              </button>
+            </div>
+          </>
         )}
       </section>
 

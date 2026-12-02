@@ -73,6 +73,6 @@ describe('Backup', () => {
   });
 
   it('erzeugt Dateinamen mit Datum', () => {
-    expect(backupFileName(new Date(2026, 11, 2).getTime())).toBe('fitness-backup-2026-12-02.zip');
+    expect(backupFileName(new Date(2026, 11, 2).getTime())).toBe('keepgoing-backup-2026-12-02.zip');
   });
 });

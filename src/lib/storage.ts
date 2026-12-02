@@ -20,6 +20,16 @@ export async function requestPersistentStorage(): Promise<boolean | null> {
   }
 }
 
+/**
+ * Manche Browser (Safari) entscheiden über dauerhaften Speicher nach eigenen Regeln, z. B. ob die App
+ * vom Home-Bildschirm läuft oder ob schon getippt wurde. Deshalb fragen wir zusätzlich einmal
+ * beim ersten Tipp in der App erneut nach.
+ */
+export function requestPersistentStorageOnFirstTap(): void {
+  const onTap = () => void requestPersistentStorage();
+  window.addEventListener('pointerdown', onTap, { once: true, capture: true });
+}
+
 export async function getStorageStatus(): Promise<StorageStatus> {
   const status: StorageStatus = { persisted: null, usageBytes: null, quotaBytes: null };
   try {

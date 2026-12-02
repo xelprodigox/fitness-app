@@ -1,6 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate';
 import type Dexie from 'dexie';
-import { BACKUP_APP_ID } from '../config/app';
+import { BACKUP_APP_ID, BACKUP_FILE_PREFIX } from '../config/app';
 
 /*
  * Backup = eine ZIP-Datei mit
@@ -194,9 +194,9 @@ export async function restoreBackup(database: Dexie, backup: ParsedBackup): Prom
   });
 }
 
-/** Dateiname wie "fitness-backup-2026-12-02.zip". */
+/** Dateiname wie "keepgoing-backup-2026-12-02.zip". */
 export function backupFileName(now = Date.now()): string {
   const d = new Date(now);
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `fitness-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.zip`;
+  return `${BACKUP_FILE_PREFIX}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.zip`;
 }

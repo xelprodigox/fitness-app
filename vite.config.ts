@@ -33,6 +33,15 @@ const CSP = [
   "form-action 'none'",
 ].join('; ');
 
+/** Setzt den App-Namen aus src/config/app.ts in index.html ein. */
+function appName(): Plugin {
+  return {
+    name: 'inject-app-name',
+    transformIndexHtml: (html) =>
+      html.replaceAll('%APP_SHORT_NAME%', APP_SHORT_NAME).replaceAll('%APP_NAME%', APP_NAME),
+  };
+}
+
 function contentSecurityPolicy(): Plugin {
   return {
     name: 'inject-csp',
@@ -52,6 +61,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    appName(),
     contentSecurityPolicy(),
     VitePWA({
       // "prompt": Eine neue Version wird erst nach Tipp auf "Aktualisieren" aktiv,

@@ -1,4 +1,4 @@
-# Anleitung
+# Anleitung für Keep.Going
 
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
 Sie wird nach jeder Bauphase ergänzt.
@@ -44,7 +44,7 @@ Danach passiert alles automatisch: Jede neue Version, die ich speichere, ist nac
 1. Öffne die Adresse **https://xelprodigox.github.io/fitness-app/** in **Safari**.
 2. Tippe auf das **Teilen-Symbol** (Quadrat mit Pfeil nach oben). Siehst du es nicht, tippe zuerst auf **„•••“**.
 3. Wähle **„Zum Home-Bildschirm“**.
-4. Falls ein Schalter **„Als Web-App öffnen“** erscheint: eingeschaltet lassen. Dann **„Hinzufügen“**.
+4. Falls ein Schalter **„Als Web-App öffnen“** erscheint: eingeschaltet lassen. Den Namen kannst du hier ändern (z. B. „Keep.Going“). Dann **„Hinzufügen“**.
 
 Die Bezeichnungen können je nach iOS-Version leicht abweichen.
 
@@ -113,7 +113,7 @@ Das geht nur mit einem Backup wieder rückgängig.
 |---|---|
 | Die Adresse zeigt „404“ | Die Veröffentlichung ist noch nicht eingeschaltet oder läuft noch. Siehe „Einmalig“ oben, 2 Minuten warten. |
 | Meine Daten sind weg | Öffnest du die App über das Home-Bildschirm-Symbol? Der Safari-Tab hat einen eigenen Speicher. Sonst: Backup wiederherstellen. |
-| „Dauerhafter Speicher: Nicht bestätigt“ | Im Safari-Tab normal. In der Home-Bildschirm-App sollte „Aktiv“ stehen. Regelmäßig Backups machen. |
+| „Dauerhafter Speicher: Nicht bestätigt“ | Deine Daten sind trotzdem gespeichert. Safari entscheidet selbst, ob es dauerhaften Speicher zusagt; ohne Zusage dürfte iOS die Daten nur bei extrem knappem Speicher löschen. Öffne die App vom Home-Bildschirm und tippe im Profil auf „Erneut anfragen“. Wichtigster Schutz: regelmäßige Backups. |
 | Backup-Datei lässt sich nicht öffnen | Nur ZIP-Dateien aus dieser App funktionieren. Die App sagt dir, was nicht stimmt. Deine Daten bleiben dabei unverändert. |
 
 ---
