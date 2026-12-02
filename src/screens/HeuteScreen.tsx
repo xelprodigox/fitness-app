@@ -1,6 +1,8 @@
+import { Link } from 'react-router';
 import { BackupReminder } from '../components/BackupReminder';
 import { InstallHint } from '../components/InstallHint';
 import { formatDate, formatWeekday } from '../lib/dates';
+import { ActiveWorkoutBanner } from '../training/ui';
 
 export function HeuteScreen() {
   const now = Date.now();
@@ -12,6 +14,7 @@ export function HeuteScreen() {
         {formatWeekday(now)}, {formatDate(now)}
       </p>
 
+      <ActiveWorkoutBanner />
       <InstallHint />
       <BackupReminder />
 
@@ -27,6 +30,11 @@ export function HeuteScreen() {
           Sobald dein Plan steht, siehst du hier deine nächste Einheit, mit einem großen Knopf zum Starten.
         </p>
         <p className="soon">Kommt in Phase 4</p>
+        <div className="btn-row">
+          <Link to="/training" className="btn btn-secondary">
+            Training starten oder eintragen
+          </Link>
+        </div>
       </section>
 
       <section className="section" aria-labelledby="level-title">

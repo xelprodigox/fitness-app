@@ -25,7 +25,7 @@ describe('Backup', () => {
     await source.settings.update(profileId, { accent: 'rot', lastBackupAt: 5000 });
 
     const { bytes, manifest } = await createBackup(source, '0.1.0', 9999);
-    expect(manifest.counts).toEqual({ meta: 2, profiles: 1, settings: 1 });
+    expect(manifest.counts).toEqual({ meta: 2, profiles: 1, settings: 1, workouts: 0, exercises: 0, intervalTemplates: 0 });
     expect(manifest.exportedAt).toBe(9999);
 
     // In eine andere Datenbank mit anderem Inhalt importieren -> wird komplett ersetzt.
@@ -70,6 +70,22 @@ describe('Backup', () => {
     expect(() => readBackup(newer, database)).toThrow(/neueren Version/);
 
     expect(await database.profiles.count()).toBe(1);
+  });
+
+  it('spielt alte Backups (Version 1, ohne Trainingsdaten) ein', async () => {
+    const profile = { id: 'p1', createdAt: 1, onboardedAt: 2 };
+    const old = zipSync({
+      'manifest.json': strToU8(JSON.stringify({ app: 'fitness-app', formatVersion: 1, dbVersion: 1, exportedAt: 3 })),
+      'data/meta.json': strToU8(JSON.stringify([{ key: 'activeProfileId', value: 'p1' }])),
+      'data/profiles.json': strToU8(JSON.stringify([profile])),
+      'data/settings.json': strToU8(JSON.stringify([{ profileId: 'p1', accent: 'orange', backupReminderDays: 28 }])),
+    });
+    const database = new FitnessDB(freshName());
+    await ensureProfile(database);
+    await database.workouts.add({ id: 'w', profileId: 'x', type: 'lauf', status: 'fertig', source: 'live', startedAt: 1, updatedAt: 1, exerciseIds: [] });
+    await restoreBackup(database, readBackup(old, database));
+    expect(await database.profiles.toArray()).toEqual([profile]);
+    expect(await database.workouts.count()).toBe(0);
   });
 
   it('erzeugt Dateinamen mit Datum', () => {

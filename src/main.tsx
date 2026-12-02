@@ -4,6 +4,7 @@ import App from './App';
 import { applyCachedAccent } from './lib/accent';
 import { requestPersistentStorage, requestPersistentStorageOnFirstTap } from './lib/storage';
 import './styles/app.css';
+import './styles/training.css';
 
 // Gemerkte Akzentfarbe sofort setzen (vor dem ersten Bild).
 applyCachedAccent();

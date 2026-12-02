@@ -9,6 +9,7 @@ import { Upcoming } from '../components/Upcoming';
 import { formatDate } from '../lib/dates';
 import { formatBytes, getStorageStatus, requestPersistentStorage, type StorageStatus } from '../lib/storage';
 import { isStandalone } from '../lib/platform';
+import { setSoundEnabled, sounds, unlockAudio } from '../lib/sound';
 import { profileData } from '../db/db';
 import { SECTIONS } from '../profile/sections';
 
@@ -24,6 +25,13 @@ export function ProfilScreen() {
   }, []);
 
   const chooseAccent = (accent: AccentId) => void db.settings.update(profileId, { accent });
+
+  const chooseSound = (on: boolean) => {
+    unlockAudio();
+    setSoundEnabled(on);
+    void db.settings.update(profileId, { soundOff: !on });
+    if (on) sounds.restDone();
+  };
 
   const askPersist = async () => {
     await requestPersistentStorage();
@@ -87,6 +95,37 @@ export function ProfilScreen() {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="sound-title">
+        <h2 id="sound-title" className="section-title">
+          Töne im Training
+        </h2>
+        <p className="section-text">
+          Ein Ton am Ende der Pause und bei jedem Wechsel im Intervall-Timer. Töne gibt es nur, solange die App offen ist. Ist dein
+          iPhone lautlos gestellt, hörst du sie eventuell nicht.
+        </p>
+        <div className="segments" role="radiogroup" aria-label="Töne im Training">
+          <button type="button" role="radio" className="segment" aria-checked={!settings.soundOff} onClick={() => chooseSound(true)}>
+            An
+          </button>
+          <button type="button" role="radio" className="segment" aria-checked={!!settings.soundOff} onClick={() => chooseSound(false)}>
+            Aus
+          </button>
+        </div>
+        <div className="btn-row">
+          <button
+            type="button"
+            className="btn btn-quiet"
+            disabled={!!settings.soundOff}
+            onClick={() => {
+              unlockAudio();
+              sounds.restDone();
+            }}
+          >
+            Ton testen
+          </button>
         </div>
       </section>
 

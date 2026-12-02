@@ -159,7 +159,8 @@ export function readBackup(bytes: Uint8Array, database: Dexie): ParsedBackup {
       'Dieses Backup stammt aus einer neueren Version der App. Aktualisiere zuerst die App und versuch es dann noch einmal.',
     );
   }
-  // Ältere Backups (kleinere dbVersion) würden hier später umgewandelt (Migration). Bisher gibt es nur Version 1.
+  // Ältere Backups (kleinere dbVersion): Tabellen, die es damals noch nicht gab, bleiben einfach leer.
+  // (Version 1 -> 2 hat nur neue Tabellen hinzugefügt, nichts umgebaut.)
 
   const tables: Record<string, unknown[]> = {};
   for (const table of database.tables) {

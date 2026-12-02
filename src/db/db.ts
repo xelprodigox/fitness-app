@@ -1,6 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { AccentId } from '../config/app';
 import { emptyProfileData, type ProfileData } from '../profile/model';
+import type { IntervalTemplate, Workout } from '../training/model';
+import type { CustomExercise } from '../training/exercises';
 
 /*
  * Lokale Datenbank (IndexedDB im Browser, über Dexie.js).
@@ -49,6 +51,8 @@ export interface Settings {
   backupSnoozedUntil?: number;
   /** Hinweis "Zum Home-Bildschirm hinzufügen" ausgeblendet. */
   installHintDismissed?: boolean;
+  /** Töne im Training (Pausenende, Intervallwechsel). Fehlt = an. */
+  soundOff?: boolean;
 }
 
 /** Allgemeine App-Werte, die keinem Profil gehören (z. B. welches Profil aktiv ist). */
@@ -66,6 +70,9 @@ export class FitnessDB extends Dexie {
   meta!: EntityTable<MetaEntry, 'key'>;
   profiles!: EntityTable<Profile, 'id'>;
   settings!: EntityTable<Settings, 'profileId'>;
+  workouts!: EntityTable<Workout, 'id'>;
+  exercises!: EntityTable<CustomExercise, 'id'>;
+  intervalTemplates!: EntityTable<IntervalTemplate, 'id'>;
 
   constructor(name = 'fitness-app') {
     super(name);
@@ -74,6 +81,14 @@ export class FitnessDB extends Dexie {
       meta: 'key',
       profiles: 'id',
       settings: 'profileId',
+    });
+    // Version 2 (Phase 3): Trainingseinheiten, eigene Übungen, eigene Intervall-Vorlagen.
+    // Indizes: nach Profil + Startzeit (Verlauf), nach Profil + Status (laufende Einheit),
+    // nach Übung (wann zuletzt gemacht, Bestleistungen).
+    this.version(2).stores({
+      workouts: 'id, [profileId+startedAt], [profileId+status], *exerciseIds',
+      exercises: 'id, profileId',
+      intervalTemplates: 'id, profileId',
     });
   }
 }

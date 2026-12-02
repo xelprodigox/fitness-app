@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createHashRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router';
+import { createHashRouter, Navigate, Outlet, RouterProvider, useLocation, useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Profile, type Settings } from './db/db';
 import { ensureProfile, getFirstStart } from './db/init';
 import { AppProvider } from './hooks/useApp';
 import { applyAccent } from './lib/accent';
+import { setSoundEnabled } from './lib/sound';
+import { useApp } from './hooks/useApp';
+import { getActiveWorkout } from './training/repo';
+import { STALE_AFTER_MS } from './training/ui';
 import { TabBar } from './components/TabBar';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { HeuteScreen } from './screens/HeuteScreen';
@@ -15,6 +19,10 @@ import { ProfilScreen } from './screens/ProfilScreen';
 import { BackupScreen } from './screens/BackupScreen';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { ProfilEditScreen } from './screens/ProfilEditScreen';
+import { LiveScreen } from './screens/training/LiveScreen';
+import { IntervalSetup } from './screens/training/IntervalSetup';
+import { LogEditScreen, LogNewScreen } from './screens/training/WorkoutForm';
+import { WorkoutDetail } from './screens/training/WorkoutDetail';
 
 /*
  * Navigation über den Teil nach dem "#" in der Adresse (z. B. …/#/profil).
@@ -27,6 +35,12 @@ const router = createHashRouter([
       { index: true, element: <Navigate to="/heute" replace /> },
       { path: 'heute', element: <HeuteScreen /> },
       { path: 'training', element: <TrainingScreen /> },
+      { path: 'training/live/:id', element: <LiveScreen /> },
+      { path: 'training/intervall', element: <IntervalSetup /> },
+      { path: 'training/nachtragen/:type', element: <LogNewScreen /> },
+      { path: 'training/einheit/:id', element: <WorkoutDetail /> },
+      { path: 'training/einheit/:id/bearbeiten', element: <LogEditScreen /> },
+      { path: 'training/einheit/:id/saetze', element: <LiveScreen /> },
       { path: 'fortschritt', element: <FortschrittScreen /> },
       { path: 'checkin', element: <CheckinScreen /> },
       { path: 'profil', element: <ProfilScreen /> },
@@ -39,6 +53,8 @@ const router = createHashRouter([
 
 function Layout() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { profileId } = useApp();
   // Beim Wechsel des Bereichs nach oben scrollen.
   // (Geschweifte Klammern wichtig: neuere Browser geben bei scrollTo ein Promise zurück,
   // und React erlaubt als Rückgabe eines Effects nur eine Aufräum-Funktion.)
@@ -46,11 +62,28 @@ function Layout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // Beim Öffnen der App: Läuft noch eine Einheit (z. B. weil iOS die App im Hintergrund beendet hat),
+  // direkt dorthin zurück. Nur einmal pro Start und nur, wenn die App auf der Startseite öffnet.
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (resumed.current) return;
+    resumed.current = true;
+    if (pathname !== '/heute' && pathname !== '/') return;
+    void getActiveWorkout(db, profileId).then((active) => {
+      if (active && Date.now() - active.startedAt < STALE_AFTER_MS) navigate(`/training/live/${active.id}`);
+    });
+    // Nur beim ersten Anzeigen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Während einer Live-Einheit keine Leiste unten: mehr Platz, keine versehentlichen Tipper.
+  const focus = pathname.startsWith('/training/live/');
+
   return (
-    <div className="app">
+    <div className={focus ? 'app app--focus' : 'app'}>
       <UpdatePrompt />
       <Outlet />
-      <TabBar />
+      {!focus && <TabBar />}
     </div>
   );
 }
@@ -90,6 +123,10 @@ export default function App() {
   useEffect(() => {
     if (current) applyAccent(current.settings.accent);
   }, [current?.settings.accent]);
+
+  useEffect(() => {
+    setSoundEnabled(!current?.settings.soundOff);
+  }, [current?.settings.soundOff]);
 
   if (error) {
     return (

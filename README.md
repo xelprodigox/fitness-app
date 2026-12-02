@@ -43,10 +43,18 @@ src/
   profile/model.ts     Profil-Angaben (Typen, Auswahl-Optionen, Bereiche)
   profile/validate.ts  Prüfung der Eingaben
   profile/sections.tsx Abschnitte: Formular + Prüfung + Kurzfassung (Einrichtung und Profil nutzen dieselben)
-  lib/                 Hilfsfunktionen (Datum, Speicher, Teilen, Erinnerungen, Plattform)
-  components/          Leiste unten, Hinweise, Dialog
+  training/model.ts    Trainingseinheiten (Gym, Laufen, Intervalle, Padel, Fußball, andere) – Typen und Texte
+  training/exercises.ts Übungsbibliothek (deutsch, Muskelgruppe, Gerät, Hinweise, belastete Gelenke)
+  training/records.ts  Bestleistungen (Gewicht, geschätztes 1RM nach Epley, Wiederholungen, Zeit)
+  training/intervals.ts Intervall-Timer: Abschnitte, Aufholen nach dem Schließen, Vorlagen
+  training/repo.ts     Einheiten lesen/speichern, „Letztes Mal“, eigene Übungen und Vorlagen
+  training/ui.tsx      Gemeinsame Bausteine (Skala 1–10, Min./Sek.-Feld, „Läuft gerade“, Kopfzeile)
+  lib/                 Hilfsfunktionen (Datum, Zeit, Töne, Speicher, Teilen, Erinnerungen, Plattform)
+  hooks/               App-Zustand, Uhr für Timer, Bildschirm anlassen (Wake Lock)
+  components/          Leiste unten, Hinweise, Dialog, Formular-Bausteine
   screens/             Einrichtung, Heute, Training, Fortschritt, Check-in, Profil (+ Bearbeiten), Backup
-  styles/              Design-Grundwerte (tokens.css) und Stile (app.css)
+  screens/training/    Gym (live + bearbeiten), Übungsauswahl, Laufen, Intervalle, Nachtragen, Übersicht
+  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css)
 scripts/               Symbole erzeugen, Klick-Test
 ```
 
@@ -56,6 +64,10 @@ scripts/               Symbole erzeugen, Klick-Test
 - IDs: `crypto.randomUUID()`. Zeitpunkte: Millisekunden (`Date.now()`), Kalendertage: `'JJJJ-MM-TT'`.
 - Schema-Änderungen nur über neue `db.version(n)`; bestehende Versionen nie ändern.
 - Das Backup nimmt automatisch alle Tabellen mit; Blobs werden als eigene Dateien in die ZIP gelegt.
+- Laufende Einheiten werden bei jeder Änderung gespeichert. Timer rechnen nur mit Zeitpunkten
+  (`endsAt`, `runningSince`, `phaseStartedAt`), damit sie das Schließen der App überstehen.
+
+Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene).
 
 ## Phasen
 
@@ -64,7 +76,7 @@ scripts/               Symbole erzeugen, Klick-Test
 | 0 | Vorbereitung | fertig |
 | 1 | Grundgerüst, Design, Datenbank, Backup, Hosting | fertig |
 | 2 | Onboarding & Profil | fertig |
-| 3 | Live-Tracking (Gym, Laufen, Intervalle, Padel, Fußball) | offen |
+| 3 | Live-Tracking (Gym, Laufen, Intervalle, Padel, Fußball) | fertig |
 | 4 | Trainingsplan + `QUELLEN.md` | offen |
 | 5 | Check-ins & Fotos | offen |
 | 6 | Motivation & Level | offen |

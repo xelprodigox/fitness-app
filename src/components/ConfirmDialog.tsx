@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 interface Props {
   open: boolean;
   title: string;
   children: ReactNode;
   confirmLabel: string;
+  /** Beschriftung des Abbrechen-Knopfs. */
+  cancelLabel?: string;
   /** Gefährliche Aktion: roter Knopf. */
   danger?: boolean;
   /** Wenn gesetzt, muss genau dieses Wort eingetippt werden, bevor der Knopf aktiv wird. */
@@ -15,9 +17,10 @@ interface Props {
 }
 
 /** Bestätigungs-Fenster (nutzt das eingebaute <dialog> des Browsers). */
-export function ConfirmDialog({ open, title, children, confirmLabel, danger, requireText, busy, onConfirm, onCancel }: Props) {
+export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel = 'Abbrechen', danger, requireText, busy, onConfirm, onCancel }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [typed, setTyped] = useState('');
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -35,13 +38,13 @@ export function ConfirmDialog({ open, title, children, confirmLabel, danger, req
     <dialog
       ref={ref}
       className="dialog"
-      aria-labelledby="dialog-title"
+      aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault();
         if (!busy) onCancel();
       }}
     >
-      <h2 id="dialog-title" className="dialog-title">
+      <h2 id={titleId} className="dialog-title">
         {title}
       </h2>
       {children}
@@ -62,7 +65,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, danger, req
       )}
       <div className="btn-row">
         <button className="btn btn-secondary btn-block" onClick={onCancel} disabled={busy}>
-          Abbrechen
+          {cancelLabel}
         </button>
         <button className={`btn btn-block ${danger ? 'btn-danger' : 'btn-primary'}`} onClick={onConfirm} disabled={blocked}>
           {busy ? 'Einen Moment …' : confirmLabel}
