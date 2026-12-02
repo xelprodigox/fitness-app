@@ -9,9 +9,12 @@ import { Upcoming } from '../components/Upcoming';
 import { formatDate } from '../lib/dates';
 import { formatBytes, getStorageStatus, requestPersistentStorage, type StorageStatus } from '../lib/storage';
 import { isStandalone } from '../lib/platform';
+import { profileData } from '../db/db';
+import { SECTIONS } from '../profile/sections';
 
 export function ProfilScreen() {
-  const { profileId, settings, reloadProfile } = useApp();
+  const { profileId, profile, settings, reloadProfile } = useApp();
+  const data = profileData(profile);
   const [storage, setStorage] = useState<StorageStatus | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -44,7 +47,24 @@ export function ProfilScreen() {
     <main className="screen">
       <h1 className="screen-title">Profil</h1>
 
-      <section aria-labelledby="accent-title">
+      <section aria-labelledby="about-title">
+        <h2 id="about-title" className="section-title">
+          Deine Angaben
+        </h2>
+        <div className="rows">
+          {SECTIONS.map((s) => (
+            <Link key={s.id} to={`/profil/${s.id}`} className="row">
+              <span className="row-label">
+                {s.title}
+                <span className="row-sub">{s.summary(data)}</span>
+              </span>
+              <ChevronRight className="row-chevron" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="accent-title">
         <h2 id="accent-title" className="section-title">
           Akzentfarbe
         </h2>
@@ -131,7 +151,6 @@ export function ProfilScreen() {
         </h2>
         <Upcoming
           items={[
-            { phase: 2, text: 'Deine Grunddaten, Ziele, dein „Warum“, dein Staunen-Moment, fixe Termine' },
             { phase: 5, text: 'Check-in-Rhythmus einstellen' },
             { phase: 6, text: 'Eigene Motivationssätze hinzufügen oder ausblenden' },
           ]}
@@ -143,7 +162,8 @@ export function ProfilScreen() {
           Neu anfangen
         </h2>
         <p className="section-text">
-          Löscht alle Daten auf diesem Gerät. Das lässt sich nur mit einem Backup rückgängig machen.
+          Löscht alle Daten auf diesem Gerät und startet die Einrichtung neu. Das lässt sich nur mit einem Backup
+          rückgängig machen.
         </p>
         <div className="btn-row">
           <button className="btn btn-danger" onClick={() => setConfirmReset(true)}>

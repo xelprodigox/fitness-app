@@ -3,8 +3,9 @@
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
 Sie wird nach jeder Bauphase ergänzt.
 
-**Stand:** Phase 1 (Grundgerüst). Die fünf Bereiche sind da. Funktionen gibt es bisher nur im Profil:
-Akzentfarbe, Backup, Wiederherstellen, Daten löschen.
+**Stand:** Phase 2 (Einrichtung und Profil). Beim ersten Start führt dich die App durch die Einrichtung.
+Danach kannst du im Profil alles ändern, die Akzentfarbe wählen und Backups machen.
+Training, Plan, Check-ins und Motivation kommen in den nächsten Phasen.
 
 ---
 
@@ -56,6 +57,29 @@ Die Bezeichnungen können je nach iOS-Version leicht abweichen.
 
 ---
 
+## Einrichtung beim ersten Start
+
+Beim ersten Öffnen stellt dir die App ein paar Fragen (etwa drei Minuten):
+
+1. **Über dich:** Alter, Geschlecht (optional), Größe, Gewicht, Trainingserfahrung
+2. **Ziele:** eins oder mehrere. Bei mehreren wählst du dein **Hauptziel**.
+3. **Training:** Einheiten pro Woche, Dauer, Orte, passende Tage (optional)
+4. **Feste Termine:** z. B. Padel am Dienstag (optional)
+5. **Einschränkungen:** Beschwerden oder Verletzungen (optional)
+6. **Dein Warum:** warum du das machst (optional, aber wichtig)
+7. **Staunen-Moment:** ein Tag, an dem dich andere sehen, mit Datum (optional)
+8. **Startmaße:** Bauch, Brust, Oberarm, Oberschenkel, Hüfte (optional)
+
+Schließt du die App mittendrin, geht es beim nächsten Öffnen an derselben Stelle weiter.
+
+**Neues iPhone?** Auf dem ersten Bildschirm gibt es „Backup wiederherstellen“. Dann musst du nichts neu eingeben.
+
+## Angaben ändern
+
+**Profil → Deine Angaben** → den Bereich antippen (z. B. „Training“) → ändern → **„Speichern“**.
+
+---
+
 ## Backup machen
 
 Ein Backup ist eine Datei (ZIP) mit allen deinen Daten und Fotos.
@@ -103,7 +127,7 @@ Manchmal braucht es zwei Anläufe.
 ## Alles auf Anfang
 
 **Profil → Alle Daten löschen.** Zur Sicherheit musst du LÖSCHEN eintippen.
-Das geht nur mit einem Backup wieder rückgängig.
+Danach startet die Einrichtung neu. Das geht nur mit einem Backup wieder rückgängig.
 
 ---
 

@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { Settings } from '../db/db';
+import type { Profile, Settings } from '../db/db';
 
 /*
  * Gemeinsame App-Daten für alle Bildschirme: welches Profil aktiv ist und seine Einstellungen.
@@ -8,6 +8,7 @@ import type { Settings } from '../db/db';
 
 export interface AppState {
   profileId: string;
+  profile: Profile;
   settings: Settings;
   firstStartAt: number;
   /** Nach Import oder Löschen aufrufen: stellt sicher, dass ein Profil existiert, und lädt neu. */

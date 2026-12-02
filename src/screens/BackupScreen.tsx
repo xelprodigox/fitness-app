@@ -1,18 +1,10 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { ChevronLeft } from 'lucide-react';
 import { db } from '../db/db';
 import { useApp } from '../hooks/useApp';
-import { ConfirmDialog } from '../components/ConfirmDialog';
-import {
-  BackupError,
-  backupFileName,
-  createBackup,
-  readBackup,
-  restoreBackup,
-  type BackupManifest,
-  type ParsedBackup,
-} from '../db/backup';
+import { RestoreBackup, describeContent } from '../components/RestoreBackup';
+import { backupFileName, createBackup, type BackupManifest } from '../db/backup';
 import { formatDate } from '../lib/dates';
 import { deliverFile } from '../lib/share';
 import { formatBytes } from '../lib/storage';
@@ -24,19 +16,6 @@ const REMINDER_OPTIONS = [
   { days: 56, label: '8 Wochen' },
 ];
 
-const timeFmt = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' });
-
-/** Text nach "mit …": "14 Einträgen und 3 Fotos". Interne Tabellen (meta) zählen nicht mit. */
-function describeContent(manifest: BackupManifest): string {
-  const entries = Object.entries(manifest.counts)
-    .filter(([table]) => table !== 'meta')
-    .reduce((sum, [, n]) => sum + n, 0);
-  const files = manifest.fileCount;
-  const entryText = `${entries} ${entries === 1 ? 'Eintrag' : 'Einträgen'}`;
-  if (files === 0) return `${entryText}, ohne Fotos`;
-  return `${entryText} und ${files} ${files === 1 ? 'Foto' : 'Fotos'}`;
-}
-
 type ExportState =
   | { step: 'idle' }
   | { step: 'preparing' }
@@ -44,13 +23,8 @@ type ExportState =
   | { step: 'done'; message: string };
 
 export function BackupScreen() {
-  const { profileId, settings, reloadProfile } = useApp();
+  const { profileId, settings } = useApp();
   const [exportState, setExportState] = useState<ExportState>({ step: 'idle' });
-  const [importError, setImportError] = useState<string | null>(null);
-  const [importDone, setImportDone] = useState<string | null>(null);
-  const [pending, setPending] = useState<ParsedBackup | null>(null);
-  const [restoring, setRestoring] = useState(false);
-  const fileInput = useRef<HTMLInputElement>(null);
 
   // Schritt 1: Datei erstellen. (Getrennt vom Sichern, weil das iPhone das Teilen-Menü
   // nur direkt nach einem Tipp öffnet – nicht nach längerer Vorbereitung.)
@@ -81,36 +55,6 @@ export function BackupScreen() {
           ? 'Gesichert. Schau am besten kurz in der Dateien-App nach, ob die Datei angekommen ist.'
           : 'Die Datei wurde heruntergeladen.',
     });
-  };
-
-  const pickFile = async (file: File | undefined) => {
-    setImportError(null);
-    setImportDone(null);
-    if (!file) return;
-    try {
-      const parsed = readBackup(new Uint8Array(await file.arrayBuffer()), db);
-      setPending(parsed);
-    } catch (err) {
-      setImportError(err instanceof BackupError ? err.message : 'Die Datei konnte nicht gelesen werden.');
-    } finally {
-      if (fileInput.current) fileInput.current.value = '';
-    }
-  };
-
-  const restore = async () => {
-    if (!pending) return;
-    setRestoring(true);
-    try {
-      await restoreBackup(db, pending);
-      await reloadProfile();
-      setImportDone(`Wiederhergestellt: Backup vom ${formatDate(pending.manifest.exportedAt)}.`);
-    } catch (err) {
-      console.error(err);
-      setImportError('Wiederherstellen hat nicht geklappt. Deine bisherigen Daten sind unverändert.');
-    } finally {
-      setRestoring(false);
-      setPending(null);
-    }
   };
 
   return (
@@ -197,48 +141,9 @@ export function BackupScreen() {
         <p className="section-text">
           Wähle eine Backup-Datei aus. Bevor etwas passiert, siehst du, von wann sie ist.
         </p>
-        {importError && (
-          <div className="status status--error" role="alert">
-            {importError}
-          </div>
-        )}
-        {importDone && (
-          <div className="status" role="status">
-            {importDone}
-          </div>
-        )}
-        <div className="btn-row">
-          <button className="btn btn-secondary btn-block" onClick={() => fileInput.current?.click()}>
-            Backup-Datei auswählen
-          </button>
-        </div>
-        <input
-          ref={fileInput}
-          type="file"
-          accept=".zip,application/zip"
-          hidden
-          onChange={(e) => void pickFile(e.target.files?.[0])}
-        />
+        <RestoreBackup />
       </section>
 
-      <ConfirmDialog
-        open={pending !== null}
-        title="Backup wiederherstellen?"
-        confirmLabel="Wiederherstellen"
-        busy={restoring}
-        onConfirm={() => void restore()}
-        onCancel={() => setPending(null)}
-      >
-        {pending && (
-          <>
-            <p className="dialog-text">
-              Backup vom {formatDate(pending.manifest.exportedAt)} um {timeFmt.format(pending.manifest.exportedAt)} Uhr
-              mit {describeContent(pending.manifest)}.
-            </p>
-            <p className="dialog-text">Alle aktuellen Daten auf diesem Gerät werden dabei ersetzt.</p>
-          </>
-        )}
-      </ConfirmDialog>
     </main>
   );
 }

@@ -17,3 +17,28 @@ describe('Datum', () => {
     expect(isoWeek(new Date(2026, 0, 1))).toBe(1);
   });
 });
+
+import { daysUntil, describeCountdown, formatDayKey, parseDayKey, toDayKey } from './dates';
+
+describe('Kalendertage', () => {
+  it('wandelt zwischen Datum und Text um', () => {
+    expect(toDayKey(new Date(2026, 11, 2, 23, 59))).toBe('2026-12-02');
+    expect(formatDayKey('2027-07-15')).toBe('15.07.2027');
+    expect(parseDayKey('2027-02-30')).toBeNull();
+    expect(parseDayKey('quatsch')).toBeNull();
+  });
+  it('zählt Tage bis zu einem Datum, auch über die Zeitumstellung', () => {
+    const now = new Date(2026, 11, 2, 18, 0);
+    expect(daysUntil('2026-12-02', now)).toBe(0);
+    expect(daysUntil('2026-12-03', now)).toBe(1);
+    expect(daysUntil('2026-12-01', now)).toBe(-1);
+    expect(daysUntil('2027-07-15', now)).toBe(225);
+  });
+  it('beschreibt den Countdown', () => {
+    expect(describeCountdown(0)).toBe('heute');
+    expect(describeCountdown(5)).toBe('noch 5 Tage');
+    expect(describeCountdown(14)).toBe('noch 2 Wochen');
+    expect(describeCountdown(225)).toBe('noch 32 Wochen und 1 Tag');
+    expect(describeCountdown(-3)).toBe('vorbei');
+  });
+});

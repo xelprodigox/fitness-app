@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { AccentId } from '../config/app';
+import { emptyProfileData, type ProfileData } from '../profile/model';
 
 /*
  * Lokale Datenbank (IndexedDB im Browser, über Dexie.js).
@@ -16,11 +17,24 @@ import type { AccentId } from '../config/app';
  * bestehende Versionen nie ändern.
  */
 
-/** Ein Profil = eine Person. Aktuell gibt es genau eins. */
-export interface Profile {
+/**
+ * Ein Profil = eine Person. Aktuell gibt es genau eins.
+ * Die Angaben aus der Einrichtung (ProfileData) liegen direkt im Profil.
+ */
+export interface Profile extends Partial<ProfileData> {
   id: string;
   createdAt: number;
   name?: string;
+  /** Zeitpunkt, an dem die Einrichtung abgeschlossen wurde. Fehlt = Einrichtung zeigen. */
+  onboardedAt?: number;
+}
+
+/** Profil-Angaben vollständig (fehlende Felder mit Standardwerten). */
+export function profileData(profile: Profile | undefined): ProfileData {
+  const base = emptyProfileData();
+  if (!profile) return base;
+  const { id: _id, createdAt: _c, name: _n, onboardedAt: _o, ...data } = profile;
+  return { ...base, ...data, start: { ...base.start, ...data.start } };
 }
 
 /** Einstellungen pro Profil. */
@@ -45,6 +59,8 @@ export interface MetaEntry {
 
 export const META_ACTIVE_PROFILE = 'activeProfileId';
 export const META_FIRST_START = 'firstStartAt';
+/** Zwischenstand der Einrichtung, falls die App mittendrin geschlossen wird. */
+export const META_ONBOARDING_DRAFT = 'onboardingDraft';
 
 export class FitnessDB extends Dexie {
   meta!: EntityTable<MetaEntry, 'key'>;

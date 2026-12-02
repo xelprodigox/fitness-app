@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createHashRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, type Settings } from './db/db';
+import { db, type Profile, type Settings } from './db/db';
 import { ensureProfile, getFirstStart } from './db/init';
 import { AppProvider } from './hooks/useApp';
 import { applyAccent } from './lib/accent';
@@ -13,6 +13,8 @@ import { FortschrittScreen } from './screens/FortschrittScreen';
 import { CheckinScreen } from './screens/CheckinScreen';
 import { ProfilScreen } from './screens/ProfilScreen';
 import { BackupScreen } from './screens/BackupScreen';
+import { OnboardingScreen } from './screens/OnboardingScreen';
+import { ProfilEditScreen } from './screens/ProfilEditScreen';
 
 /*
  * Navigation über den Teil nach dem "#" in der Adresse (z. B. …/#/profil).
@@ -29,6 +31,7 @@ const router = createHashRouter([
       { path: 'checkin', element: <CheckinScreen /> },
       { path: 'profil', element: <ProfilScreen /> },
       { path: 'profil/backup', element: <BackupScreen /> },
+      { path: 'profil/:section', element: <ProfilEditScreen /> },
       { path: '*', element: <Navigate to="/heute" replace /> },
     ],
   },
@@ -71,20 +74,22 @@ export default function App() {
     });
   }, [reloadProfile]);
 
-  const settings = useLiveQuery(
-    () => (boot ? db.settings.get(boot.profileId) : undefined),
-    [boot?.profileId],
-  );
+  // Profil und Einstellungen "live": Jede Änderung in der Datenbank aktualisiert die Anzeige.
+  const loaded = useLiveQuery(async () => {
+    if (!boot) return undefined;
+    const [settings, profile] = await Promise.all([db.settings.get(boot.profileId), db.profiles.get(boot.profileId)]);
+    return settings && profile ? { settings, profile } : undefined;
+  }, [boot?.profileId]);
 
-  // Letzte bekannte Einstellungen behalten, solange nach Import/Löschen neu geladen wird –
+  // Letzten vollständigen Stand behalten, solange nach Import/Löschen neu geladen wird –
   // so bleibt der aktuelle Bildschirm stehen statt kurz zu verschwinden.
-  const lastSettings = useRef<Settings | undefined>(undefined);
-  if (settings) lastSettings.current = settings;
-  const current = settings ?? lastSettings.current;
+  const last = useRef<{ settings: Settings; profile: Profile } | undefined>(undefined);
+  if (loaded) last.current = loaded;
+  const current = loaded ?? last.current;
 
   useEffect(() => {
-    if (current) applyAccent(current.accent);
-  }, [current?.accent]);
+    if (current) applyAccent(current.settings.accent);
+  }, [current?.settings.accent]);
 
   if (error) {
     return (
@@ -99,8 +104,9 @@ export default function App() {
   if (!boot || !current) return null;
 
   return (
-    <AppProvider value={{ ...boot, settings: current, reloadProfile }}>
-      <RouterProvider router={router} />
+    <AppProvider value={{ ...boot, settings: current.settings, profile: current.profile, reloadProfile }}>
+      {/* Ohne abgeschlossene Einrichtung zuerst die Einrichtung zeigen. */}
+      {current.profile.onboardedAt ? <RouterProvider router={router} /> : <OnboardingScreen />}
     </AppProvider>
   );
 }

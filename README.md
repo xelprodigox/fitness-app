@@ -40,9 +40,12 @@ src/
   db/db.ts             Datenbank-Schema (Dexie) + Regeln für die Datenstruktur
   db/init.ts           Profil/Einstellungen beim Start sicherstellen
   db/backup.ts         Backup: Export/Import aller Tabellen inkl. Blobs (Fotos)
+  profile/model.ts     Profil-Angaben (Typen, Auswahl-Optionen, Bereiche)
+  profile/validate.ts  Prüfung der Eingaben
+  profile/sections.tsx Abschnitte: Formular + Prüfung + Kurzfassung (Einrichtung und Profil nutzen dieselben)
   lib/                 Hilfsfunktionen (Datum, Speicher, Teilen, Erinnerungen, Plattform)
   components/          Leiste unten, Hinweise, Dialog
-  screens/             Heute, Training, Fortschritt, Check-in, Profil, Backup
+  screens/             Einrichtung, Heute, Training, Fortschritt, Check-in, Profil (+ Bearbeiten), Backup
   styles/              Design-Grundwerte (tokens.css) und Stile (app.css)
 scripts/               Symbole erzeugen, Klick-Test
 ```
@@ -60,7 +63,7 @@ scripts/               Symbole erzeugen, Klick-Test
 |---|---|---|
 | 0 | Vorbereitung | fertig |
 | 1 | Grundgerüst, Design, Datenbank, Backup, Hosting | fertig |
-| 2 | Onboarding & Profil | offen |
+| 2 | Onboarding & Profil | fertig |
 | 3 | Live-Tracking (Gym, Laufen, Intervalle, Padel, Fußball) | offen |
 | 4 | Trainingsplan + `QUELLEN.md` | offen |
 | 5 | Check-ins & Fotos | offen |
