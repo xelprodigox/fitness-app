@@ -1,0 +1,164 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
+import { Check, ChevronRight } from 'lucide-react';
+import { ACCENTS, APP_NAME, type AccentId } from '../config/app';
+import { db } from '../db/db';
+import { useApp } from '../hooks/useApp';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+import { Upcoming } from '../components/Upcoming';
+import { formatDate } from '../lib/dates';
+import { formatBytes, getStorageStatus, type StorageStatus } from '../lib/storage';
+import { isStandalone } from '../lib/platform';
+
+export function ProfilScreen() {
+  const { profileId, settings, reloadProfile } = useApp();
+  const [storage, setStorage] = useState<StorageStatus | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
+
+  useEffect(() => {
+    void getStorageStatus().then(setStorage);
+  }, []);
+
+  const chooseAccent = (accent: AccentId) => void db.settings.update(profileId, { accent });
+
+  const resetAll = async () => {
+    setResetting(true);
+    try {
+      await db.transaction('rw', db.tables, async () => {
+        for (const table of db.tables) await table.clear();
+      });
+      await reloadProfile();
+    } finally {
+      setResetting(false);
+      setConfirmReset(false);
+    }
+  };
+
+  return (
+    <main className="screen">
+      <h1 className="screen-title">Profil</h1>
+
+      <section aria-labelledby="accent-title">
+        <h2 id="accent-title" className="section-title">
+          Akzentfarbe
+        </h2>
+        <p className="section-text">Such dir aus, welche Farbe dich anspringt. Du kannst sie jederzeit wechseln.</p>
+        <div className="swatches" role="radiogroup" aria-labelledby="accent-title">
+          {(Object.keys(ACCENTS) as AccentId[]).map((id) => {
+            const selected = settings.accent === id;
+            return (
+              <button
+                key={id}
+                className="swatch"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => chooseAccent(id)}
+              >
+                <span className="swatch-chip" style={{ background: ACCENTS[id].color }} aria-hidden="true">
+                  {selected && <Check size={24} strokeWidth={3} />}
+                </span>
+                <span className="swatch-name">{ACCENTS[id].label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="data-title">
+        <h2 id="data-title" className="section-title">
+          Deine Daten
+        </h2>
+        <p className="section-text">
+          Alles, was du einträgst, bleibt auf diesem Gerät. Es gibt keinen Server und kein Konto.
+        </p>
+        <div className="rows">
+          <Link to="/profil/backup" className="row">
+            <span className="row-label">
+              Backup und Wiederherstellen
+              <span className="row-sub">
+                {settings.lastBackupAt
+                  ? `Letztes Backup am ${formatDate(settings.lastBackupAt)}`
+                  : 'Noch kein Backup gemacht'}
+              </span>
+            </span>
+            <ChevronRight className="row-chevron" aria-hidden="true" />
+          </Link>
+          <div className="row">
+            <span className="row-label">
+              Dauerhafter Speicher
+              <span className="row-sub">Der Browser löscht die Daten nicht von selbst.</span>
+            </span>
+            <span className="row-value">
+              {storage === null ? '…' : storage.persisted === true ? 'Aktiv' : storage.persisted === false ? 'Nicht bestätigt' : 'Unbekannt'}
+            </span>
+          </div>
+          <div className="row">
+            <span className="row-label">Belegter Speicher</span>
+            <span className="row-value num">
+              {storage?.usageBytes != null ? formatBytes(storage.usageBytes) : '…'}
+            </span>
+          </div>
+          <div className="row">
+            <span className="row-label">Läuft als App vom Home-Bildschirm</span>
+            <span className="row-value">{isStandalone() ? 'Ja' : 'Nein, im Browser'}</span>
+          </div>
+        </div>
+        {storage?.persisted === false && (
+          <p className="section-text" style={{ marginTop: 'var(--space-3)' }}>
+            Der Browser hat dauerhaften Speicher noch nicht zugesagt. Das ist im Safari-Tab normal. Nutze die App vom
+            Home-Bildschirm und mach regelmäßig ein Backup.
+          </p>
+        )}
+      </section>
+
+      <section className="section" aria-labelledby="soon-title">
+        <h2 id="soon-title" className="section-title">
+          Was hier noch hinkommt
+        </h2>
+        <Upcoming
+          items={[
+            { phase: 2, text: 'Deine Grunddaten, Ziele, dein „Warum“, dein Staunen-Moment, fixe Termine' },
+            { phase: 5, text: 'Check-in-Rhythmus einstellen' },
+            { phase: 6, text: 'Eigene Motivationssätze hinzufügen oder ausblenden' },
+          ]}
+        />
+      </section>
+
+      <section className="section" aria-labelledby="danger-title">
+        <h2 id="danger-title" className="section-title">
+          Neu anfangen
+        </h2>
+        <p className="section-text">
+          Löscht alle Daten auf diesem Gerät. Das lässt sich nur mit einem Backup rückgängig machen.
+        </p>
+        <div className="btn-row">
+          <button className="btn btn-danger" onClick={() => setConfirmReset(true)}>
+            Alle Daten löschen
+          </button>
+        </div>
+      </section>
+
+      <p className="legal">
+        {APP_NAME} {__APP_VERSION__}. Diese App ist keine medizinische Beratung. Bei Schmerzen, Verletzungen oder
+        Vorerkrankungen sprich vor dem Training mit einem Arzt oder Physiotherapeuten.
+      </p>
+
+      <ConfirmDialog
+        open={confirmReset}
+        title="Alle Daten löschen?"
+        confirmLabel="Endgültig löschen"
+        danger
+        requireText="LÖSCHEN"
+        busy={resetting}
+        onConfirm={() => void resetAll()}
+        onCancel={() => setConfirmReset(false)}
+      >
+        <p className="dialog-text">
+          Alle Trainings, Check-ins, Fotos und Einstellungen auf diesem Gerät werden gelöscht.
+        </p>
+        <p className="dialog-text">Tippe zur Bestätigung LÖSCHEN ein.</p>
+      </ConfirmDialog>
+    </main>
+  );
+}

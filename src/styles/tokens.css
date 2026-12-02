@@ -1,0 +1,67 @@
+/*
+ * Design-Grundwerte.
+ * Idee: Gym-Boden statt Glanz – fast schwarzer Gummiboden, kreideweiße Schrift,
+ * EINE kräftige Akzentfarbe (wählbar). Die Schrift trägt den Charakter:
+ * Archivo in schmaler, schwerer Form für Zahlen und Überschriften, normal breit für Text.
+ */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Farben */
+  --bg: #0f1011;          /* Gummiboden */
+  --surface: #17191b;     /* Fläche für Bedienelemente */
+  --raised: #212427;      /* erhöhte Fläche, gedrückt */
+  --line: #2d3135;        /* Trennlinien, Ränder */
+  --chalk: #eef0ea;       /* Haupttext, kreideweiß */
+  --muted: #979da0;       /* Nebentext */
+  --faint: #62686c;       /* sehr zurückhaltend, z. B. inaktive Tabs */
+  --warn: #ffc94d;        /* Hinweise (Backup fällig) */
+  --danger: #ff6b6b;      /* nur für Löschen */
+
+  /* Akzent – wird von der App je nach Einstellung überschrieben */
+  --accent: #b8f53a;
+  --accent-ink: #0f1011;
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+
+  /* Schrift */
+  --font: 'Archivo', system-ui, -apple-system, sans-serif;
+  --stretch-display: 68%;
+  --stretch-label: 85%;
+
+  /* Typo-Skala (Verhältnis ca. 1,25) */
+  --fs-small: 0.875rem;   /* 14 */
+  --fs-body: 1rem;        /* 16 */
+  --fs-lead: 1.25rem;     /* 20 */
+  --fs-h2: 1.75rem;       /* 28 */
+  --fs-h1: 2.75rem;       /* 44 */
+  --fs-hero: clamp(2.6rem, 11.5vw, 3.6rem);
+
+  /* Abstände */
+  --gutter: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Bedienelemente: groß genug für verschwitzte Finger */
+  --tap: 56px;
+  --radius-control: 14px;
+  --radius-panel: 18px;
+
+  --tabbar-height: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
