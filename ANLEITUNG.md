@@ -30,9 +30,10 @@ Das musst du nur ein einziges Mal machen, damit die App unter der Adresse oben e
 2. Tippe oben auf **„Settings“** (Zahnrad). Am iPhone steckt es eventuell im Menü „…“.
 3. Links (am iPhone im Menü) auf **„Pages“**.
 4. Bei **„Build and deployment“** → **„Source“** die Option **„GitHub Actions“** wählen.
-5. Oben auf **„Actions“** tippen. Dort siehst du den Eintrag „Online stellen“.
-   - Hat er ein rotes ✗, tippe ihn an und dann auf **„Re-run all jobs“** (bzw. „Re-run jobs“).
-   - Nach 1–2 Minuten erscheint ein grüner Haken ✓. Dann ist die App online.
+5. Oben auf **„Actions“** tippen, dann links (am iPhone im Menü) auf **„Online stellen“**.
+6. Rechts auf **„Run workflow“** und im kleinen Fenster noch einmal auf den grünen Knopf **„Run workflow“**.
+7. Nach 1–2 Minuten erscheint ein grüner Haken ✓. Dann ist die App online.
+   - Siehst du ein rotes ✗: antippen, dann **„Re-run all jobs“**. Hilft das nicht, schick mir einen Screenshot.
 
 Danach passiert alles automatisch: Jede neue Version, die ich speichere, ist nach 1–2 Minuten online.
 
