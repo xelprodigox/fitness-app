@@ -181,6 +181,17 @@ export const EXERCISES: Exercise[] = [
     hint: 'Aus dem Hang die Schulterblätter nach unten ziehen, dann Brust zur Stange. Kontrolliert ablassen. Zu schwer? Gummiband oder Maschine mit Unterstützung.',
   },
   {
+    id: 'australian-rows',
+    name: 'Rudern unter der Stange (Körpergewicht)',
+    muscle: 'ruecken',
+    secondary: ['bizeps'],
+    equipment: 'koerper',
+    compound: true,
+    unit: 'wdh',
+    stresses: ['ellbogen', 'schulter'],
+    hint: 'Unter eine hüfthohe Stange (z. B. Reck im Park) legen, Körper gerade wie ein Brett. Brust zur Stange ziehen, kurz halten, langsam ablassen. Je flacher du liegst, desto schwerer.',
+  },
+  {
     id: 'latzug',
     name: 'Latzug',
     muscle: 'ruecken',
@@ -315,6 +326,17 @@ export const EXERCISES: Exercise[] = [
     hint: 'Sitz so einstellen, dass die Griffe auf Schulterhöhe sind. Nach oben drücken, langsam zurück.',
   },
   {
+    id: 'pike-liegestuetze',
+    name: 'Pike-Liegestütze (Schultern)',
+    muscle: 'schultern',
+    secondary: ['trizeps'],
+    equipment: 'koerper',
+    compound: true,
+    unit: 'wdh',
+    stresses: ['schulter', 'handgelenk', 'nacken'],
+    hint: 'Aus dem Liegestütz den Po hoch schieben, sodass dein Körper ein umgedrehtes V bildet. Kopf zwischen den Händen Richtung Boden senken und wieder hochdrücken.',
+  },
+  {
     id: 'seitheben',
     name: 'Seitheben (Kurzhanteln)',
     muscle: 'schultern',
@@ -445,6 +467,17 @@ export const EXERCISES: Exercise[] = [
     hint: 'Kurzhantel oder Kettlebell vor der Brust halten. Tief in die Hocke, Oberkörper aufrecht, Ellbogen zwischen die Knie. Gut zum Lernen der Kniebeuge.',
   },
   {
+    id: 'kniebeuge-koerper',
+    name: 'Kniebeuge ohne Gewicht',
+    muscle: 'beine_vorne',
+    secondary: ['po'],
+    equipment: 'koerper',
+    compound: true,
+    unit: 'wdh',
+    stresses: ['knie', 'huefte'],
+    hint: 'Füße etwa schulterbreit, Arme nach vorne. Hüfte nach hinten unten, als ob du dich auf einen Stuhl setzt. Knie zeigen in Richtung Zehen, Fersen bleiben am Boden.',
+  },
+  {
     id: 'beinpresse',
     name: 'Beinpresse',
     muscle: 'beine_vorne',
@@ -465,6 +498,17 @@ export const EXERCISES: Exercise[] = [
     unit: 'wdh',
     stresses: ['knie', 'huefte'],
     hint: 'Großer Schritt nach vorne, hinteres Knie fast bis zum Boden senken, Oberkörper aufrecht. Zurückdrücken. Werte gelten pro Bein.',
+  },
+  {
+    id: 'ausfallschritte-koerper',
+    name: 'Ausfallschritte ohne Gewicht',
+    muscle: 'beine_vorne',
+    secondary: ['po'],
+    equipment: 'koerper',
+    compound: true,
+    unit: 'wdh',
+    stresses: ['knie', 'huefte'],
+    hint: 'Großer Schritt nach vorne, hinteres Knie fast bis zum Boden senken, Oberkörper aufrecht. Über das vordere Bein zurückdrücken. Wiederholungen pro Bein.',
   },
   {
     id: 'bulgarische-kniebeuge',
@@ -518,6 +562,17 @@ export const EXERCISES: Exercise[] = [
     unit: 'wdh',
     stresses: ['huefte', 'unterer_ruecken'],
     hint: 'Oberer Rücken an der Bank, Stange (mit Polster) auf der Hüfte. Hüfte hochdrücken, bis der Körper von Knie bis Schulter gerade ist, Po fest anspannen. Kein Hohlkreuz.',
+  },
+  {
+    id: 'beckenheben',
+    name: 'Beckenheben (Glute Bridge)',
+    muscle: 'po',
+    secondary: ['beine_hinten'],
+    equipment: 'koerper',
+    compound: true,
+    unit: 'wdh',
+    stresses: ['huefte'],
+    hint: 'Auf den Rücken legen, Füße aufgestellt. Becken hochdrücken, bis Knie, Hüfte und Schultern eine Linie bilden, oben den Po fest anspannen. Schwerer: einbeinig.',
   },
   {
     id: 'kettlebell-swing',
@@ -632,6 +687,11 @@ export function findExercise(id: string, custom: Exercise[] = []): Exercise {
       hint: '',
     }
   );
+}
+
+/** Gibt es die Übung (Bibliothek oder eigene)? */
+export function hasExercise(id: string, custom: Exercise[] = []): boolean {
+  return BY_ID.has(id) || custom.some((e) => e.id === id);
 }
 
 /** Vorgeschlagene Pause: Grundübungen 2 Minuten, sonst 1,5 Minuten. Anpassbar. */

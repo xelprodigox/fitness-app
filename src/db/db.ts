@@ -3,6 +3,7 @@ import type { AccentId } from '../config/app';
 import { emptyProfileData, type ProfileData } from '../profile/model';
 import type { IntervalTemplate, Workout } from '../training/model';
 import type { CustomExercise } from '../training/exercises';
+import type { Plan } from '../plan/model';
 
 /*
  * Lokale Datenbank (IndexedDB im Browser, über Dexie.js).
@@ -73,6 +74,7 @@ export class FitnessDB extends Dexie {
   workouts!: EntityTable<Workout, 'id'>;
   exercises!: EntityTable<CustomExercise, 'id'>;
   intervalTemplates!: EntityTable<IntervalTemplate, 'id'>;
+  plans!: EntityTable<Plan, 'id'>;
 
   constructor(name = 'fitness-app') {
     super(name);
@@ -89,6 +91,10 @@ export class FitnessDB extends Dexie {
       workouts: 'id, [profileId+startedAt], [profileId+status], *exerciseIds',
       exercises: 'id, profileId',
       intervalTemplates: 'id, profileId',
+    });
+    // Version 3 (Phase 4): Trainingspläne. Index nach Profil + Status (aktiver Plan).
+    this.version(3).stores({
+      plans: 'id, [profileId+status]',
     });
   }
 }

@@ -1,8 +1,8 @@
-import { Link } from 'react-router';
 import { BackupReminder } from '../components/BackupReminder';
 import { InstallHint } from '../components/InstallHint';
 import { formatDate, formatWeekday } from '../lib/dates';
 import { ActiveWorkoutBanner } from '../training/ui';
+import { NextSession } from './plan/NextSession';
 
 export function HeuteScreen() {
   const now = Date.now();
@@ -22,20 +22,7 @@ export function HeuteScreen() {
       <p className="hero-line">Die anderen sitzen gerade auf der Couch. In 3 Monaten sieht man den Unterschied.</p>
       <p className="hero-note">Beispiel für den Ton. Sätze mit deinen eigenen Zahlen kommen in Phase 6.</p>
 
-      <section className="next-session" aria-labelledby="next-title">
-        <h2 id="next-title" className="section-title">
-          Nächste Einheit
-        </h2>
-        <p className="section-text">
-          Sobald dein Plan steht, siehst du hier deine nächste Einheit, mit einem großen Knopf zum Starten.
-        </p>
-        <p className="soon">Kommt in Phase 4</p>
-        <div className="btn-row">
-          <Link to="/training" className="btn btn-secondary">
-            Training starten oder eintragen
-          </Link>
-        </div>
-      </section>
+      <NextSession />
 
       <section className="section" aria-labelledby="level-title">
         <h2 id="level-title" className="section-title">

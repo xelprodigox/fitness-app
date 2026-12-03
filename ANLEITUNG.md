@@ -3,9 +3,10 @@
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
 Sie wird nach jeder Bauphase ergänzt.
 
-**Stand:** Phase 3 (Training mitschreiben). Beim ersten Start führt dich die App durch die Einrichtung.
-Unter **Training** schreibst du jetzt Gym, Laufen und Intervalle live mit und trägst Padel, Fußball
-und andere Sportarten ein. Plan, Check-ins und Motivation kommen in den nächsten Phasen.
+**Stand:** Phase 4 (Trainingsplan). Beim ersten Start führt dich die App durch die Einrichtung.
+Unter **Training** erstellt dir die App jetzt einen Wochenplan aus deinem Profil – mit Begründung und
+Quelle für jeden Teil. Gym, Laufen und Intervalle schreibst du live mit, Padel, Fußball und andere
+Sportarten trägst du ein. Check-ins, Fotos und Motivation kommen in den nächsten Phasen.
 
 ---
 
@@ -16,6 +17,7 @@ und andere Sportarten ein. Plan, Check-ins und Motivation kommen in den nächste
 | Die App | https://xelprodigox.github.io/fitness-app/ |
 | Der Code (Bauplan der App) | https://github.com/xelprodigox/fitness-app |
 | Deine Daten und Fotos | nur auf deinem iPhone, im Speicher der App |
+| Die Quellen für den Plan | in der App unter Training → Plan → „Alle Quellen“ und in der Datei `QUELLEN.md` im Code |
 
 Der Code ist öffentlich, deine Daten nicht. Die Internetadresse liefert nur die leere App aus.
 Was du einträgst, wird nie verschickt. Eine Sicherheitsregel im Browser verbietet der App sogar,
@@ -80,9 +82,62 @@ Schließt du die App mittendrin, geht es beim nächsten Öffnen an derselben Ste
 
 ---
 
+## Dein Trainingsplan
+
+Den Plan rechnet die App selbst aus festen Regeln aus – ohne KI und ohne Internet.
+Grundlage sind deine Angaben aus dem Profil: Ziel, Erfahrung, Einheiten pro Woche, Zeit pro Einheit,
+Trainingsort, Lieblingstage, feste Termine (Padel, Fußball) und Beschwerden.
+
+**Plan erstellen:** Unten auf **Training** → **„Plan erstellen“**. Fertig.
+
+**Diese Woche:** Oben im Training-Tab siehst du Montag bis Sonntag. Padel und Fußball stehen als
+**„fest“** drin, die App plant drumherum. Erledigte Einheiten bekommen einen Haken.
+Rechts oben steht, in welcher Woche des 6-Wochen-Blocks du bist.
+
+**Eine Einheit ansehen:** Einheit in der Woche antippen. Du siehst jede Übung mit
+**Sätzen × Wiederholungen**, **RIR** (so viele Wiederholungen sollen noch „im Tank“ bleiben) und **Pause**.
+Darunter steht ein **Gewichts-Vorschlag** aus deinem letzten Training, z. B. „Bleib bei 62,5 kg und
+versuch 1 Wiederholung mehr“. Beim ersten Mal wählst du selbst ein Gewicht, lieber etwas zu leicht.
+
+**„Warum?“:** Überall, wo dieser Knopf steht, erklärt die App in 1–3 Sätzen, warum sie es so plant,
+und nennt die Quelle. Steht dort „Faustregel der App“, gibt es dafür keine eigene Studie.
+
+**Übung tauschen:** In der Einheit an der Übung **„Tauschen“** → Alternative für dieselbe Bewegung wählen.
+Wiederholungen und Pause passen sich an. Der Tausch bleibt auch beim nächsten 6-Wochen-Block erhalten.
+
+**Anderer Tag:** In der Einheit ganz unten **„Anderer Tag?“** → Tag wählen. Liegt dort schon eine
+Einheit, tauschen beide die Tage.
+
+**Starten:** In der Einheit **„Einheit starten“** oder auf **Heute** bei **„Nächste Einheit“**.
+Die Übungen stehen dann schon drin, mit Ziel und vorgeschlagenem Gewicht.
+**Wichtig:** Die Wiederholungen sind dort nur als Ziel vorausgefüllt – trag ein, was du wirklich geschafft hast,
+sonst stimmen die nächsten Vorschläge nicht.
+
+**So steigert der Plan das Gewicht:** Schaffst du in allen Sätzen die obere Zahl (z. B. 12), schlägt die App
+beim nächsten Mal mehr Gewicht vor. Schaffst du die untere Zahl nicht, etwas weniger.
+Nach mehr als 2 Wochen Pause startet sie etwas leichter.
+
+**Alle 6 Wochen:** Erscheint oben **„Zeit für ein Update“**. Die App zeigt, wie viele Einheiten du geschafft hast.
+- **„Plan anpassen“**: neuer Block. Warst du regelmäßig da, gibt es etwas mehr Sätze und längere Läufe.
+- **„Erst eine leichtere Woche“**: eine Woche mit weniger Sätzen und mehr Reserve, dann anpassen.
+- **„Später“**: erinnert dich in 3 Tagen wieder.
+
+**Profil geändert?** Dann fragt die App, ob sie den Plan neu erstellen soll. **„Plan behalten“** lässt alles, wie es ist.
+
+**Mehr:** **„Ganzer Plan mit „Warum?““** zeigt den Aufbau, alle Begründungen, die Sätze pro Muskel und Woche,
+**„Diese Woche leichter trainieren“** und **„Plan neu erstellen“**. Unter **„Alle Quellen“** steht jede Studie
+mit Link und dem Hinweis, wie gründlich sie geprüft wurde.
+
+Ohne Plan trainieren geht weiter: Im Training-Tab unter **„Frei trainieren“**.
+
+> Der Plan ist keine medizinische Beratung. Bei Schmerzen oder Vorerkrankungen frag vorher einen Arzt.
+> Tut eine Übung weh: abbrechen und tauschen.
+
+---
+
 ## Training mitschreiben
 
-Unten auf **Training** tippen. Dort startest du eine Einheit oder trägst sie ein.
+Unten auf **Training** tippen. Unter **„Frei trainieren“** startest du eine Einheit ohne Plan oder trägst sie ein.
 
 **Gym (live)**
 1. Kachel **„Gym“** antippen. Die Leiste unten verschwindet, damit du dich nicht vertippst.
@@ -196,6 +251,11 @@ Danach startet die Einrichtung neu. Das geht nur mit einem Backup wieder rückg�
 | Kein Ton am Ende der Pause | Profil → Töne im Training → „Ton testen“. Lautstärke hoch, Lautlos-Schalter bzw. Fokus prüfen. Bei gesperrtem Bildschirm gibt es keinen Ton. |
 | Bildschirm geht während des Trainings aus | Die App bittet iOS, den Bildschirm anzulassen. Klappt das nicht, unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre eine längere Zeit wählen. |
 | Training kann nicht gestartet werden | Es läuft noch eine Einheit (Leiste „Läuft gerade“). Erst beenden oder verwerfen. |
+| Der Plan legt eine Einheit auf einen ungünstigen Tag | In der Einheit „Anderer Tag?“ wählen. In sehr vollen Wochen findet die App nicht immer einen idealen Tag. |
+| Eine Übung tut weh oder passt nicht | Abbrechen, in der Einheit auf „Tauschen“ tippen. Bei anhaltenden Schmerzen zum Arzt. |
+| Kein Gewichts-Vorschlag | Den gibt es erst, wenn du die Übung einmal mit Gewicht gespeichert hast. |
+| Die Vorschläge passen nicht | Im Live-Modus die echten Wiederholungen eintragen, nicht die vorausgefüllten Ziele stehen lassen. |
+| „Woche“ oder Haken stimmen nicht | Die Woche beginnt am Montag. Eine Einheit zählt für den Plan, wenn du sie aus dem Plan startest oder am geplanten Tag die gleiche Sportart einträgst. |
 | Backup-Datei lässt sich nicht öffnen | Nur ZIP-Dateien aus dieser App funktionieren. Die App sagt dir, was nicht stimmt. Deine Daten bleiben dabei unverändert. |
 
 ---

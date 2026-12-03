@@ -346,6 +346,111 @@ function dayInFuture(days) {
   await page.reload();
   check('Einstellung „Töne aus“ bleibt gespeichert', await visible(page, '.segments[aria-label="Töne im Training"] .segment[aria-checked=true]:text-is("Aus")'));
 
+  /* ---------- 4c. Trainingsplan (Phase 4) ---------- */
+  await page.click('.tabbar >> text=Training');
+  check('Plan: ohne Plan erscheint „Plan erstellen“ mit Hinweis', (await visible(page, 'button:has-text("Plan erstellen")')) && (await page.isVisible('.plan-intro .disclaimer')));
+  await shot('30-plan-erstellen', true);
+  await page.click('button:has-text("Plan erstellen")');
+  check('Plan: Wochenansicht mit 7 Tagen', await count(page, '.week-day', 7));
+  check('Plan: Woche 1 von 6', (await page.textContent('.week-meta')).includes('Woche 1 von 6'));
+  check('Plan: feste Termine Padel und Fußball in der Woche', (await page.isVisible('.week-item--fixed:has-text("Padel")')) && (await page.isVisible('.week-item--fixed:has-text("Fußball")')));
+  const plannedCount = await page.locator('.week a.week-item[href*="/training/plan/"]').count();
+  check('Plan: 3 Ganzkörper-Einheiten geplant (Muskelaufbau + Abnehmen, Ausdauer kommt von Padel und Fußball)', plannedCount === 3 && (await page.isVisible('.week-item:has-text("Ganzkörper C")')), String(plannedCount));
+  await shot('31-plan-woche', true);
+
+  // Ganzer Plan
+  await page.click('text=Ganzer Plan mit „Warum?“');
+  check('Plan-Übersicht: Aufteilung Ganzkörper', (await visible(page, 'h1:text-is("Dein Plan")')) && (await page.isVisible('.stats >> text=Ganzkörper')));
+  await page.click('.why-list .why-btn >> nth=0');
+  check('„Warum?“ zeigt Begründung mit Quelle', await visible(page, '.why-panel .why-source'));
+  check('Sätze pro Woche werden gezählt', (await page.locator('.muscle-sets > div').count()) >= 6);
+  await shot('32-plan-uebersicht', true);
+  await page.click('text=Alle Quellen');
+  check('Quellen-Liste mit geprüften Links', (await visible(page, 'h1:text-is("Quellen")')) && (await page.locator('.source').count()) >= 20 && (await page.isVisible('a[href="https://doi.org/10.1136/bjsports-2020-102955"]')));
+  await shot('33-quellen');
+  await page.click('.back-link');
+  await page.click('.plan-row:has-text("Ganzkörper A")');
+
+  // Geplante Einheit
+  check('Einheit: Ganzkörper A mit Übungen', (await visible(page, 'h1:text-is("Ganzkörper A")')) && (await page.locator('.plan-ex').count()) >= 4);
+  check('Einheit: Ziele mit Sätzen, Wiederholungen, Reserve und Pause', /\d × \d+–\d+ Wdh\. · RIR \d–\d · Pause 2:00 Min\./.test(await page.textContent('.plan-target >> nth=0')));
+  check('Einheit: Gewichts-Vorschlag aus dem Verlauf (Bankdrücken)', await visible(page, '.plan-ex:has-text("Bankdrücken (Langhantel)") .plan-suggest:has-text("kg")'));
+  check('Einheit: Warnhinweis bei Knie-Beschwerden', await page.isVisible('.plan-ex .entry-warn:has-text("Knie")'));
+  await page.click('.plan-ex >> nth=0 >> .why-btn:has-text("Warum?")');
+  check('Übung: „Warum?“ erklärt Wiederholungen und Pausen', (await visible(page, '.plan-ex >> nth=0 >> .why-panel')) && (await page.textContent('.plan-ex >> nth=0 >> .why-panel')).includes('Pause'));
+  await shot('34-plan-einheit', true);
+  const firstName = await page.textContent('.plan-ex >> nth=0 >> .entry-name');
+  await page.click('.plan-ex >> nth=0 >> button:has-text("Tauschen")');
+  check('Tauschen: Alternativen für dieselbe Bewegung', (await visible(page, '#swap-title')) && (await page.locator('.picker-item').count()) >= 2);
+  await shot('35-plan-tauschen');
+  const newName = (await page.textContent('.picker-item >> nth=0 >> .picker-name')).trim();
+  await page.click('.picker-item >> nth=0');
+  check('Tauschen: Übung ersetzt', (await visible(page, `.plan-ex >> nth=0 >> h2:text-is("${newName}")`)) && newName !== firstName, `${firstName} -> ${newName}`);
+  await page.click('button:has-text("Anderer Tag?")');
+  await page.click('.day-option:has-text("Donnerstag")');
+  check('Tag ändern', (await visible(page, '.toast:has-text("liegt jetzt am Donnerstag")')) && (await page.textContent('.detail-when')).startsWith('Donnerstag'));
+
+  // Aus dem Plan starten
+  const exCount = await page.locator('.plan-ex').count();
+  await page.click('button:has-text("Einheit starten")');
+  check('Start aus dem Plan: Live-Modus mit allen Übungen', (await visible(page, 'h1:text-is("Ganzkörper A")')) && (await count(page, '.entry', exCount)));
+  check('Live: Ziel aus dem Plan wird angezeigt', await page.isVisible('.entry >> nth=0 >> .entry-target:has-text("Ziel:")'));
+  const benchWeight = await page.inputValue(`${entry(BANK)} input[aria-label="Satz 1: Gewicht in kg"]`);
+  check('Live: Gewicht ist vorgeschlagen', benchWeight !== '', benchWeight);
+  await shot('36-plan-live');
+  await page.click(`${entry(BANK)} button[aria-label="Satz 1 abhaken"]`);
+  await page.click('.live-finish');
+  await page.click('dialog[open] >> button:has-text("Speichern")');
+  check('Gespeichert mit Plan-Namen', await visible(page, 'h1:text-is("Gym · Ganzkörper A")'));
+  await page.click('.back-link');
+  check('Woche: Einheit als erledigt markiert', await visible(page, '.week-item.is-done:has-text("Ganzkörper A")'));
+
+  // Heute: nächste Einheit
+  await page.click('.tabbar >> text=Heute');
+  check('Heute: nächste Einheit mit Start-Knopf', (await visible(page, '.next-label')) && (await page.isVisible('.next-session button:has-text("tarten")')));
+  await shot('37-heute-naechste');
+
+  // Leichtere Woche
+  await page.click('.tabbar >> text=Training');
+  await page.click('text=Ganzer Plan mit „Warum?“');
+  await page.click('button:has-text("Diese Woche leichter trainieren")');
+  check('Leichtere Woche einstellbar', await visible(page, 'button:has-text("Leichtere Woche beenden")'));
+  await page.click('button:has-text("Leichtere Woche beenden")');
+
+  // Profil geändert -> Hinweis
+  await page.click('.tabbar >> text=Profil');
+  await page.click('.row:has-text("Training")');
+  await page.click('button[aria-label="Einheiten pro Woche: mehr"]');
+  await page.click('button:has-text("Speichern")');
+  await page.click('.tabbar >> text=Training');
+  check('Profil geändert: Hinweis „Plan neu erstellen?“', await visible(page, '.notice:has-text("Dein Profil hat sich geändert")'));
+  await page.click('button:has-text("Plan behalten")');
+  check('„Plan behalten“ blendet den Hinweis aus', await page.waitForSelector('.notice:has-text("Dein Profil hat sich geändert")', { state: 'detached', timeout: 3000 }).then(() => true, () => false));
+
+  // Nach 6 Wochen: Anpassung
+  await page.evaluate(async () => {
+    const open = indexedDB.open('fitness-app');
+    const dbi = await new Promise((res, rej) => ((open.onsuccess = () => res(open.result)), (open.onerror = rej)));
+    const tx = dbi.transaction(['plans'], 'readwrite');
+    const store = tx.objectStore('plans');
+    const all = await new Promise((res) => (store.getAll().onsuccess = (e) => res(e.target.result)));
+    const d = new Date(Date.now() - 49 * 864e5);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    for (const p of all) if (p.status === 'aktiv') store.put({ ...p, startDate: key });
+    await new Promise((res) => (tx.oncomplete = res));
+    dbi.close();
+  });
+  await page.reload();
+  check('Nach 6 Wochen: Rückblick mit Regelmäßigkeit', await visible(page, '.notice:has-text("Zeit für ein Update")') && (await page.isVisible('.notice >> text=/von \\d+ geplanten Einheiten/')));
+  await shot('38-plan-anpassen', true);
+  await page.click('button:has-text("Plan anpassen")');
+  check('Plan angepasst: neuer Block, Woche 1', await page.waitForFunction(() => document.querySelector('.week-meta')?.textContent?.includes('Woche 1 von 6'), null, { timeout: 3000 }).then(() => true, () => false));
+  await page.click('text=Ganzer Plan mit „Warum?“');
+  check('Plan-Übersicht zeigt Block 2', await visible(page, '.detail-when:has-text("Block 2")'));
+  await page.click('.back-link');
+  await page.click('.tabbar >> text=Profil');
+
   /* ---------- 5. Backup erstellen ---------- */
   await page.click('text=Backup und Wiederherstellen');
   await page.click('button:has-text("Backup erstellen")');
@@ -412,7 +517,8 @@ function dayInFuture(days) {
   check('Angaben sind zurück', await visible(page, 'text=Hauptziel Muskelaufbau, dazu Abnehmen'));
   check('Farbe ist zurück (Rot)', (await accent(page)) === '#ff4b3e');
   await page.click('.tabbar >> text=Training');
-  check('Trainingsverlauf ist zurück (4 Einheiten)', await count(page, '.history-row', 4));
+  check('Trainingsverlauf ist zurück (5 Einheiten)', await count(page, '.history-row', 5));
+  check('Trainingsplan ist zurück', await visible(page, '.week-meta:has-text("Woche 1 von 6")'));
 
   /* ---------- 10. Keine Fehler ---------- */
   check('Keine Fehler in der Konsole (inkl. Sicherheitsregel)', problems.length === 0, problems.join(' | '));

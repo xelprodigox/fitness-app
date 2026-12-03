@@ -1,0 +1,340 @@
+# Quellen für den Trainingsplan
+
+Stand: Dezember 2026 (Phase 4)
+
+Der Trainingsplan in Keep.Going wird von festen Regeln in der App erstellt – ohne KI und ohne Internet.
+Hier steht zu jeder Regel, worauf sie beruht. Dieselben Erklärungen siehst du in der App hinter den
+**„Warum?“**-Knöpfen.
+
+**Wichtig:** Keep.Going ist keine medizinische Beratung. Bei Schmerzen, Vorerkrankungen oder Unsicherheit
+frag bitte deine Ärztin oder deinen Arzt.
+
+## So sind die Angaben zu lesen
+
+| Zeichen | Bedeutung |
+|---|---|
+| ✅ geprüft | Titel, Zeitschrift und Kernaussage wurden über die Zusammenfassung (Abstract) oder einen Bibliotheks-Eintrag geprüft. |
+| 🟡 teilweise geprüft | Die Veröffentlichung gibt es sicher. Einzelne Details (z. B. Seitenzahlen oder genaue Zahlen) kommen nur aus Pressemitteilungen oder Zusammenfassungen anderer. |
+| ⚪ nicht überprüft | Das Original konnte nicht eingesehen werden. |
+| 🔧 Faustregel der App | Keine Studie dahinter, oder die genaue Zahl ist von der App gewählt. Wird in der App auch so gekennzeichnet. |
+
+Ehrlicher Hinweis: Die Studien wurden über ihre Zusammenfassungen, Bibliotheks-Einträge und Berichte geprüft,
+nicht jede im kompletten Volltext. Autoren stehen nur mit Nachnamen da, damit keine Vornamen erfunden werden.
+„u. a.“ heißt: Es gibt weitere Autoren.
+
+---
+
+## 1. Wie viel Bewegung insgesamt?
+
+**Regel in der App:** Krafttraining an mindestens 2 Tagen pro Woche, dazu Ausdauer. Padel, Fußball und Laufen
+zählen zur Bewegung.
+
+**Erklärung:** Die WHO empfiehlt Erwachsenen (18–64 Jahre) pro Woche 150–300 Minuten moderate oder
+75–150 Minuten intensive Bewegung (oder eine Mischung), dazu muskelkräftigende Übungen für alle großen
+Muskelgruppen an 2 oder mehr Tagen.
+
+- ✅ Bull, Al-Ansari, Biddle u. a. (2020): *World Health Organization 2020 guidelines on physical activity and sedentary behaviour.*
+  British Journal of Sports Medicine 54(24): 1451–1462.
+  https://doi.org/10.1136/bjsports-2020-102955
+  (Die Minutenangaben wurden in der Zusammenfassung geprüft; die „2 Tage Kraft“ über mehrere Quellen, die die Leitlinie zitieren.)
+
+## 2. Aktuelle Gesamt-Empfehlung zum Krafttraining
+
+**Regel in der App:** Alle großen Muskeln mindestens 2-mal pro Woche. Regelmäßigkeit ist wichtiger als der
+„perfekte“ Plan. Sätze müssen nicht bis zum völligen Versagen gehen.
+
+**Erklärung:** Das American College of Sports Medicine (ACSM) hat 2026 ein neues Positionspapier veröffentlicht.
+Es fasst 137 Übersichtsarbeiten zusammen und ersetzt das Papier von 2009. Laut Pressemitteilung ist das
+wichtigste, alle großen Muskelgruppen mindestens 2-mal pro Woche zu trainieren und dranzubleiben. Laut der
+Präsentation des ACSM brachten Training bis zum Muskelversagen und komplizierte Periodisierung für gesunde
+Erwachsene keine verlässlichen Vorteile.
+
+- 🟡 Currier, D’Souza, Fiatarone Singh, Phillips (2026): *ACSM Position Stand: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews.*
+  Medicine & Science in Sports & Exercise 58(4): 851–872.
+  https://doi.org/10.1249/MSS.0000000000003897
+  (Volltext nicht eingesehen. Eine konkrete Satzzahl pro Woche aus diesem Papier wird **nicht** verwendet, weil sie nur in Blogs, nicht in einer geprüften Quelle stand.)
+
+## 3. Wie oft pro Woche? (Aufteilung)
+
+**Regel in der App:**
+- 1 Kraft-Einheit: Ganzkörper (mit Hinweis, dass 2 besser wären)
+- 2–3 Kraft-Einheiten: Ganzkörper A/B/C
+- 4–5 Kraft-Einheiten: Oberkörper / Unterkörper (bei 5 zusätzlich ein Ganzkörper-Tag)
+- 6 Kraft-Einheiten: Drücken / Ziehen / Beine, jeweils 2-mal
+
+**Erklärung:** Zweimal pro Woche pro Muskel war in einer Meta-Analyse besser als einmal. Wenn die Gesamtzahl
+der Sätze gleich ist, hat die genaue Häufigkeit für das Muskelwachstum aber kaum noch einen Einfluss – die
+Aufteilung ist dann vor allem eine Frage, was in deine Woche passt.
+
+- ✅ Schoenfeld, Ogborn, Krieger (2016): *Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis.*
+  Sports Medicine 46(11).
+  https://doi.org/10.1007/s40279-016-0543-8
+- 🟡 Pelland, Remmert, Robinson, Hinson, Zourdos (2025): *The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains.*
+  Sports Medicine.
+  https://doi.org/10.1007/s40279-025-02344-w
+  (Band und Seiten nicht geprüft. Vorabversion: https://sportrxiv.org/index.php/server/preprint/view/460)
+- 🔧 Welche Aufteilung bei welcher Anzahl genau gewählt wird, ist eine Faustregel der App.
+
+## 4. Wie viele Sätze?
+
+**Regel in der App:** Start mit 2–4 Sätzen pro Übung (je nach Erfahrung, Anzahl Einheiten und Zeit).
+Alle 6 Wochen kommt bei regelmäßigem Training (mindestens 75 % der geplanten Einheiten) ein Satz bei den ersten
+beiden Grundübungen dazu, höchstens 2 zusätzliche. In der Plan-Übersicht zählt die App die Sätze pro Muskel und
+Woche: direkt trainiert = 1, nur mithelfend = 0,5.
+
+**Erklärung:** Mehr Sätze pro Muskel und Woche bringen mehr Muskelwachstum – aber jeder zusätzliche Satz bringt
+etwas weniger („abnehmender Zusatznutzen“). Die Zählweise „mithelfend = halb“ stammt aus Pelland u. a. (2025),
+dort beschrieb sie die Daten am besten.
+
+- ✅ Schoenfeld, Ogborn, Krieger (2017): *Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis.*
+  Journal of Sports Sciences 35(11).
+  https://doi.org/10.1080/02640414.2016.1210197
+- 🟡 Pelland u. a. (2025), siehe oben.
+- 🔧 Die genauen Startwerte und die Schwelle „75 %“ sind Faustregeln der App.
+
+## 5. Wie viele Wiederholungen?
+
+**Regel in der App:**
+- Grundübungen: 8–12 Wiederholungen; bei Fortgeschrittenen die ersten beiden Grundübungen 6–10
+- Kleine Übungen (z. B. Bizepscurls): 10–15
+- Körpergewicht: Oberkörper 6–15, Beine 12–20 (ohne Zusatzgewicht braucht es mehr Wiederholungen)
+- Halteübungen (z. B. Unterarmstütz): Anfänger 20–30 Sekunden, sonst 30–45 Sekunden
+
+**Erklärung:** Eine Netzwerk-Meta-Analyse fand: Muskeln wachsen mit leichten, mittleren und schweren Gewichten
+ähnlich gut, wenn die Sätze nah an die Grenze gehen. Für Kraft waren schwere und mittlere Gewichte besser als
+leichte. Das ACSM empfahl 2009 Anfängern Gewichte für 8–12 Wiederholungen.
+
+- ✅ Lopez u. a. (2021): *Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis.*
+  Medicine & Science in Sports & Exercise 53(6): 1206–1216.
+  https://doi.org/10.1249/MSS.0000000000002585
+- ✅ American College of Sports Medicine (2009): *Progression models in resistance training for healthy adults (Position Stand).*
+  Medicine & Science in Sports & Exercise 41(3): 687–708.
+  https://pubmed.ncbi.nlm.nih.gov/19204579/
+  (2026 durch das neue Papier ersetzt; hier nur als Herkunft der Anfänger-Spanne und der Steigerungs-Regel.)
+- 🔧 Die Spannen für Körpergewicht und Halteübungen sind Startwerte der App.
+
+## 6. Wie nah an die Grenze? (RIR = Wiederholungen in Reserve)
+
+**Regel in der App:** Anfänger RIR 2–3 (auch Wiedereinsteiger im ersten Block), sonst RIR 1–2.
+Kein Training bis zum völligen Versagen nötig.
+
+**Erklärung:** Eine Meta-Analyse fand keinen nennenswerten Vorteil, wenn Sätze bis zum Muskelversagen gehen,
+verglichen mit „kurz davor aufhören“. Eine weitere Auswertung (von den Autoren selbst als vorläufig bezeichnet)
+deutet an: Für Muskelwachstum ist es besser, näher an die Grenze zu gehen; für Kraft scheint die Reserve
+weniger wichtig. Mehr Reserve für Anfänger, weil sie Technik und Gefühl für „noch 2 gehen“ erst lernen.
+
+- ✅ Refalo, Helms, Trexler, Hamilton, Fyfe (2023): *Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis.*
+  Sports Medicine 53(3): 649–665.
+  https://doi.org/10.1007/s40279-022-01784-y
+- ✅ Robinson, Pelland, Remmert, Refalo, Jukic, Steele, Zourdos (2024): *Exploring the Dose–Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions.*
+  Sports Medicine 54(9): 2209–2231.
+  https://doi.org/10.1007/s40279-024-02069-2
+- 🟡 ACSM 2026, siehe oben.
+- 🔧 „Mehr Reserve für Anfänger“ ist eine Faustregel der App.
+
+## 7. Wie lange Pause zwischen den Sätzen?
+
+**Regel in der App:** Grundübungen 2:00 Minuten, kleine Übungen 1:30. Bei Einheiten mit nur 30 Minuten:
+1:30 bzw. 1:00. Im Live-Modus kannst du die Pause jederzeit ändern.
+
+**Erklärung:** Eine Bayes-Meta-Analyse fand einen kleinen Vorteil für Pausen über 60 Sekunden beim
+Muskelaufbau; über 90 Sekunden hinaus gab es kaum noch Unterschiede. In einer kleinen Studie mit trainierten
+Männern brachten 3 Minuten mehr Kraft und Muskeldicke als 1 Minute.
+
+- ✅ Singer u. a. (2024): *Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy.*
+  Frontiers in Sports and Active Living 6.
+  https://doi.org/10.3389/fspor.2024.1429789
+- ✅ Schoenfeld u. a. (2016): *Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men.*
+  Journal of Strength and Conditioning Research 30(7): 1805–1812.
+  https://pubmed.ncbi.nlm.nih.gov/26605807/
+  (Einzelne kleine Studie mit 21 Männern.)
+- 🔧 Die genauen Zeiten (2:00 / 1:30, bei 30 Minuten kürzer) sind Faustregeln der App.
+
+## 8. Wann mehr Gewicht? (Doppelte Progression)
+
+**Regel in der App:**
+1. Du bleibst beim gleichen Gewicht und versuchst jedes Mal eine Wiederholung mehr.
+2. Schaffst du in **allen** geplanten Sätzen die obere Zahl (z. B. 3 × 12), steigt das Gewicht um etwa 5 %,
+   mindestens um einen Schritt (Langhantel/Maschine/Kabel 2,5 kg, Kurzhanteln 2 kg, Kettlebell 4 kg).
+   Dann fängst du wieder unten im Bereich an.
+3. Warst du letztes Mal in allen Sätzen unter dem Bereich, schlägt die App einen Schritt weniger vor.
+
+**Erklärung:** Das ACSM empfahl 2009, das Gewicht um 2–10 % zu erhöhen, wenn man 1–2 Wiederholungen mehr als
+geplant schafft. Die „doppelte Progression“ (erst Wiederholungen, dann Gewicht) setzt das einfach um.
+
+- ✅ ACSM (2009), siehe oben.
+- 🔧 Die 5 %, die Gewichts-Schritte und „ein Schritt weniger“ sind Faustregeln der App. Bei leichten
+  Kurzhanteln kann ein Schritt mehr als 10 % sein, weil es keine kleineren Gewichte gibt.
+
+## 9. Nach einer Trainingspause
+
+**Regel in der App:** Lag die letzte Einheit mit einer Übung mehr als 14 Tage zurück, schlägt die App 10 %
+weniger Gewicht vor, nach mehr als 28 Tagen 20 % weniger.
+
+**Erklärung:** In einer kleinen Studie trainierten junge Männer entweder 24 Wochen durchgehend oder mit
+3-wöchigen Pausen. Nach 24 Wochen war der Muskelzuwachs ähnlich – was in den Pausen verloren ging, kam
+beim Wiedereinstieg schnell zurück. Vorsichtig wieder anfangen schützt vor Überlastung.
+
+- ✅ Ogasawara, Yasuda, Ishii, Abe (2013): *Comparison of muscle hypertrophy following 6-month of continuous and periodic strength training.*
+  European Journal of Applied Physiology 113(4).
+  https://doi.org/10.1007/s00421-012-2511-9
+  (Kleine Studie mit 14 Personen.)
+- 🔧 Die Grenzen 14 / 28 Tage und die Prozente sind Faustregeln der App.
+
+## 10. Kraft und Ausdauer zusammen
+
+**Regel in der App:** Lauf- und Kraft-Einheiten liegen auf verschiedenen Tagen. Wenn du doch beides an einem
+Tag machst: erst Kraft, dann Ausdauer, möglichst mit einigen Stunden Abstand.
+
+**Erklärung:** Eine aktuelle Meta-Analyse (43 Studien) fand: Ausdauer zusätzlich zu Kraft bremst Muskelwachstum
+und Maximalkraft nicht nennenswert; nur die Schnellkraft litt etwas, vor allem bei beidem in einer Einheit.
+Kraft vor Ausdauer brachte mehr Beinkraft. In einer Studie mit Rugbyspielern waren 0 Stunden Abstand am
+schlechtesten, 24 Stunden am besten.
+
+- ✅ Schumann u. a. (2022): *Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis.*
+  Sports Medicine 52(3): 601–612.
+  https://doi.org/10.1007/s40279-021-01587-7
+- ✅ Murlasits, Kneffel, Thalib (2018): *The physiological effects of concurrent strength and endurance training sequence: A systematic review and meta-analysis.*
+  Journal of Sports Sciences 36(11): 1212–1219.
+  https://doi.org/10.1080/02640414.2017.1364405
+- ✅ Robineau u. a. (2016): *Specific Training Effects of Concurrent Aerobic and Strength Exercises Depend on Recovery Duration.*
+  Journal of Strength and Conditioning Research 30(3): 672–683.
+  https://pubmed.ncbi.nlm.nih.gov/25546450/
+
+## 11. Wie viele Kraft- und Ausdauer-Einheiten je Ziel?
+
+**Regel in der App** (Einheiten pro Woche aus deinem Profil, feste Termine kommen dazu):
+
+| Hauptziel | Ausdauer-Einheiten | Rest |
+|---|---|---|
+| Muskelaufbau | 0; 1, wenn Ausdauer Nebenziel ist (ab 3 Einheiten) oder Abnehmen Nebenziel (ab 4) | Kraft |
+| Abnehmen | 0 bei 2, 1 bei 3, 1 bei 4, 2 bei 5, 2 bei 6 | Kraft |
+| Ausdauer | 1 / 2 / 2 / 3 / 4 bei 2 / 3 / 4 / 5 / 6 Einheiten | Kraft |
+| Allgemein fit | 1 / 1 / 2 / 2 / 3 bei 2 / 3 / 4 / 5 / 6 (bei 2 Einheiten und festem Sporttermin: 0) | Kraft |
+
+**Erklärung:** Grundlage sind die WHO-Empfehlungen (Kraft an 2 Tagen, dazu Ausdauer). Beim Abnehmen bleibt Kraft
+der Kern, damit Muskeln erhalten bleiben: In einer Meta-Analyse bremste ein Kaloriendefizit den Muskelaufbau
+(ab etwa 500 kcal pro Tag kam kaum noch Zuwachs), die Kraft aber kaum. Fast alle Studien darin waren mit
+untrainierten Personen.
+
+- ✅ WHO 2020, siehe oben.
+- ✅ Murphy, Koehler (2022): *Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression.*
+  Scandinavian Journal of Medicine & Science in Sports 32(1).
+  https://pubmed.ncbi.nlm.nih.gov/34623696/
+- 🔧 Die genaue Tabelle ist eine Faustregel der App.
+
+## 12. Laufen: locker und hart
+
+**Regel in der App:**
+- Die meisten Läufe sind locker („du kannst in ganzen Sätzen reden“). Start: Anfänger 20, Wiedereinsteiger 25,
+  Fortgeschrittene 30 Minuten. Nach einem 6-Wochen-Block, in dem du mindestens 3 von 4 geplanten Einheiten
+  geschafft hast, 5 Minuten mehr (höchstens 2-mal, höchstens deine Einheiten-Dauer).
+- Ab 2 Läufen pro Woche ist einer etwas länger (+15 Minuten).
+- Ab 2 Ausdauer-Einheiten ist eine davon hart: 4×4 Minuten (Anfänger und Wiedereinsteiger: 3×4).
+- Anfänger und Wiedereinsteiger: im ersten Block nur lockere Läufe.
+- Bei der Angabe „Herz, Kreislauf oder Atmung“: keine harten Intervalle, Hinweis auf Ärztin/Arzt.
+
+**Erklärung:** Erfahrene Ausdauersportler machen etwa 80 % ihrer Einheiten locker und etwa 20 % hart. Das
+beschreibt, wie sie trainieren – es ist kein Beweis, dass genau 80/20 am besten ist. 4×4 Minuten hart mit
+3 Minuten lockerer Pause verbesserte in einer Studie die maximale Sauerstoffaufnahme (VO2max) stärker als
+gleich viel lockeres Laufen.
+
+- ✅ Seiler (2010): *What is best practice for training intensity and duration distribution in endurance athletes?*
+  International Journal of Sports Physiology and Performance 5(3): 276–291.
+  https://pubmed.ncbi.nlm.nih.gov/20861519/
+- ✅ Helgerud u. a. (2007): *Aerobic high-intensity intervals improve VO2max more than moderate training.*
+  Medicine & Science in Sports & Exercise 39(4): 665–671.
+  https://doi.org/10.1249/mss.0b013e3180304570
+  (Kleinere Studie mit jungen Männern.)
+- 🔧 Startminuten, +5 Minuten nach einem regelmäßigen Block, „+15 Minuten für den längeren Lauf“, 3×4 für Einsteiger und „erst im
+  zweiten Block Intervalle“ sind Faustregeln der App.
+
+## 13. Laufumfang sinnvoll steigern
+
+**Regel in der App:** Vor jedem Lauf zeigt die App: „Heute höchstens etwa X km“ = 10 % mehr als dein längster
+Lauf der letzten 30 Tage (wenn du Strecken einträgst).
+
+**Erklärung:** In einer Studie mit über 5000 Läufern (588 071 Läufe) stieg das Risiko für Überlastungs-
+Verletzungen, wenn ein einzelner Lauf mehr als 10 % länger war als der längste Lauf der 30 Tage davor. Die
+übliche „10 % pro Woche“-Regel zeigte in dieser Auswertung keinen klaren Zusammenhang. Es ist eine
+Beobachtungsstudie – sie zeigt einen Zusammenhang, keinen sicheren Beweis.
+
+- ✅ Frandsen, Hulme u. a. (2025): *How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study.*
+  British Journal of Sports Medicine 59(17): 1203–1210.
+  https://doi.org/10.1136/bjsports-2024-109380
+
+## 14. Padel und Fußball als Belastung
+
+**Regel in der App:** Feste Termine zählen als Training. Am Tag davor und am selben Tag plant die App möglichst
+keine Bein-Einheit (Ganzkörper/Unterkörper/Beine) und keine harten Intervalle; am Tag nach Fußball möglichst
+auch nicht.
+
+**Erklärung:** Nach einem Fußballspiel kann es mehr als 72 Stunden dauern, bis die Leistung wieder voll da ist
+(Müdigkeit durch Muskelschäden, leere Speicher, Flüssigkeitsverlust). Für Padel gibt es dazu keine vergleichbare
+Übersicht – die App behandelt es vorsichtshalber ähnlich.
+
+- 🟡 Nédélec u. a. (2012): *Recovery in Soccer: Part I – Post-Match Fatigue and Time Course of Recovery.*
+  Sports Medicine 42(12): 997–1015.
+  https://hal-insep.archives-ouvertes.fr/hal-01660950
+  (Nur Zusammenfassung und Auszüge eingesehen. Untersucht Fußball, nicht Padel.)
+- 🔧 Die Tages-Regeln selbst sind Faustregeln der App.
+
+## 15. Verteilung auf die Woche
+
+**Regel in der App:** Die App probiert alle möglichen Verteilungen durch und nimmt die mit den wenigsten
+„Strafpunkten“: Einheit am Tag eines festen Termins, gleiche Kraft-Einheiten an zwei Tagen hintereinander,
+mehr als 3 Trainingstage am Stück, Tage außerhalb deiner Wunsch-Tage, harte Einheiten direkt vor Padel/Fußball.
+Du kannst jede Einheit auf einen anderen Tag legen.
+
+- 🔧 Faustregel der App (abgeleitet aus den Regeln 3, 10 und 14).
+
+## 16. Anpassung alle 6 Wochen und leichtere Woche
+
+**Regel in der App:** Nach 6 Wochen zeigt die App einen Rückblick: Wie viele der geplanten Einheiten hast du
+gemacht? Dann: „Plan anpassen“ (neuer Block, ggf. mehr Sätze, längere Läufe, getauschte Übungen bleiben).
+Optional: eine leichtere Woche (ein Satz weniger pro Übung, eine Wiederholung mehr in Reserve, kein Steigern).
+Hast du dein Profil geändert, schlägt die App vor, den Plan neu zu erstellen.
+
+**Erklärung:** In einer internationalen Befragung (Delphi-Verfahren) einigten sich Trainer darauf, was eine
+leichtere Woche („Deload“) ist: eine Zeit mit weniger Trainingsbelastung, um Müdigkeit abzubauen. Das ist
+Expertenmeinung – in Studien mit Trainierenden ist es kaum geprüft. Darum ist die leichtere Woche freiwillig.
+
+- ✅ Bell u. a. (2023): *Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach.*
+  Sports Medicine – Open 9: 87.
+  https://doi.org/10.1186/s40798-023-00633-0
+- 🔧 Die 6 Wochen und die Regeln der leichteren Woche sind Faustregeln der App.
+
+## 17. Übungsauswahl und Tauschen
+
+**Regel in der App:** Jede Kraft-Einheit beginnt mit großen Grundübungen, danach kleine Übungen. Bei wenig Zeit
+fallen die hinteren Übungen weg. Übungen, die einen Bereich mit angegebenen Beschwerden belasten, werden ersetzt,
+wenn es eine Alternative gibt – sonst zeigt die App einen Warnhinweis. Anfänger bekommen keine Klimmzüge, Dips,
+Kreuzheben oder hängendes Beinheben, wenn es Leichteres gibt. Nur draußen: nur Übungen mit Körpergewicht.
+Tauschen bietet Übungen mit derselben Bewegung oder Muskelgruppe an.
+
+- 🔧 Faustregel der App. Hintergrund: Laut ACSM 2026 zählt vor allem, dass jeder große Muskel regelmäßig genug
+  Sätze nah an der Grenze bekommt – nicht eine bestimmte Übung.
+
+---
+
+## Weitere Regeln aus Phase 3 (Training mitschreiben)
+
+### Geschätztes Maximum (1RM) bei Bestleistungen
+
+**Regel in der App:** Geschätztes Maximum = Gewicht × (1 + Wiederholungen / 30), nur bei 1–12 Wiederholungen.
+
+- ⚪ Epley (1985): *Poundage Chart. In: Boyd Epley Workout (Body Enterprises, Lincoln, Nebraska), S. 86.*
+  Buch, keine Fachzeitschrift. Original nicht eingesehen. Die Formel stammt aus einer Gewichtstabelle für
+  Sportler und wurde nicht in einer Studie hergeleitet. Sie ist nur eine Schätzung; bei vielen Wiederholungen
+  wird sie ungenauer.
+
+### Intervall-Vorlagen
+
+- **4×4 Minuten:** siehe Regel 12 (Helgerud u. a. 2007).
+- **10×200 Meter:** 🔧 Beispiel-Vorlage der App, keine Studie.
+- **Tabata (20 s / 10 s, 8 Runden):** ⚪ benannt nach dem bekannten Protokoll von Tabata u. a.; die Originalstudie
+  wurde nicht geprüft. Nur als Vorlage, nicht Teil des Plans.
+
+### Vorgeschlagene Pausen im Live-Modus
+
+Grundübungen 2:00, sonst 1:30 – siehe Regel 7.

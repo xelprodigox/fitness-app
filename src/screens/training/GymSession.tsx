@@ -28,6 +28,7 @@ import { newId, RIR_HINT, rpeLabel, RPE_HINT, type GymEntry, type GymSet, type G
 import { gymStats } from '../../training/summary';
 import { LiveHeader, ScalePicker } from '../../training/ui';
 import { ExercisePicker } from './ExercisePicker';
+import { formatRange, formatRir } from '../../plan/model';
 
 /*
  * Gym-Einheit: live mitschreiben (Status "aktiv") oder nachträglich bearbeiten (Status "fertig").
@@ -246,7 +247,7 @@ export function GymSession({ initial }: { initial: GymWorkout }) {
     <main className={`screen live${live ? '' : ' is-edit'}`}>
       {live ? (
         <LiveHeader
-          title="Gym"
+          title={w.plan?.label ?? 'Gym'}
           clock={formatClock((now - w.startedAt) / 1000)}
           wakeLock={wakeLock}
           onBack={() => navigate('/training')}
@@ -417,6 +418,12 @@ function EntryCard(p: EntryCardProps) {
           <p className="entry-sub">
             {labelOf(MUSCLES, exercise.muscle)} · {labelOf(EQUIPMENT, exercise.equipment)}
           </p>
+          {entry.target && (
+            <p className="entry-target num">
+              Ziel: {entry.target.sets} × {formatRange(entry.target.repMin, entry.target.repMax)} {sec ? 'Sek.' : 'Wdh.'}
+              {!sec && ` · ${formatRir(entry.target)}`}
+            </p>
+          )}
         </div>
         <div className="entry-tools">
           {exercise.hint && (
@@ -501,7 +508,7 @@ function EntryCard(p: EntryCardProps) {
                 <SetInput
                   label={`Satz ${i + 1}: ${sec ? 'Sekunden' : 'Wiederholungen'}`}
                   value={set.reps}
-                  placeholder={sec ? 'Sek.' : 'Wdh.'}
+                  placeholder={entry.target ? formatRange(entry.target.repMin, entry.target.repMax) : sec ? 'Sek.' : 'Wdh.'}
                   onChange={(v) => p.onSet(entry.id, set.id, 'reps', v)}
                 />
               </span>

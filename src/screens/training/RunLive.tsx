@@ -112,7 +112,7 @@ export function RunLive({ initial }: { initial: RunWorkout }) {
 
   return (
     <main className="screen live">
-      <LiveHeader title="Laufen" wakeLock={wakeLock} onBack={() => navigate('/training')} onFinish={openFinish} />
+      <LiveHeader title={w.plan?.label ?? 'Laufen'} wakeLock={wakeLock} onBack={() => navigate('/training')} onFinish={openFinish} />
       <div className={`stopwatch${running ? '' : ' is-paused'}`} role="timer" aria-label="Stoppuhr">
         <p className="stopwatch-time num">{formatClock(elapsed)}</p>
         <p className="stopwatch-state">{running ? 'Läuft' : 'Angehalten'}</p>

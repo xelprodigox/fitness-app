@@ -49,13 +49,22 @@ src/
   training/intervals.ts Intervall-Timer: Abschnitte, Aufholen nach dem Schließen, Vorlagen
   training/repo.ts     Einheiten lesen/speichern, „Letztes Mal“, eigene Übungen und Vorlagen
   training/ui.tsx      Gemeinsame Bausteine (Skala 1–10, Min./Sek.-Feld, „Läuft gerade“, Kopfzeile)
+  plan/engine.ts       Plan-Regelwerk (ohne KI): Mischung Kraft/Ausdauer, Aufteilung, Übungen, Ziele, Tage
+  plan/slots.ts        Bewegungsmuster mit Übungs-Kandidaten und Vorlagen (Ganzkörper, OK/UK, PPL)
+  plan/progression.ts  Gewichts-Vorschläge (doppelte Progression, Pausen, leichtere Woche)
+  plan/repo.ts         Plan speichern, Woche, nächste Einheit, Regelmäßigkeit, aus dem Plan starten
+  plan/why.ts          Texte für „Warum?“ (1–3 Sätze) mit Quellen-IDs
+  plan/sources.ts      Quellenliste (wie QUELLEN.md) mit Prüf-Status
+  plan/ui.tsx, hooks.ts „Warum?“-Knopf, Hinweis, Kurztexte, Plan laden, Einheit starten
   lib/                 Hilfsfunktionen (Datum, Zeit, Töne, Speicher, Teilen, Erinnerungen, Plattform)
   hooks/               App-Zustand, Uhr für Timer, Bildschirm anlassen (Wake Lock)
   components/          Leiste unten, Hinweise, Dialog, Formular-Bausteine
   screens/             Einrichtung, Heute, Training, Fortschritt, Check-in, Profil (+ Bearbeiten), Backup
   screens/training/    Gym (live + bearbeiten), Übungsauswahl, Laufen, Intervalle, Nachtragen, Übersicht
-  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css)
+  screens/plan/        Wochenansicht, geplante Einheit (Tauschen, Tag ändern), ganzer Plan, Quellen, Nächste Einheit
+  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css)
 scripts/               Symbole erzeugen, Klick-Test
+QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
 ```
 
 ## Regeln für Daten
@@ -67,7 +76,7 @@ scripts/               Symbole erzeugen, Klick-Test
 - Laufende Einheiten werden bei jeder Änderung gespeichert. Timer rechnen nur mit Zeitpunkten
   (`endsAt`, `runningSince`, `phaseStartedAt`), damit sie das Schließen der App überstehen.
 
-Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene).
+Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene) · 3 = `plans` (aktiver + alte Pläne; Einheiten verweisen per `plan` auf die geplante Einheit).
 
 ## Phasen
 
@@ -77,7 +86,7 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 1 | Grundgerüst, Design, Datenbank, Backup, Hosting | fertig |
 | 2 | Onboarding & Profil | fertig |
 | 3 | Live-Tracking (Gym, Laufen, Intervalle, Padel, Fußball) | fertig |
-| 4 | Trainingsplan + `QUELLEN.md` | offen |
+| 4 | Trainingsplan + `QUELLEN.md` | fertig |
 | 5 | Check-ins & Fotos | offen |
 | 6 | Motivation & Level | offen |
 | 7 | Fortschritt & Analyse | offen |

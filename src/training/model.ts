@@ -6,6 +6,8 @@
  * Alle Zeitpunkte sind Millisekunden-Zahlen (Date.now()), Dauern in Sekunden.
  */
 
+import type { EntryTarget, PlanRef } from '../plan/model';
+
 export type WorkoutType = 'gym' | 'lauf' | 'intervall' | 'padel' | 'fussball' | 'andere';
 
 /** 'aktiv' = läuft gerade (höchstens eine pro Profil), 'fertig' = abgeschlossen. */
@@ -30,6 +32,8 @@ interface WorkoutBase {
    * schnell findet, wann eine Übung zuletzt gemacht wurde (Index `*exerciseIds`).
    */
   exerciseIds: string[];
+  /** Aus dem Plan gestartet (Phase 4). */
+  plan?: PlanRef;
 }
 
 /* ---------- Gym ---------- */
@@ -52,6 +56,8 @@ export interface GymEntry {
   /** Pause nach jedem Satz in Sekunden. */
   restSec: number;
   sets: GymSet[];
+  /** Ziel aus dem Plan (nur bei Einheiten aus dem Plan). */
+  target?: EntryTarget;
 }
 
 export interface RestTimer {
@@ -159,7 +165,7 @@ export const KIND_OPTIONS: { id: SportWorkout['kind']; label: string }[] = [
 export function workoutTitle(w: Workout): string {
   switch (w.type) {
     case 'gym':
-      return 'Gym';
+      return w.plan?.label ? `Gym · ${w.plan.label}` : 'Gym';
     case 'lauf':
       return 'Laufen';
     case 'intervall':

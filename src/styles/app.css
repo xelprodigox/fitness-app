@@ -441,6 +441,12 @@ a {
   border-top: 1px solid var(--line);
 }
 
+ul.rows {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .row {
   display: flex;
   align-items: center;

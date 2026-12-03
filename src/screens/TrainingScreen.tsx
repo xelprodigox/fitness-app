@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Activity, ChevronRight, Dumbbell, Footprints, Goal, TableTennis, Timer, type LucideIcon } from 'lucide-react';
 import { db } from '../db/db';
 import { useApp } from '../hooks/useApp';
-import { Upcoming } from '../components/Upcoming';
+import { PlanWeek } from './plan/PlanWeek';
 import { formatDate } from '../lib/dates';
 import { unlockAudio } from '../lib/sound';
 import { findExercise } from '../training/exercises';
@@ -14,7 +14,7 @@ import { summaryLine } from '../training/summary';
 import { ActiveWorkoutBanner } from '../training/ui';
 
 /*
- * Training: Einheit starten oder eintragen, laufende Einheit fortsetzen, Verlauf mit Filter.
+ * Training: Wochenplan (Phase 4), frei starten oder eintragen, laufende Einheit fortsetzen, Verlauf mit Filter.
  */
 
 const PAGE = 30;
@@ -69,10 +69,13 @@ export function TrainingScreen() {
 
       <ActiveWorkoutBanner />
 
-      <section aria-labelledby="start-title">
-        <h2 id="start-title" className="visually-hidden">
-          Einheit starten
+      <PlanWeek />
+
+      <section className="section" aria-labelledby="start-title">
+        <h2 id="start-title" className="section-title">
+          Frei trainieren
         </h2>
+        <p className="section-text start-hint">Ohne Plan starten oder etwas eintragen, z. B. Padel oder Fußball.</p>
         {active && <p className="section-text start-blocked">Es läuft schon eine Einheit. Beende sie, bevor du eine neue live startest.</p>}
         <div className="tiles">
           {tiles.map(({ label, sub, icon: Icon, onClick, live }) => (
@@ -142,10 +145,6 @@ export function TrainingScreen() {
             </button>
           </div>
         )}
-      </section>
-
-      <section className="section" aria-label="Was hier noch hinkommt">
-        <Upcoming items={[{ phase: 4, text: 'Dein Wochenplan mit „Warum?“-Erklärungen, Einheiten direkt aus dem Plan starten' }]} />
       </section>
     </main>
   );
