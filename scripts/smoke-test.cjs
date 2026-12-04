@@ -710,6 +710,7 @@ function dayInFuture(days) {
   check('Nach Wiederherstellen: direkt in der App', await visible(page, '.tabbar', 5000));
   await page.click('.tabbar >> text=Profil');
   check('Angaben sind zurück', await visible(page, 'text=Hauptziel Muskelaufbau, dazu Abnehmen'));
+  check('Eigene und ausgeblendete Sprüche sind zurück', await page.isVisible('.row:has-text("1 eigene · 1 ausgeblendet")'));
   check('Farbe ist zurück (Rot)', (await accent(page)) === '#ff4b3e');
   await page.click('.tabbar >> text=Training');
   check('Trainingsverlauf ist zurück (5 Einheiten)', await count(page, '.history-row', 5));
@@ -718,6 +719,8 @@ function dayInFuture(days) {
   check('Check-ins sind zurück (2 + Gewicht)', await count(page, '.checkin-row', 3));
   await page.goto(APP_URL + '#/fortschritt/fotos');
   check('Fotos sind zurück', await page.waitForFunction(() => [...document.querySelectorAll('.compare-slider img')].filter((i) => i.complete && i.naturalWidth > 0).length === 2, null, { timeout: 5000 }).then(() => true, () => false));
+  await page.goto(APP_URL + '#/fortschritt');
+  check('Fortschritt nach dem Wiederherstellen: Gewichtskurve', await visible(page, 'section:has(#weight-title) svg.chart-svg'));
 
   /* ---------- 9b. Weckruf nach einer Pause (Phase 6) ---------- */
   await page.evaluate(async () => {

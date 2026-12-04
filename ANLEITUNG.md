@@ -1,9 +1,8 @@
 # Anleitung für Keep.Going
 
-Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
-Sie wird nach jeder Bauphase ergänzt.
+Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, benutzt, sicherst und aktuell hältst.
 
-**Stand:** Phase 7 (Fortschritt und Auswertungen). Beim ersten Start führt dich die App durch die Einrichtung.
+**Stand:** fertig, Version 1.0.0. Beim ersten Start führt dich die App durch die Einrichtung.
 Unter **Training** erstellt dir die App einen Wochenplan mit Begründungen und schreibt dein Training live mit.
 Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** motivieren
 dich Sprüche, dein Staunen-Moment und dein Level. Unter **Fortschritt** siehst du Kurven und Erkenntnisse.
@@ -327,6 +326,25 @@ Achtung: Dabei werden **alle aktuellen Daten auf dem Gerät ersetzt**.
 
 ---
 
+## Alles einmal ausprobieren (ca. 15 Minuten)
+
+Am besten nach dem Update auf Version 1.0.0 einmal durchgehen. Vorher ein Backup machen (siehe unten).
+
+1. **Heute:** Oben steht ein Spruch, darunter dein Staunen-Moment mit Countdown, die nächste Einheit und
+   deine **Level-Karte**. Tipp auf die Level-Karte → alle Regeln und Level.
+2. **Training:** Eine Einheit aus dem Plan starten, einen Satz abhaken, beenden. Danach steht ein Spruch und
+   „+20 XP“ (oder mehr) im Hinweis oben.
+3. **Check-in:** „Check-in starten“, Gewicht eintragen, ein Foto mit dem Selbstauslöser machen, speichern.
+4. **Fortschritt:** Gewichtskurve antippen und den Finger seitlich ziehen. „Alle Werte als Liste“ aufklappen.
+   Unter „Training pro Woche“ zwischen „Einheiten“ und „Bewegtes Gewicht“ wechseln.
+5. **Profil → Sprüche:** einen eigenen Spruch hinzufügen, einen anderen ausschalten.
+6. **Profil → Backup erstellen** und in „Dateien“ sichern. Die Meldung nennt die Zahl der Fotos.
+7. **Flugmodus an**, App schließen und neu öffnen: Sie muss trotzdem starten. Danach Flugmodus wieder aus.
+
+Wenn etwas davon nicht so aussieht wie beschrieben: Bildschirmfoto machen und mir schicken.
+
+---
+
 ## Updates einspielen
 
 Du musst nichts installieren. Wenn eine neue Version online ist, erscheint beim Öffnen der App oben
@@ -361,7 +379,11 @@ Danach startet die Einrichtung neu. Das geht nur mit einem Backup wieder rückg�
 | Die Vorschläge passen nicht | Im Live-Modus die echten Wiederholungen eintragen, nicht die vorausgefüllten Ziele stehen lassen. |
 | „Woche“ oder Haken stimmen nicht | Die Woche beginnt am Montag. Eine Einheit zählt für den Plan, wenn du sie aus dem Plan startest oder am geplanten Tag die gleiche Sportart einträgst. |
 | Kamera bleibt schwarz oder „darf die Kamera nicht benutzen“ | Beim Nachfragen „Erlauben“ tippen. Sonst: iPhone-Einstellungen → Apps → Safari → Kamera → „Fragen“ oder „Erlauben“, App neu öffnen. Notfalls „Foto wählen“: Dann öffnet sich die iPhone-Kamera bzw. die Galerie (ohne Posen-Hilfe). |
-| Speicher wird knapp | Fotos brauchen am meisten Platz (etwa 0,3 MB pro Foto). Im Profil unter „Deine Daten“ steht, wie viel die App belegt. Backup machen, alte Check-ins mit Fotos ggf. löschen. |
+| Speicher wird knapp | Fotos brauchen am meisten Platz (je nach Motiv einige hundert KB pro Foto). Im Profil unter „Deine Daten“ steht, wie viel die App belegt. Backup machen, alte Check-ins mit Fotos ggf. löschen. |
+| Der Weckruf erscheint, obwohl ich trainiert habe | Er kommt nach 7 Tagen ohne Eintrag. Training nachtragen (Training → Nachtragen) oder „Später“ tippen – dann ist er für heute weg. |
+| Weniger Punkte als erwartet | Es zählen höchstens 2 Einheiten pro Tag und pro Woche höchstens Wochenziel + feste Termine + 2. Einheiten unter 10 Minuten und Gym ohne abgehakten Satz zählen nicht. |
+| Unter „Fortschritt“ stehen keine Erkenntnisse | Normal am Anfang. Sätze erscheinen erst, wenn genug Daten da sind (meist nach 4 Wochen). |
+| Eine Kurve fehlt | Kurven erscheinen ab zwei Werten an verschiedenen Tagen. |
 | Backup-Datei lässt sich nicht öffnen | Nur ZIP-Dateien aus dieser App funktionieren. Die App sagt dir, was nicht stimmt. Deine Daten bleiben dabei unverändert. |
 
 ---

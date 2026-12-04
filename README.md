@@ -104,4 +104,4 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 5 | Check-ins & Fotos | fertig |
 | 6 | Motivation & Level | fertig |
 | 7 | Fortschritt & Analyse | fertig |
-| 8 | Feinschliff, Abschlusstest | offen |
+| 8 | Feinschliff, Abschlusstest | fertig (Version 1.0.0) |
