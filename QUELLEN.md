@@ -354,3 +354,15 @@ Grundübungen 2:00, sonst 1:30 – siehe Regel 7.
   Lauf: ähnliche Strecke ±15 %, 4–17 Wochen früher, mind. 10 Sekunden schneller).
 - **Geglättetes Gewicht:** 🔧 zeitgewichteter gleitender Durchschnitt (Zeitkonstante 7 Tage). Übliches
   Rechenverfahren, um Tagesschwankungen auszugleichen; keine Gesundheitsaussage.
+
+## Regeln aus Phase 7 (Fortschritt und Auswertungen)
+
+- **Erkenntnisse:** 🔧 Mindestmengen der App, damit keine Zufallsbefunde als Wahrheit erscheinen:
+  Schlaf/Energie und Training erst ab je 3 Check-ins mit Bewertung 7 oder besser und darunter und mindestens
+  0,5 Einheiten Unterschied pro Woche – immer mit dem Hinweis „ein Zusammenhang, kein Beweis“.
+  Gewichts-Trend erst ab 4 Wiegungen in den letzten 6 Wochen (geglättet, unter 0,1 kg pro Woche = „stabil“).
+  Regelmäßigkeit erst, wenn du mindestens 4 Wochen dabei bist. Häufigster Trainingstag erst ab 8 Einheiten
+  und mindestens 30 % an einem Tag.
+- **Geschätztes Maximum** in der Kraft-Kurve: Epley-Formel, siehe „Geschätztes Maximum (1RM)“ oben (⚪).
+- **Bewegtes Gewicht:** 🔧 einfache Summe Gewicht × Wiederholungen der abgehakten Sätze (ohne
+  Körpergewichts-Übungen). Ein grobes Maß für die Trainingsmenge, kein Maß für Fortschritt.

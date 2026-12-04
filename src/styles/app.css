@@ -349,40 +349,6 @@ a {
   font-size: var(--fs-small);
 }
 
-/* "Kommt in Phase X" */
-.upcoming {
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.upcoming li {
-  display: flex;
-  gap: var(--space-3);
-  align-items: baseline;
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.upcoming li:first-child {
-  border-top: 1px solid var(--line);
-}
-
-.upcoming-phase {
-  flex: none;
-  min-width: 4.5em;
-  color: var(--accent);
-  font-stretch: var(--stretch-label);
-  font-weight: 700;
-  font-size: var(--fs-small);
-}
-
-.soon {
-  color: var(--faint);
-  font-size: var(--fs-small);
-  margin-top: var(--space-2);
-}
-
 /* ---------- Profil: Akzentfarbe ---------- */
 
 .swatches {

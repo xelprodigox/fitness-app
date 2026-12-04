@@ -65,6 +65,8 @@ src/
   motivation/quotes.ts Spruch-Bibliothek (≥ 60 Vorlagen mit Platzhaltern) und Auswahl ohne Wiederholung
   motivation/hooks.ts  Alles für Motivation live aus der Datenbank
   progress/smooth.ts   Geglätteter Verlauf (zeitgewichteter Durchschnitt) z. B. fürs Gewicht
+  progress/stats.ts    Auswertungen: Wochen, Kraft pro Übung, Läufe, Skalen, Erkenntnisse mit Mindestmengen
+  progress/ticks.ts    Runde Achsen-Werte für Diagramme
   lib/                 Hilfsfunktionen (Datum, Zeit, Töne, Speicher, Teilen, Erinnerungen, Plattform)
   hooks/               App-Zustand, Uhr für Timer, Bildschirm anlassen (Wake Lock)
   components/          Leiste unten, Hinweise, Dialog, Formular-Bausteine
@@ -72,8 +74,9 @@ src/
   screens/training/    Gym (live + bearbeiten), Übungsauswahl, Laufen, Intervalle, Nachtragen, Übersicht
   screens/checkin/     Check-in-Formular, Kamera (Posen-Hilfe, Selbstauslöser), Detail, Fotovergleich
   screens/motivation/  Spruch, Level-Karte, Level-Feier, Staunen-Moment, Weckruf, Level-Seite, Sprüche verwalten
+  screens/progress/    Eigene SVG-Diagramme (Linie, Balken, Legende, Werte-Liste) – ohne Fremd-Bibliothek
   screens/plan/        Wochenansicht, geplante Einheit (Tauschen, Tag ändern), ganzer Plan, Quellen, Nächste Einheit
-  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css, checkin.css, motivation.css)
+  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css, checkin.css, motivation.css, progress.css)
 scripts/               Symbole erzeugen, Klick-Test
 QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
 ```
@@ -100,5 +103,5 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 4 | Trainingsplan + `QUELLEN.md` | fertig |
 | 5 | Check-ins & Fotos | fertig |
 | 6 | Motivation & Level | fertig |
-| 7 | Fortschritt & Analyse | offen |
+| 7 | Fortschritt & Analyse | fertig |
 | 8 | Feinschliff, Abschlusstest | offen |

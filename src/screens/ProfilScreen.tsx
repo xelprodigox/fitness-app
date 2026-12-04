@@ -5,7 +5,6 @@ import { ACCENTS, APP_NAME, type AccentId } from '../config/app';
 import { db } from '../db/db';
 import { useApp } from '../hooks/useApp';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { Upcoming } from '../components/Upcoming';
 import { formatDate } from '../lib/dates';
 import { formatBytes, getStorageStatus, requestPersistentStorage, type StorageStatus } from '../lib/storage';
 import { isStandalone } from '../lib/platform';
@@ -207,18 +206,6 @@ export function ProfilScreen() {
             </div>
           </>
         )}
-      </section>
-
-      <section className="section" aria-labelledby="soon-title">
-        <h2 id="soon-title" className="section-title">
-          Was hier noch hinkommt
-        </h2>
-        <Upcoming
-          items={[
-            { phase: 5, text: 'Check-in-Rhythmus einstellen' },
-            { phase: 6, text: 'Eigene Motivationssätze hinzufügen oder ausblenden' },
-          ]}
-        />
       </section>
 
       <section className="section" aria-labelledby="danger-title">

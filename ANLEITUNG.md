@@ -3,10 +3,10 @@
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
 Sie wird nach jeder Bauphase ergänzt.
 
-**Stand:** Phase 6 (Motivation und Level). Beim ersten Start führt dich die App durch die Einrichtung.
+**Stand:** Phase 7 (Fortschritt und Auswertungen). Beim ersten Start führt dich die App durch die Einrichtung.
 Unter **Training** erstellt dir die App einen Wochenplan mit Begründungen und schreibt dein Training live mit.
 Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** motivieren
-dich Sprüche, dein Staunen-Moment und dein Level. Die Auswertungen (Kurven) kommen in der nächsten Phase.
+dich Sprüche, dein Staunen-Moment und dein Level. Unter **Fortschritt** siehst du Kurven und Erkenntnisse.
 
 ---
 
@@ -211,6 +211,31 @@ zeigen“). **„Später“** blendet ihn für heute aus. Nach mehr als 2 Wochen
 automatisch etwas leichter ein.
 
 Es gibt **keine Benachrichtigungen**. Alles erscheint nur, wenn du die App öffnest.
+
+---
+
+## Fortschritt: Kurven und Erkenntnisse
+
+Unten auf **Fortschritt** tippen. Von oben nach unten:
+
+- **Erkenntnisse:** kurze Sätze aus deinen Daten, z. B. „In den letzten 4 Wochen: 11 von 12 geplanten Einheiten“.
+  Ein Satz erscheint **nur, wenn genug Daten da sind** (z. B. Schlaf und Training erst ab je 3 Check-ins mit
+  guter und mit schlechter Bewertung). Am Anfang steht hier deshalb „Noch zu wenig Daten“ – das ist richtig so.
+  Wo zwei Dinge zusammen auftreten, steht ausdrücklich „ein Zusammenhang, kein Beweis“.
+- **Gewicht:** Punkte = gewogen, Linie = geglätteter Durchschnitt. Das Gewicht schwankt von Tag zu Tag;
+  die Linie zeigt den Trend.
+- **Maße:** oben das Maß wählen (Bauch, Brust, Oberarm …).
+- **Training pro Woche:** Balken pro Woche, wahlweise **Einheiten** (mit Linie für deinen Plan) oder
+  **Bewegtes Gewicht** (Gewicht × Wiederholungen im Gym). Die aktuelle Woche läuft noch.
+- **Kraft pro Übung:** Übung auswählen, dann **Schwerstes Gewicht** oder **Geschätztes Maximum**
+  (Schätzung nach der Epley-Formel, siehe `QUELLEN.md`).
+- **Laufen:** **Tempo** (Minuten pro Kilometer, weiter oben = schneller) oder **Strecke**.
+- **Gefühl, Energie, Schlaf:** deine Bewertungen aus den Check-ins.
+
+**Bedienung:** Auf ein Diagramm tippen oder den Finger seitlich darüber ziehen – über dem Diagramm steht dann
+der genaue Wert mit Datum. **„Alle Werte als Liste“** klappt alle Zahlen als Tabelle auf.
+
+Kurven erscheinen ab zwei Werten. Vorher steht dort, was du eintragen musst.
 
 ---
 

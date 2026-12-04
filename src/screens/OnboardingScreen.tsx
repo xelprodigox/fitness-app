@@ -157,8 +157,8 @@ export function OnboardingScreen() {
         </dl>
         {clean.why && <blockquote className="why-quote">{clean.why}</blockquote>}
         <p className="section-text" style={{ marginTop: 'var(--space-5)' }}>
-          Alles kannst du jederzeit im Profil ändern. Deinen Trainingsplan baut die App in Phase 4, bis dahin kannst du dich
-          schon umsehen.
+          Alles kannst du jederzeit im Profil ändern. Deinen Trainingsplan findest du gleich unter „Training“ – mit
+          Begründung für jede Übung.
         </p>
         <div className="btn-row">
           <button className="btn btn-primary btn-block" onClick={() => void finish()} disabled={saving}>

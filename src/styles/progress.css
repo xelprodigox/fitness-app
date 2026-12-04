@@ -1,0 +1,270 @@
+/* ---------- Fortschritt: Diagramme und Erkenntnisse (Phase 7) ---------- */
+
+.chart {
+  margin-top: var(--space-3);
+}
+
+.chart-svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chart-svg:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.chart-svg:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Wert des gewählten Punkts über dem Diagramm */
+.chart-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  min-height: 2.4rem;
+}
+
+.chart-readout-value {
+  font-size: var(--fs-h2);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.chart-readout-sub {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.chart-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.chart-tick {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tick.is-active {
+  fill: var(--chalk);
+  font-weight: 700;
+}
+
+.chart-cursor {
+  stroke: var(--faint);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-dot {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.chart-dot--raw {
+  fill: var(--muted);
+  opacity: 0.75;
+}
+
+.chart-dot--active {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.chart-bar {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+
+.chart-bar.is-active {
+  opacity: 1;
+}
+
+.chart-goal {
+  stroke: var(--chalk);
+  stroke-width: 1;
+  opacity: 0.6;
+  shape-rendering: crispEdges;
+}
+
+.chart-goal-label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Legende */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-key {
+  display: inline-block;
+  flex: none;
+}
+
+.chart-key--line {
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.chart-key--dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.chart-key--raw {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.chart-key--goal {
+  width: 18px;
+  height: 1px;
+  background: var(--chalk);
+  opacity: 0.6;
+}
+
+.chart-summary {
+  margin-top: var(--space-2);
+  font-weight: 700;
+}
+
+.chart-explain {
+  margin-top: var(--space-2);
+  margin-bottom: 0;
+  font-size: var(--fs-small);
+}
+
+.chart-empty {
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+}
+
+/* Alle Werte als Liste */
+.chart-table {
+  margin-top: var(--space-3);
+}
+
+.chart-table summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.chart-table th {
+  padding: var(--space-2) 0;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart-table th:last-child,
+.chart-table td:last-child {
+  text-align: right;
+}
+
+.chart-table td {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Auswahl über dem Diagramm */
+.section .chips + .chart,
+.section .chips + .chart-legend {
+  margin-top: var(--space-4);
+}
+
+#strength-exercise {
+  margin-bottom: var(--space-1);
+}
+
+/* Erkenntnisse */
+.insights {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insights li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.insights li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.insight-icon {
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.insight-text {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.insight-note {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}

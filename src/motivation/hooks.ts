@@ -4,7 +4,7 @@ import { db, profileData } from '../db/db';
 import { useApp } from '../hooks/useApp';
 import { listCheckins } from '../checkin/repo';
 import type { Checkin, Photo } from '../checkin/model';
-import { findExercise } from '../training/exercises';
+import { findExercise, type Exercise } from '../training/exercises';
 import { listCustomExercises } from '../training/repo';
 import type { Workout } from '../training/model';
 import { computeFacts, type Facts } from './facts';
@@ -24,6 +24,7 @@ export interface MotivationState {
   workouts: Workout[];
   checkins: Checkin[];
   photos: Photo[];
+  exerciseOf: (id: string) => Exercise;
 }
 
 export function useMotivation(): MotivationState | undefined {
@@ -55,6 +56,6 @@ export function useMotivation(): MotivationState | undefined {
     });
     const xp = events.reduce((s, e) => s + e.xp, 0);
     const photos = [...raw.photos].sort((a, b) => a.date.localeCompare(b.date) || a.takenAt - b.takenAt);
-    return { facts, vars: varsFromFacts(facts, now), events, level: levelFor(xp), workouts: raw.workouts, checkins: raw.checkins, photos };
+    return { facts, vars: varsFromFacts(facts, now), events, level: levelFor(xp), workouts: raw.workouts, checkins: raw.checkins, photos, exerciseOf };
   }, [raw, profile]);
 }

@@ -611,6 +611,39 @@ function dayInFuture(days) {
   await shot('54-sprueche');
   await page.click('.back-link');
   check('Profil zeigt eigene und ausgeblendete Sprüche', await visible(page, '.row:has-text("1 eigene · 1 ausgeblendet")'));
+
+  /* ---------- 4f. Fortschritt und Auswertungen (Phase 7) ---------- */
+  // Bisher liegt alles auf einem Tag. Startwerte (86,5 kg, Bauch 92 cm) auf vor 3 Wochen legen, damit es Kurven gibt.
+  await page.evaluate(async (startKey) => {
+    const open = indexedDB.open('fitness-app');
+    const dbi = await new Promise((res, rej) => ((open.onsuccess = () => res(open.result)), (open.onerror = rej)));
+    const tx = dbi.transaction(['profiles'], 'readwrite');
+    const store = tx.objectStore('profiles');
+    const all = await new Promise((res) => (store.getAll().onsuccess = (e) => res(e.target.result)));
+    for (const p of all) store.put({ ...p, start: { ...p.start, date: startKey } });
+    await new Promise((res) => (tx.oncomplete = res));
+    dbi.close();
+  }, dayInFuture(-21));
+  await page.goto(APP_URL + '#/fortschritt');
+  await page.reload();
+  check('Fortschritt: Erkenntnisse-Bereich', await visible(page, 'h2:text-is("Erkenntnisse")'));
+  check('Fortschritt: Gewichtskurve mit Durchschnitt', (await visible(page, 'section:has(#weight-title) svg.chart-svg')) && (await page.isVisible('section:has(#weight-title) .chart-line')) && (await page.isVisible('section:has(#weight-title) .chart-legend:has-text("Durchschnitt (geglättet)")')));
+  const weightSvg = page.locator('section:has(#weight-title) svg.chart-svg');
+  const box = await weightSvg.boundingBox();
+  await page.mouse.click(box.x + 45, box.y + 100);
+  check('Antippen zeigt einen einzelnen Wert', /86,5 kg/.test(await page.textContent('section:has(#weight-title) .chart-readout')), await page.textContent('section:has(#weight-title) .chart-readout'));
+  await page.click('section:has(#weight-title) summary');
+  check('Werte als Liste', (await page.locator('section:has(#weight-title) tbody tr').count()) >= 2);
+  check('Maße: Kurve Bauch', await page.isVisible('section:has(#measure-title) svg.chart-svg'));
+  check('Training pro Woche: Balken mit Plan-Linie', (await page.locator('section:has(#training-title) .chart-bar').count()) >= 1 && (await page.locator('section:has(#training-title) .chart-goal').count()) === 1);
+  await page.click('section:has(#training-title) .chip:has-text("Bewegtes Gewicht")');
+  check('Bewegtes Gewicht pro Woche', /kg/.test(await page.textContent('section:has(#training-title) .chart-readout')));
+  check('Kraft pro Übung: Auswahl und Kurve', (await page.isVisible('#strength-exercise')) && (await page.isVisible('section:has(#strength-title) svg.chart-svg')));
+  await page.click('section:has(#strength-title) .chip:has-text("Geschätztes Maximum")');
+  check('Geschätztes Maximum mit Erklärung', await visible(page, 'section:has(#strength-title) .chart-explain:has-text("Epley")'));
+  check('Gefühl, Energie, Schlaf: Auswahl', await page.isVisible('section:has(#scale-title) .chip:has-text("Schlaf")'));
+  check('Keine Platzhalter mehr („Phase …“)', (await page.locator('text=/Phase \\d/').count()) === 0);
+  await shot('57-fortschritt', true);
   await page.click('.tabbar >> text=Profil');
 
   /* ---------- 5. Backup erstellen ---------- */
