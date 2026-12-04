@@ -3,10 +3,10 @@
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
 Sie wird nach jeder Bauphase ergänzt.
 
-**Stand:** Phase 5 (Check-ins und Fotos). Beim ersten Start führt dich die App durch die Einrichtung.
+**Stand:** Phase 6 (Motivation und Level). Beim ersten Start führt dich die App durch die Einrichtung.
 Unter **Training** erstellt dir die App einen Wochenplan mit Begründungen und schreibt dein Training live mit.
-Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Motivation, Level und
-Auswertungen kommen in den nächsten Phasen.
+Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** motivieren
+dich Sprüche, dein Staunen-Moment und dein Level. Die Auswertungen (Kurven) kommen in der nächsten Phase.
 
 ---
 
@@ -170,6 +170,47 @@ ersetzt aber keinen Check-in.
 **Schieberegler:** mit dem Finger über das Bild ziehen – links vorher, rechts nachher. Oder **Nebeneinander**.
 
 **Ändern oder löschen:** Unter **„Bisher“** einen Check-in antippen → **„Bearbeiten“** oder **„Check-in löschen“**.
+
+---
+
+## Motivation: Sprüche, Level, Weckruf
+
+**Sprüche:** Oben auf **Heute**, nach dem Training und nach einem Check-in steht ein Spruch. Es gibt zwei Arten:
+- **„Die werden staunen“** – ein Bild im Kopf, wie andere dich sehen werden.
+- **Fakten aus deinen Daten** – z. B. „Bankdrücken: +10 kg seit Oktober“. Diese erscheinen nur, wenn
+  deine Einträge die Zahlen wirklich hergeben (z. B. Kraft erst nach 3 Wochen, Bauchumfang ab 1 cm weniger).
+
+Der gleiche Spruch kommt nicht ständig wieder. Unter **Profil → Sprüche** kannst du **eigene Sprüche**
+hinzufügen und einzelne Sprüche **ausschalten** („An“/„Aus“ antippen).
+
+**Staunen-Moment:** Hast du einen eingetragen (z. B. Urlaub), zeigt Heute den Countdown und ungefähr,
+wie viele Einheiten bis dahin noch liegen (Wochen × deine Einheiten pro Woche inkl. fester Termine).
+
+**Level:** Für Regelmäßigkeit bekommst du Punkte (XP). Antipp auf die Level-Karte auf Heute zeigt alle Regeln
+und alle 12 Level – von **Neustarter** bis **Maschine**.
+
+| Wofür | Punkte |
+|---|---|
+| Einheit abgeschlossen (ab 10 Minuten, Gym ab einem abgehakten Satz) | 20 |
+| Wochenziel geschafft | 50 |
+| Check-in | 30 |
+| Check-in mit Fotos | +15 |
+| Einheit mit Bestleistung | 10 |
+
+**Fair:** Mehr als 2 Einheiten am Tag und mehr als (Wochenziel + feste Termine + 2) pro Woche bringen keine
+Extrapunkte. Check-ins zählen höchstens alle 5 Tage. Die Punkte rechnet die App immer neu aus deinen Einträgen –
+löschst du eine Einheit, fallen ihre Punkte weg. Das sind Faustregeln der App, keine Studie.
+
+Steigst du ein Level auf, feiert die App das beim nächsten Öffnen mit einer kurzen Animation und zeigt,
+was du seit dem letzten Level geschafft hast. **„Weiter“** schließt die Feier.
+
+**Weckruf:** Hast du **eine Woche oder länger** nichts eingetragen (kein Training, kein Check-in), zeigt
+Heute beim Öffnen zuerst einen ehrlichen Weckruf: dein Startfoto, dein Warum, deinen Staunen-Moment und was
+du schon geschafft hast. Darunter ein großer Knopf **„Nächste Einheit starten“** (oder „Plan für diese Woche
+zeigen“). **„Später“** blendet ihn für heute aus. Nach mehr als 2 Wochen Pause plant die App die Gewichte
+automatisch etwas leichter ein.
+
+Es gibt **keine Benachrichtigungen**. Alles erscheint nur, wenn du die App öffnest.
 
 ---
 

@@ -321,12 +321,6 @@ a {
   text-wrap: balance;
 }
 
-.hero-note {
-  margin-top: var(--space-3);
-  color: var(--faint);
-  font-size: var(--fs-small);
-}
-
 .next-session {
   margin-top: var(--space-7);
   padding-top: var(--space-5);

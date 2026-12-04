@@ -54,6 +54,18 @@ function dayInFuture(days) {
   };
   const weiter = () => page.click('button:has-text("Weiter")');
   const question = (text) => visible(page, `h1:has-text("${text}")`);
+  /** Heute öffnen. Erscheint die Level-Feier, wird sie festgehalten und mit „Weiter“ geschlossen. */
+  let levelUps = 0;
+  const heute = async () => {
+    await page.click('.tabbar >> text=Heute');
+    await visible(page, '.level-card');
+    if (await visible(page, 'dialog.level-up[open]', 800)) {
+      levelUps++;
+      await shot(`50-level-up-${levelUps}`);
+      await page.click('dialog.level-up[open] >> button:has-text("Weiter")');
+      await page.waitForSelector('dialog.level-up[open]', { state: 'detached', timeout: 3000 }).catch(() => {});
+    }
+  };
 
   /* ---------- 1. Einrichtung ---------- */
   await page.goto(APP_URL);
@@ -263,6 +275,7 @@ function dayInFuture(days) {
   await shot('24-gym-beenden');
   await page.click('dialog[open] >> button:has-text("Speichern")');
   check('Gespeichert mit Bestleistung', await visible(page, '.notice:has-text("1 neue Bestleistung")'));
+  check('Nach dem Training: Spruch und Punkte', (await visible(page, '.notice .notice-quote[data-quote]')) && (await visible(page, '.notice-xp:has-text("+30 XP")')), await page.textContent('.notice'));
   check('Übersicht zeigt Bestleistung am Satz', await page.isVisible('.detail-record:has-text("Schwerstes Gewicht")'));
   await shot('25-gym-uebersicht', true);
 
@@ -408,7 +421,7 @@ function dayInFuture(days) {
   check('Woche: Einheit als erledigt markiert', await visible(page, '.week-item.is-done:has-text("Ganzkörper A")'));
 
   // Heute: nächste Einheit
-  await page.click('.tabbar >> text=Heute');
+  await heute();
   check('Heute: nächste Einheit mit Start-Knopf', (await visible(page, '.next-label')) && (await page.isVisible('.next-session button:has-text("tarten")')));
   await shot('37-heute-naechste');
 
@@ -454,7 +467,7 @@ function dayInFuture(days) {
   await page.click('.tabbar >> text=Profil');
 
   /* ---------- 4d. Check-ins und Fotos (Phase 5) ---------- */
-  await page.click('.tabbar >> text=Heute');
+  await heute();
   check('Heute: Start-Check-in ist fällig', await visible(page, '.checkin-due:has-text("Start-Check-in")'));
   await page.click('.tabbar >> text=Check-in');
   check('Check-in-Tab: Start-Check-in, Rhythmus wöchentlich am Montag', (await visible(page, 'text=Jeden Montag')) && (await page.isVisible('.checkin-due')));
@@ -550,8 +563,54 @@ function dayInFuture(days) {
   await page.click('.chips--week .chip:has-text("So")');
   check('Rhythmus wöchentlich am Sonntag', await visible(page, 'text=Jeden Sonntag'));
   await shot('45-checkin-tab', true);
-  await page.click('.tabbar >> text=Heute');
+  await heute();
   check('Heute: nächster Check-in', await visible(page, 'text=Nächster Check-in'));
+
+  /* ---------- 4e. Motivation und Level (Phase 6) ---------- */
+  check('Heute: Spruch beim Öffnen', await visible(page, '.hero-quote[data-quote]'));
+  check('Heute: Staunen-Moment mit Countdown', await page.isVisible('.wow-card:has-text("Sommerurlaub")'));
+  check('Heute: Level mit Fortschrittsbalken', await page.isVisible('.level-card [role=progressbar]'));
+  await shot('51-heute-motivation', true);
+  const levelText = await page.textContent('.level-card .level-kicker');
+  check('Level ist aufgestiegen (über Level 1)', levelText !== 'Level 1', levelText);
+  check('Level-Feier ist erschienen', levelUps >= 1, `${levelUps}×`);
+  // Level-Feier gezielt noch einmal: gesehenes Level zurücksetzen
+  await page.evaluate(async () => {
+    const open = indexedDB.open('fitness-app');
+    const dbi = await new Promise((res, rej) => ((open.onsuccess = () => res(open.result)), (open.onerror = rej)));
+    const tx = dbi.transaction(['settings'], 'readwrite');
+    const store = tx.objectStore('settings');
+    const all = await new Promise((res) => (store.getAll().onsuccess = (e) => res(e.target.result)));
+    for (const x of all) store.put({ ...x, levelSeen: 1, levelSeenAt: 0 });
+    await new Promise((res) => (tx.oncomplete = res));
+    dbi.close();
+  });
+  await page.reload();
+  check('Level-Feier mit Rückblick', (await visible(page, 'dialog.level-up[open]')) && (await page.isVisible('dialog.level-up >> text=/Bisher: .*Einheiten/')));
+  await page.waitForTimeout(1200);
+  await shot('52-level-up');
+  await page.click('dialog.level-up[open] >> button:has-text("Weiter")');
+  check('„Weiter“ schließt die Feier', await page.waitForSelector('dialog.level-up[open]', { state: 'detached', timeout: 3000 }).then(() => true, () => false));
+  await page.waitForTimeout(400); // Speichern abwarten
+  await page.reload();
+  check('Feier kommt nicht noch einmal', !(await visible(page, 'dialog.level-up[open]', 1000)));
+  await page.click('.level-card');
+  check('Level-Seite: XP-Regeln und alle 12 Level', (await visible(page, 'h2:text-is("So sammelst du XP")')) && (await count(page, '.level-list li', 12)) && (await page.isVisible('text=/Fair:/')));
+  await shot('53-level-seite', true);
+  await page.click('.tabbar >> text=Profil');
+  await page.click('.row:has-text("Sprüche")');
+  check('Sprüche: Bibliothek mit mindestens 60 Sprüchen', (await visible(page, 'h1:text-is("Sprüche")')) && (await page.locator('.quote-list li').count()) >= 60);
+  check('Sprüche: Platzhalter lesbar', await page.isVisible('section:has(#q-fakt) .quote-text:has-text("[Übung]")'));
+  await page.click('button:has-text("Hinzufügen")');
+  check('Leerer Spruch wird nicht gespeichert', await visible(page, 'text=Schreib mindestens ein paar Wörter.'));
+  await page.getByLabel('Neuer Spruch').fill('Im Sommer will ich mich im Spiegel feiern.');
+  await page.click('button:has-text("Hinzufügen")');
+  check('Eigener Spruch hinzugefügt', await visible(page, 'section:has(#own-title) .quote-text:has-text("im Spiegel feiern")'));
+  await page.locator('section:has(#q-staunen) .quote-toggle').first().click();
+  check('Spruch ausgeblendet', (await visible(page, 'text=/, 1 ausgeblendet/')) && (await page.isVisible('section:has(#q-staunen) li.is-hidden')));
+  await shot('54-sprueche');
+  await page.click('.back-link');
+  check('Profil zeigt eigene und ausgeblendete Sprüche', await visible(page, '.row:has-text("1 eigene · 1 ausgeblendet")'));
   await page.click('.tabbar >> text=Profil');
 
   /* ---------- 5. Backup erstellen ---------- */
@@ -626,6 +685,38 @@ function dayInFuture(days) {
   check('Check-ins sind zurück (2 + Gewicht)', await count(page, '.checkin-row', 3));
   await page.goto(APP_URL + '#/fortschritt/fotos');
   check('Fotos sind zurück', await page.waitForFunction(() => [...document.querySelectorAll('.compare-slider img')].filter((i) => i.complete && i.naturalWidth > 0).length === 2, null, { timeout: 5000 }).then(() => true, () => false));
+
+  /* ---------- 9b. Weckruf nach einer Pause (Phase 6) ---------- */
+  await page.evaluate(async () => {
+    const shift = 20 * 864e5;
+    const key = (t) => {
+      const d = new Date(t);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+    const open = indexedDB.open('fitness-app');
+    const dbi = await new Promise((res, rej) => ((open.onsuccess = () => res(open.result)), (open.onerror = rej)));
+    const tx = dbi.transaction(['workouts', 'checkins'], 'readwrite');
+    const ws = tx.objectStore('workouts');
+    const cs = tx.objectStore('checkins');
+    const workouts = await new Promise((res) => (ws.getAll().onsuccess = (e) => res(e.target.result)));
+    const checkins = await new Promise((res) => (cs.getAll().onsuccess = (e) => res(e.target.result)));
+    for (const w of workouts) ws.put({ ...w, startedAt: w.startedAt - shift });
+    for (const c of checkins) cs.put({ ...c, date: key(new Date(`${c.date}T12:00:00`).getTime() - shift) });
+    await new Promise((res) => (tx.oncomplete = res));
+    dbi.close();
+  });
+  await page.goto(APP_URL + '#/heute');
+  await page.reload();
+  check('Weckruf nach 20 Tagen Pause', (await visible(page, '.comeback')) && (await page.isVisible('.comeback-kicker:has-text("2 Wochen ohne Eintrag")')));
+  check('Weckruf: Startfoto, Warum, Erreichtes', (await page.waitForFunction(() => { const i = document.querySelector('.comeback-photo img'); return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: 3000 }).then(() => true, () => false)) && (await page.isVisible('.comeback-why')) && (await page.isVisible('.comeback-list li:has-text("Einheiten seit")')));
+  check('Weckruf: großer Knopf für die nächste Einheit', await page.isVisible('.comeback .btn-big'));
+  await shot('55-weckruf');
+  await page.evaluate(() => document.querySelector('.comeback').scrollTo(0, 99999));
+  await shot('56-weckruf-unten');
+  await page.click('.comeback button:has-text("Später")');
+  check('„Später“ schließt den Weckruf', await page.waitForSelector('.comeback', { state: 'detached', timeout: 3000 }).then(() => true, () => false));
+  await page.reload();
+  check('Heute kein zweiter Weckruf', !(await visible(page, '.comeback', 1000)));
 
   /* ---------- 10. Keine Fehler ---------- */
   check('Keine Fehler in der Konsole (inkl. Sicherheitsregel)', problems.length === 0, problems.join(' | '));

@@ -338,3 +338,19 @@ Tauschen bietet Übungen mit derselben Bewegung oder Muskelgruppe an.
 ### Vorgeschlagene Pausen im Live-Modus
 
 Grundübungen 2:00, sonst 1:30 – siehe Regel 7.
+
+## Regeln aus Phase 6 (Motivation und Level)
+
+- **Punkte (XP) und Level:** 🔧 Faustregel der App, keine Studie. Ziel: Regelmäßigkeit belohnen, nicht Masse.
+  Darum Obergrenzen (höchstens 2 Einheiten pro Tag, höchstens Wochenziel + feste Termine + 2 pro Woche,
+  Check-ins höchstens alle 5 Tage, Bestleistung einmal pro Einheit). Die Level-Schwellen sind so gewählt,
+  dass man bei 3 Einheiten pro Woche nach etwa einer Woche Level 2 erreicht und die letzten Level erst nach
+  vielen Monaten.
+- **Weckruf ab 7 Tagen ohne Eintrag:** 🔧 Faustregel der App (eine Woche = ein verpasster Wochenplan).
+  Leichtere Gewichte nach Pausen: siehe Regel 9.
+- **Sprüche:** 🔧 selbst geschrieben, keine Zitate von Personen. Fakten-Sprüche nutzen nur deine eigenen Daten
+  und erscheinen erst ab Mindestwerten (Kraft: erster Wert mind. 3 Wochen alt und mind. 2,5 kg mehr;
+  Bauchumfang: mind. 1 cm weniger; Gewicht: geglättet, mind. 1 kg weniger und nur beim Ziel Abnehmen;
+  Lauf: ähnliche Strecke ±15 %, 4–17 Wochen früher, mind. 10 Sekunden schneller).
+- **Geglättetes Gewicht:** 🔧 zeitgewichteter gleitender Durchschnitt (Zeitkonstante 7 Tage). Übliches
+  Rechenverfahren, um Tagesschwankungen auszugleichen; keine Gesundheitsaussage.

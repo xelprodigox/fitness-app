@@ -10,6 +10,7 @@ import { formatDecimal, MEASUREMENTS } from '../../profile/model';
 import { CHECKIN_SCALES, PHOTO_VIEWS, scaleWord, type Photo } from '../../checkin/model';
 import { deleteCheckin, listCheckins, photosOfCheckin, round1, valueBefore, valueSeries, VALUE_KEYS, type ValueKey } from '../../checkin/repo';
 import { PhotoViewer, Thumb, viewLabel } from './PhotoParts';
+import { Quote } from '../motivation/Motivation';
 
 /*
  * Ein Check-in im Detail: Werte mit Veränderung zum letzten Mal und zum Start, Fotos, Ändern, Löschen.
@@ -90,6 +91,7 @@ export function CheckinDetail() {
       {state.saved && (
         <div className="notice" role="status">
           <p className="notice-title">{state.first ? 'Dein Start ist festgehalten.' : 'Gespeichert.'}</p>
+          {!checkin.quick && <Quote situation="checkin" className="notice-text notice-quote" />}
         </div>
       )}
 

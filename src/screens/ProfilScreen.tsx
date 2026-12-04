@@ -72,6 +72,31 @@ export function ProfilScreen() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="motivation-title">
+        <h2 id="motivation-title" className="section-title">
+          Motivation
+        </h2>
+        <div className="rows">
+          <Link to="/level" className="row">
+            <span className="row-label">
+              Level und Punkte
+              <span className="row-sub">Wie du XP sammelst und welche Level es gibt</span>
+            </span>
+            <ChevronRight className="row-chevron" aria-hidden="true" />
+          </Link>
+          <Link to="/profil/sprueche" className="row">
+            <span className="row-label">
+              Sprüche
+              <span className="row-sub">
+                {settings.customQuotes?.length ? `${settings.customQuotes.length} eigene` : 'Eigene hinzufügen'}
+                {settings.hiddenQuotes?.length ? ` · ${settings.hiddenQuotes.length} ausgeblendet` : ''}
+              </span>
+            </span>
+            <ChevronRight className="row-chevron" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="accent-title">
         <h2 id="accent-title" className="section-title">
           Akzentfarbe

@@ -60,14 +60,20 @@ src/
   checkin/schedule.ts  Rhythmus: wann ist ein Check-in fällig (wöchentlich/monatlich, mit Kulanz)
   checkin/repo.ts      Check-ins/Fotos speichern, Verlauf eines Werts, Veränderung seit Start
   checkin/image.ts     Fotos verkleinern (Canvas -> JPEG) und als Bild anzeigen
+  motivation/level.ts  XP und Level (aus den Daten berechnet, mit Obergrenzen gegen Überlastung)
+  motivation/facts.ts  Fakten aus den eigenen Daten (Kraft, Lauf, Maße, Serie, Staunen-Countdown)
+  motivation/quotes.ts Spruch-Bibliothek (≥ 60 Vorlagen mit Platzhaltern) und Auswahl ohne Wiederholung
+  motivation/hooks.ts  Alles für Motivation live aus der Datenbank
+  progress/smooth.ts   Geglätteter Verlauf (zeitgewichteter Durchschnitt) z. B. fürs Gewicht
   lib/                 Hilfsfunktionen (Datum, Zeit, Töne, Speicher, Teilen, Erinnerungen, Plattform)
   hooks/               App-Zustand, Uhr für Timer, Bildschirm anlassen (Wake Lock)
   components/          Leiste unten, Hinweise, Dialog, Formular-Bausteine
   screens/             Einrichtung, Heute, Training, Fortschritt, Check-in, Profil (+ Bearbeiten), Backup
   screens/training/    Gym (live + bearbeiten), Übungsauswahl, Laufen, Intervalle, Nachtragen, Übersicht
   screens/checkin/     Check-in-Formular, Kamera (Posen-Hilfe, Selbstauslöser), Detail, Fotovergleich
+  screens/motivation/  Spruch, Level-Karte, Level-Feier, Staunen-Moment, Weckruf, Level-Seite, Sprüche verwalten
   screens/plan/        Wochenansicht, geplante Einheit (Tauschen, Tag ändern), ganzer Plan, Quellen, Nächste Einheit
-  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css, checkin.css)
+  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css, checkin.css, motivation.css)
 scripts/               Symbole erzeugen, Klick-Test
 QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
 ```
@@ -93,6 +99,6 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 3 | Live-Tracking (Gym, Laufen, Intervalle, Padel, Fußball) | fertig |
 | 4 | Trainingsplan + `QUELLEN.md` | fertig |
 | 5 | Check-ins & Fotos | fertig |
-| 6 | Motivation & Level | offen |
+| 6 | Motivation & Level | fertig |
 | 7 | Fortschritt & Analyse | offen |
 | 8 | Feinschliff, Abschlusstest | offen |

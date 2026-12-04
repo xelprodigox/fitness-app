@@ -6,6 +6,7 @@ import type { CustomExercise } from '../training/exercises';
 import type { Plan } from '../plan/model';
 import type { Checkin, CheckinRhythm, Photo } from '../checkin/model';
 import type { Weekday } from '../profile/model';
+import type { CustomQuote } from '../motivation/quotes';
 
 /*
  * Lokale Datenbank (IndexedDB im Browser, über Dexie.js).
@@ -61,6 +62,17 @@ export interface Settings {
   checkinWeekday?: Weekday;
   /** Tag im Monat (1–28) bei monatlichem Check-in. */
   checkinMonthDay?: number;
+  /** Zuletzt gezeigte Sprüche (IDs), damit derselbe nicht zu oft kommt. */
+  quoteHistory?: string[];
+  /** Ausgeblendete Sprüche (IDs). */
+  hiddenQuotes?: string[];
+  /** Eigene Sprüche. */
+  customQuotes?: CustomQuote[];
+  /** Zuletzt gefeiertes Level und wann (für die Level-Feier). */
+  levelSeen?: number;
+  levelSeenAt?: number;
+  /** Weckruf nach einer Pause an diesem Tag ('JJJJ-MM-TT') weggeklickt. */
+  comebackDismissedDay?: string;
 }
 
 /** Allgemeine App-Werte, die keinem Profil gehören (z. B. welches Profil aktiv ist). */

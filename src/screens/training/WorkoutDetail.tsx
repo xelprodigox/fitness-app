@@ -16,6 +16,8 @@ import { rpeLabel, workoutTitle, type GymWorkout } from '../../training/model';
 import { gymStats } from '../../training/summary';
 import { feelingLabel } from '../../training/ui';
 import { NotFound } from './LiveScreen';
+import { useMotivation } from '../../motivation/hooks';
+import { Quote } from '../motivation/Motivation';
 
 /*
  * Eine fertige Einheit ansehen, bearbeiten oder löschen.
@@ -41,6 +43,7 @@ export function WorkoutDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gymKey, profileId]);
 
+  const m = useMotivation();
   const exerciseOf = (exId: string) => findExercise(exId, custom);
   const records = useMemo(
     () => (workout?.type === 'gym' && history ? recordsInWorkout(workout, history.sets, (x) => findExercise(x, custom)) : new Map<string, RecordKind>()),
@@ -61,6 +64,11 @@ export function WorkoutDetail() {
       </main>
     );
   }
+
+  // Punkte, die diese Einheit gebracht hat (Einheit, Wochenziel, Bestleistung).
+  const xpGained = m
+    ? m.events.filter((e) => e.at === workout.startedAt && e.kind !== 'checkin' && e.kind !== 'photos').reduce((sum, e) => sum + e.xp, 0)
+    : 0;
 
   const remove = async () => {
     await deleteWorkout(db, workout.id);
@@ -95,6 +103,12 @@ export function WorkoutDetail() {
               ? `${records.size} ${records.size === 1 ? 'neue Bestleistung' : 'neue Bestleistungen'} heute. Stark.`
               : 'Wieder eine Einheit mehr. Genau so geht Dranbleiben.'}
           </p>
+          <Quote situation={records.size > 0 ? 'bestleistung' : 'training'} className="notice-text notice-quote" />
+          {xpGained > 0 && (
+            <p className="notice-xp num">
+              +{xpGained} XP · Level {m!.level.current.level}: {m!.level.current.name}
+            </p>
+          )}
         </div>
       )}
 

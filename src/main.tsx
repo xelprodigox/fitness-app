@@ -7,6 +7,7 @@ import './styles/app.css';
 import './styles/training.css';
 import './styles/plan.css';
 import './styles/checkin.css';
+import './styles/motivation.css';
 
 // Gemerkte Akzentfarbe sofort setzen (vor dem ersten Bild).
 applyCachedAccent();

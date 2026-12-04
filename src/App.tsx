@@ -29,6 +29,8 @@ import { SourcesScreen } from './screens/plan/SourcesScreen';
 import { CheckinEditScreen, CheckinNewScreen } from './screens/checkin/CheckinForm';
 import { CheckinDetail } from './screens/checkin/CheckinDetail';
 import { PhotoCompare } from './screens/checkin/PhotoCompare';
+import { LevelScreen } from './screens/motivation/LevelScreen';
+import { QuotesScreen } from './screens/motivation/QuotesScreen';
 
 /*
  * Navigation über den Teil nach dem "#" in der Adresse (z. B. …/#/profil).
@@ -58,6 +60,8 @@ const router = createHashRouter([
       { path: 'checkin/:id/bearbeiten', element: <CheckinEditScreen /> },
       { path: 'profil', element: <ProfilScreen /> },
       { path: 'profil/backup', element: <BackupScreen /> },
+      { path: 'profil/sprueche', element: <QuotesScreen /> },
+      { path: 'level', element: <LevelScreen /> },
       { path: 'profil/:section', element: <ProfilEditScreen /> },
       { path: '*', element: <Navigate to="/heute" replace /> },
     ],

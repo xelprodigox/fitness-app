@@ -1,0 +1,455 @@
+/* ---------- Motivation: Sprüche, Level, Staunen-Moment, Weckruf (Phase 6) ---------- */
+
+/* Spruch oben auf "Heute": groß, aber so, dass auch lange Sprüche passen */
+.hero-quote {
+  font-size: clamp(1.85rem, 8.6vw, 2.5rem);
+  line-height: 1.02;
+}
+
+.notice-quote {
+  color: var(--chalk);
+}
+
+.notice-xp {
+  margin-top: var(--space-3);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+/* Staunen-Moment */
+.wow-card {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.wow-kicker,
+.level-kicker,
+.level-up-kicker,
+.comeback-kicker,
+.comeback-label {
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  font-stretch: var(--stretch-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wow-title {
+  margin-top: var(--space-1);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wow-card .section-text {
+  margin-top: var(--space-2);
+  margin-bottom: 0;
+}
+
+.wow-empty {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+}
+
+/* Balken auch als <span> (in der Karte) als Block */
+.level-track,
+.level-fill {
+  display: block;
+}
+
+/* Level-Karte auf Heute */
+.level-card {
+  display: block;
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.level-card:active {
+  background: var(--raised);
+}
+
+.level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.level-head > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.level-name {
+  font-size: var(--fs-h2);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.level-screen-name {
+  margin-top: var(--space-1);
+}
+
+.level-track--big {
+  height: 16px;
+  border-radius: 8px;
+  margin-top: var(--space-5);
+}
+
+.level-track--big .level-fill {
+  border-radius: 8px;
+}
+
+/* XP-Regeln */
+.xp-rules {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.xp-rules li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.xp-rules strong {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Alle Level */
+.level-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-list li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+}
+
+.level-list li.is-reached {
+  color: var(--chalk);
+}
+
+.level-list-no {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 800;
+}
+
+.level-list li.is-reached .level-list-no {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+.level-list li.is-current .level-list-no {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.level-list-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.level-list-name {
+  font-weight: 700;
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+}
+
+.level-list-story {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.level-list li:not(.is-reached) .level-list-story {
+  color: var(--faint);
+}
+
+.level-list-xp {
+  padding-top: var(--space-2);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.level-list li.is-reached .level-list-xp {
+  color: var(--accent);
+}
+
+/* Level-Feier */
+.level-up {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.level-up-kicker {
+  margin-top: var(--space-6);
+}
+
+.level-up-name {
+  margin-top: var(--space-1);
+  font-size: var(--fs-h1);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.level-up-story {
+  margin: var(--space-3) 0;
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+}
+
+.level-up .dialog-text {
+  text-align: left;
+}
+
+/* Strahlen hinter dem Level-Namen */
+.level-burst {
+  position: absolute;
+  top: 5.2rem;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.level-burst span {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 46px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: rotate(calc(var(--i) * 30deg)) translateX(28px) scaleX(0.2);
+  opacity: 0;
+  animation: level-ray 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 30ms) both;
+}
+
+@keyframes level-ray {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 30deg)) translateX(12px) scaleX(0.2);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 30deg)) translateX(120px) scaleX(1);
+  }
+}
+
+.level-up-name {
+  animation: level-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes level-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-burst span,
+  .level-up-name {
+    animation: none;
+  }
+  .level-burst span {
+    opacity: 0;
+  }
+}
+
+/* Weckruf nach einer Pause: ganzer Bildschirm */
+.comeback {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  padding: calc(env(safe-area-inset-top) + var(--space-5)) var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-5));
+}
+
+.comeback-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.comeback-title {
+  margin-top: var(--space-2);
+  font-size: var(--fs-h1);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.comeback-quote {
+  margin-top: var(--space-4);
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+}
+
+.comeback-photo {
+  margin: var(--space-5) 0 0;
+}
+
+.comeback-photo img {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: cover;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.comeback-photo figcaption {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.comeback-block {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.comeback-why {
+  margin-top: var(--space-1);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.comeback-text {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+
+.comeback-list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comeback-list li {
+  padding: var(--space-1) 0 var(--space-1) var(--space-5);
+  position: relative;
+  font-weight: 600;
+}
+
+.comeback-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.75em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.comeback .section-text {
+  margin-top: var(--space-4);
+}
+
+.comeback .btn-row {
+  flex-direction: column;
+  margin-top: var(--space-5);
+}
+
+/* Sprüche verwalten */
+.quote-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.quote-list li.is-hidden .quote-text {
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.quote-text {
+  line-height: 1.4;
+}
+
+.quote-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.quote-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-content: center;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.quote-toggle[aria-pressed='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
