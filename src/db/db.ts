@@ -4,6 +4,8 @@ import { emptyProfileData, type ProfileData } from '../profile/model';
 import type { IntervalTemplate, Workout } from '../training/model';
 import type { CustomExercise } from '../training/exercises';
 import type { Plan } from '../plan/model';
+import type { Checkin, CheckinRhythm, Photo } from '../checkin/model';
+import type { Weekday } from '../profile/model';
 
 /*
  * Lokale Datenbank (IndexedDB im Browser, über Dexie.js).
@@ -54,6 +56,11 @@ export interface Settings {
   installHintDismissed?: boolean;
   /** Töne im Training (Pausenende, Intervallwechsel). Fehlt = an. */
   soundOff?: boolean;
+  /** Check-in-Rhythmus. Fehlt = wöchentlich am Montag. */
+  checkinRhythm?: CheckinRhythm;
+  checkinWeekday?: Weekday;
+  /** Tag im Monat (1–28) bei monatlichem Check-in. */
+  checkinMonthDay?: number;
 }
 
 /** Allgemeine App-Werte, die keinem Profil gehören (z. B. welches Profil aktiv ist). */
@@ -75,6 +82,8 @@ export class FitnessDB extends Dexie {
   exercises!: EntityTable<CustomExercise, 'id'>;
   intervalTemplates!: EntityTable<IntervalTemplate, 'id'>;
   plans!: EntityTable<Plan, 'id'>;
+  checkins!: EntityTable<Checkin, 'id'>;
+  photos!: EntityTable<Photo, 'id'>;
 
   constructor(name = 'fitness-app') {
     super(name);
@@ -95,6 +104,13 @@ export class FitnessDB extends Dexie {
     // Version 3 (Phase 4): Trainingspläne. Index nach Profil + Status (aktiver Plan).
     this.version(3).stores({
       plans: 'id, [profileId+status]',
+    });
+    // Version 4 (Phase 5): Check-ins und Fortschrittsfotos (Fotos als Blob, nur auf dem Gerät).
+    // Indizes: Check-ins nach Profil + Tag; Fotos nach Profil + Ansicht + Tag (Vergleich, Posen-Hilfe)
+    // und nach Check-in (Fotos eines Check-ins).
+    this.version(4).stores({
+      checkins: 'id, [profileId+date]',
+      photos: 'id, [profileId+view+date], checkinId',
     });
   }
 }

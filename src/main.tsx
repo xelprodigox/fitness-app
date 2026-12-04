@@ -6,6 +6,7 @@ import { requestPersistentStorage, requestPersistentStorageOnFirstTap } from './
 import './styles/app.css';
 import './styles/training.css';
 import './styles/plan.css';
+import './styles/checkin.css';
 
 // Gemerkte Akzentfarbe sofort setzen (vor dem ersten Bild).
 applyCachedAccent();

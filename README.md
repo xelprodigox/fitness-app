@@ -56,13 +56,18 @@ src/
   plan/why.ts          Texte für „Warum?“ (1–3 Sätze) mit Quellen-IDs
   plan/sources.ts      Quellenliste (wie QUELLEN.md) mit Prüf-Status
   plan/ui.tsx, hooks.ts „Warum?“-Knopf, Hinweis, Kurztexte, Plan laden, Einheit starten
+  checkin/model.ts     Check-ins und Fotos (Typen, Ansichten, Skalen)
+  checkin/schedule.ts  Rhythmus: wann ist ein Check-in fällig (wöchentlich/monatlich, mit Kulanz)
+  checkin/repo.ts      Check-ins/Fotos speichern, Verlauf eines Werts, Veränderung seit Start
+  checkin/image.ts     Fotos verkleinern (Canvas -> JPEG) und als Bild anzeigen
   lib/                 Hilfsfunktionen (Datum, Zeit, Töne, Speicher, Teilen, Erinnerungen, Plattform)
   hooks/               App-Zustand, Uhr für Timer, Bildschirm anlassen (Wake Lock)
   components/          Leiste unten, Hinweise, Dialog, Formular-Bausteine
   screens/             Einrichtung, Heute, Training, Fortschritt, Check-in, Profil (+ Bearbeiten), Backup
   screens/training/    Gym (live + bearbeiten), Übungsauswahl, Laufen, Intervalle, Nachtragen, Übersicht
+  screens/checkin/     Check-in-Formular, Kamera (Posen-Hilfe, Selbstauslöser), Detail, Fotovergleich
   screens/plan/        Wochenansicht, geplante Einheit (Tauschen, Tag ändern), ganzer Plan, Quellen, Nächste Einheit
-  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css)
+  styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css, checkin.css)
 scripts/               Symbole erzeugen, Klick-Test
 QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
 ```
@@ -76,7 +81,7 @@ QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
 - Laufende Einheiten werden bei jeder Änderung gespeichert. Timer rechnen nur mit Zeitpunkten
   (`endsAt`, `runningSince`, `phaseStartedAt`), damit sie das Schließen der App überstehen.
 
-Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene) · 3 = `plans` (aktiver + alte Pläne; Einheiten verweisen per `plan` auf die geplante Einheit).
+Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene) · 3 = `plans` (aktiver + alte Pläne; Einheiten verweisen per `plan` auf die geplante Einheit) · 4 = `checkins`, `photos` (Fotos als Blob: groß + Vorschaubild).
 
 ## Phasen
 
@@ -87,7 +92,7 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 2 | Onboarding & Profil | fertig |
 | 3 | Live-Tracking (Gym, Laufen, Intervalle, Padel, Fußball) | fertig |
 | 4 | Trainingsplan + `QUELLEN.md` | fertig |
-| 5 | Check-ins & Fotos | offen |
+| 5 | Check-ins & Fotos | fertig |
 | 6 | Motivation & Level | offen |
 | 7 | Fortschritt & Analyse | offen |
 | 8 | Feinschliff, Abschlusstest | offen |

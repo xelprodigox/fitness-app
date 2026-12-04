@@ -26,6 +26,9 @@ import { WorkoutDetail } from './screens/training/WorkoutDetail';
 import { PlanScreen } from './screens/plan/PlanScreen';
 import { PlanSessionScreen } from './screens/plan/PlanSessionScreen';
 import { SourcesScreen } from './screens/plan/SourcesScreen';
+import { CheckinEditScreen, CheckinNewScreen } from './screens/checkin/CheckinForm';
+import { CheckinDetail } from './screens/checkin/CheckinDetail';
+import { PhotoCompare } from './screens/checkin/PhotoCompare';
 
 /*
  * Navigation über den Teil nach dem "#" in der Adresse (z. B. …/#/profil).
@@ -48,7 +51,11 @@ const router = createHashRouter([
       { path: 'training/plan/:sessionId', element: <PlanSessionScreen /> },
       { path: 'training/quellen', element: <SourcesScreen /> },
       { path: 'fortschritt', element: <FortschrittScreen /> },
+      { path: 'fortschritt/fotos', element: <PhotoCompare /> },
       { path: 'checkin', element: <CheckinScreen /> },
+      { path: 'checkin/neu', element: <CheckinNewScreen /> },
+      { path: 'checkin/:id', element: <CheckinDetail /> },
+      { path: 'checkin/:id/bearbeiten', element: <CheckinEditScreen /> },
       { path: 'profil', element: <ProfilScreen /> },
       { path: 'profil/backup', element: <BackupScreen /> },
       { path: 'profil/:section', element: <ProfilEditScreen /> },

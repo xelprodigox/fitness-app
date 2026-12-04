@@ -25,7 +25,7 @@ describe('Backup', () => {
     await source.settings.update(profileId, { accent: 'rot', lastBackupAt: 5000 });
 
     const { bytes, manifest } = await createBackup(source, '0.1.0', 9999);
-    expect(manifest.counts).toEqual({ meta: 2, profiles: 1, settings: 1, workouts: 0, exercises: 0, intervalTemplates: 0, plans: 0 });
+    expect(manifest.counts).toEqual({ meta: 2, profiles: 1, settings: 1, workouts: 0, exercises: 0, intervalTemplates: 0, plans: 0, checkins: 0, photos: 0 });
     expect(manifest.exportedAt).toBe(9999);
 
     // In eine andere Datenbank mit anderem Inhalt importieren -> wird komplett ersetzt.

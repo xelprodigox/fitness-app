@@ -438,7 +438,7 @@ function StartForm({ data, set, errors }: SectionProps) {
           />
         ))}
       </div>
-      <p className="field-hint">Startfotos machst du beim ersten Check-in. Die Kamera mit Posen-Hilfe kommt in Phase 5.</p>
+      <p className="field-hint">Startfotos machst du beim ersten Check-in (Tab „Check-in“). Dort hilft dir die Kamera mit Selbstauslöser.</p>
     </>
   );
 }

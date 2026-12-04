@@ -32,7 +32,8 @@ function dayInFuture(days) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  // Künstliche Kamera (Testbild), damit der Klick-Test die Foto-Aufnahme prüfen kann.
+  const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const context = await browser.newContext({
     viewport: { width: 393, height: 852 },
     deviceScaleFactor: shotDir ? 2 : 1,
@@ -40,6 +41,7 @@ function dayInFuture(days) {
     hasTouch: true,
     acceptDownloads: true,
     locale: 'de-DE',
+    permissions: ['camera'],
   });
   const page = await context.newPage();
   const problems = [];
@@ -451,11 +453,112 @@ function dayInFuture(days) {
   await page.click('.back-link');
   await page.click('.tabbar >> text=Profil');
 
+  /* ---------- 4d. Check-ins und Fotos (Phase 5) ---------- */
+  await page.click('.tabbar >> text=Heute');
+  check('Heute: Start-Check-in ist fällig', await visible(page, '.checkin-due:has-text("Start-Check-in")'));
+  await page.click('.tabbar >> text=Check-in');
+  check('Check-in-Tab: Start-Check-in, Rhythmus wöchentlich am Montag', (await visible(page, 'text=Jeden Montag')) && (await page.isVisible('.checkin-due')));
+  await page.click('a:has-text("Start-Check-in machen")');
+  check('Formular: Start-Check-in', await visible(page, 'h1:text-is("Start-Check-in")'));
+  await page.click('button:has-text("Speichern")');
+  check('Leerer Check-in wird nicht gespeichert', await visible(page, '.form-error:has-text("mindestens einen Wert")'));
+  await page.getByLabel('Gewicht', { exact: true }).fill('86,1');
+  await page.getByLabel('Bauch').fill('94');
+  await page.getByLabel('Oberarm').fill('3');
+  await page.click('.scale >> nth=0 >> button:text-is("7")');
+  await page.click('.scale >> nth=2 >> button:text-is("8")');
+  await page.fill('textarea', 'Guter Start.');
+  await page.click('button:has-text("Speichern")');
+  check('Unsinniger Wert wird abgelehnt', await visible(page, '.field-error:has-text("zwischen 15 und 70 cm")'));
+  await page.getByLabel('Oberarm').fill('36,5');
+
+  // Foto vorne mit der Kamera (Testbild)
+  await page.click('button[aria-label="Foto Vorne aufnehmen"]');
+  check('Kamera öffnet sich mit Selbstauslöser', (await visible(page, '.cam')) && (await page.isVisible('.cam-timer')));
+  check('Kamerabild läuft', await page.waitForSelector('.cam-shutter:not([disabled])', { timeout: 8000 }).then(() => true, () => false));
+  await shot('40-kamera');
+  await page.click('.cam-chip:has-text("Sofort")');
+  await page.click('.cam-shutter');
+  check('Vorschau: „Passt das Foto?“', await visible(page, 'text=Passt das Foto?', 5000));
+  await page.click('button:has-text("Foto nehmen")');
+  check('Foto vorne im Formular', await visible(page, '.photo-slot img[alt="Foto Vorne"]'));
+  // Foto Seite aus der "Galerie" (Datei)
+  const jpg = path.join(os.tmpdir(), 'seite.jpg');
+  await page.screenshot({ path: jpg, type: 'jpeg' });
+  await page.click('button[aria-label="Foto Seite aufnehmen"]');
+  await page.setInputFiles('.cam input[type=file]', jpg);
+  await page.click('button:has-text("Foto nehmen")');
+  check('Foto Seite aus der Galerie', await visible(page, '.photo-slot img[alt="Foto Seite"]'));
+  await shot('41-checkin-formular', true);
+  await page.click('button:has-text("Speichern")');
+  check('Start-Check-in gespeichert', (await visible(page, '.notice:has-text("Dein Start ist festgehalten.")')) && (await page.isVisible('.ci-values >> text=86,1')));
+  check('Veränderung zum Startgewicht aus der Einrichtung', await page.isVisible('.ci-sub:has-text("−0,4 seit")'));
+  check('Gefühl und Schlaf angezeigt', (await page.isVisible('.stats >> text=Gefühl')) && (await page.isVisible('.stats >> text=Schlaf')));
+  check('Zwei Fotos gespeichert', await count(page, '.photo-grid-item', 2));
+  await shot('42-checkin-detail', true);
+  await page.click('.photo-grid-item >> nth=0');
+  check('Großansicht mit „Teilen / Sichern“', await visible(page, '.photo-viewer button:has-text("Teilen / Sichern")'));
+  await page.click('.photo-viewer button[aria-label="Schließen"]');
+
+  // Zweiter Check-in mit Posen-Hilfe und Selbstauslöser
+  await page.click('.back-link');
+  check('Nächster Check-in wird angezeigt', await visible(page, '.checkin-next:has-text("Nächster Check-in")'));
+  await page.click('a:has-text("Jetzt eintragen")');
+  check('Formular zeigt das letzte Gewicht', await visible(page, 'text=Letztes Mal: 86,1 kg'));
+  await page.getByLabel('Gewicht', { exact: true }).fill('85,4');
+  await page.click('button[aria-label="Foto Vorne aufnehmen"]');
+  check('Posen-Hilfe: letztes Foto liegt über dem Kamerabild', await visible(page, '.cam-ghost'));
+  await page.waitForSelector('.cam-shutter:not([disabled])', { timeout: 8000 });
+  await page.click('.cam-chip:has-text("3 s")');
+  await page.click('.cam-shutter');
+  check('Selbstauslöser zählt herunter', await visible(page, '.cam-countdown'));
+  await shot('43-kamera-posenhilfe');
+  check('Nach dem Countdown: Foto da', await visible(page, 'text=Passt das Foto?', 8000));
+  await page.click('button:has-text("Foto nehmen")');
+  await page.click('button:has-text("Speichern")');
+  check('Zweiter Check-in: −0,7 kg seit dem letzten Mal', await visible(page, '.ci-sub:has-text("−0,7 seit")'));
+
+  // Fotos vergleichen
+  await page.click('a:has-text("Fotos vergleichen")');
+  check('Vergleich: Schieberegler mit Start und heute', (await visible(page, '.compare-slider')) && (await page.locator('.compare-slider img').count()) === 2);
+  await page.locator('.compare-slider input[type=range]').fill('30');
+  check('Schieberegler bewegt die Trennlinie', (await page.getAttribute('.compare-after', 'style')).includes('30%'));
+  await shot('44-vergleich-regler');
+  await page.click('button:has-text("Nebeneinander")');
+  check('Vergleich nebeneinander', await count(page, '.compare-side figure', 2));
+  await page.click('.segment:has-text("Rücken")');
+  check('Ansicht ohne Fotos: Hinweis', await visible(page, 'text=Noch kein Foto von dieser Seite'));
+  await page.click('.back-link');
+
+  // Ändern, schnelles Gewicht, Rhythmus
+  await page.click('.tabbar >> text=Check-in');
+  check('Liste: zwei Check-ins', await count(page, '.checkin-row', 2));
+  await page.click('.checkin-row >> nth=0');
+  await page.click('a:has-text("Bearbeiten")');
+  check('Bearbeiten: Werte und Foto sind drin', (await visible(page, 'h1:text-is("Check-in ändern")')) && (await page.isVisible('.photo-slot img[alt="Foto Vorne"]')));
+  await page.getByLabel('Gewicht', { exact: true }).fill('85,2');
+  await page.click('button:has-text("Speichern")');
+  check('Änderung gespeichert', await visible(page, '.ci-values >> text=85,2'));
+  await page.click('.back-link');
+  await page.click('button:has-text("Nur Gewicht eintragen")');
+  await page.fill('dialog[open] input', '85');
+  await page.click('dialog[open] >> button:has-text("Speichern")');
+  check('Nur Gewicht: eigener Eintrag, zählt nicht als Check-in', (await visible(page, '.checkin-row:has-text("Nur Gewicht")')) && (await page.isVisible('.checkin-next')));
+  await page.click('.segment:has-text("Monatlich")');
+  check('Rhythmus monatlich mit Tag im Monat', await visible(page, 'text=Jeden Monat am 1.'));
+  await page.click('.segment:has-text("Wöchentlich")');
+  await page.click('.chips--week .chip:has-text("So")');
+  check('Rhythmus wöchentlich am Sonntag', await visible(page, 'text=Jeden Sonntag'));
+  await shot('45-checkin-tab', true);
+  await page.click('.tabbar >> text=Heute');
+  check('Heute: nächster Check-in', await visible(page, 'text=Nächster Check-in'));
+  await page.click('.tabbar >> text=Profil');
+
   /* ---------- 5. Backup erstellen ---------- */
   await page.click('text=Backup und Wiederherstellen');
   await page.click('button:has-text("Backup erstellen")');
   await page.waitForSelector('button:has-text("Backup sichern")');
-  check('Backup wird erstellt', /Fertig: .* mit \d+ Einträgen/.test(await page.textContent('.status')));
+  check('Backup wird erstellt (mit 3 Fotos)', /Fertig: .* mit \d+ Einträgen und 3 Fotos/.test(await page.textContent('.status')), await page.textContent('.status'));
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('button:has-text("Backup sichern")')]);
   const backupPath = path.join(shotDir || os.tmpdir(), download.suggestedFilename());
   await download.saveAs(backupPath);
@@ -519,6 +622,10 @@ function dayInFuture(days) {
   await page.click('.tabbar >> text=Training');
   check('Trainingsverlauf ist zurück (5 Einheiten)', await count(page, '.history-row', 5));
   check('Trainingsplan ist zurück', await visible(page, '.week-meta:has-text("Woche 1 von 6")'));
+  await page.click('.tabbar >> text=Check-in');
+  check('Check-ins sind zurück (2 + Gewicht)', await count(page, '.checkin-row', 3));
+  await page.goto(APP_URL + '#/fortschritt/fotos');
+  check('Fotos sind zurück', await page.waitForFunction(() => [...document.querySelectorAll('.compare-slider img')].filter((i) => i.complete && i.naturalWidth > 0).length === 2, null, { timeout: 5000 }).then(() => true, () => false));
 
   /* ---------- 10. Keine Fehler ---------- */
   check('Keine Fehler in der Konsole (inkl. Sicherheitsregel)', problems.length === 0, problems.join(' | '));

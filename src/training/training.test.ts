@@ -185,7 +185,7 @@ describe('Einheiten in der Datenbank', () => {
     const database = new FitnessDB(name);
     expect(await database.profiles.get('p1')).toMatchObject({ why: 'Weil ich es will' });
     expect((await database.settings.get('p1'))?.accent).toBe('orange');
-    expect(database.verno).toBe(3);
+    expect(database.verno).toBe(4);
     expect(await database.workouts.count()).toBe(0);
   });
 
@@ -236,7 +236,7 @@ describe('Einheiten in der Datenbank', () => {
     await source.intervalTemplates.add({ id: 't1', profileId, name: '6×3', config: BUILTIN_TEMPLATES[0].config, createdAt: 2 });
 
     const { bytes, manifest } = await createBackup(source, '0.3.0');
-    expect(manifest.dbVersion).toBe(3);
+    expect(manifest.dbVersion).toBe(4);
     expect(manifest.counts).toMatchObject({ workouts: 1, exercises: 1, intervalTemplates: 1 });
 
     const target = new FitnessDB(freshName());

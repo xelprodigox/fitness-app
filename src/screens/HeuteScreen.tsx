@@ -3,6 +3,7 @@ import { InstallHint } from '../components/InstallHint';
 import { formatDate, formatWeekday } from '../lib/dates';
 import { ActiveWorkoutBanner } from '../training/ui';
 import { NextSession } from './plan/NextSession';
+import { CheckinStatusCard } from './CheckinScreen';
 
 export function HeuteScreen() {
   const now = Date.now();
@@ -38,8 +39,7 @@ export function HeuteScreen() {
         <h2 id="checkin-title" className="section-title">
           Check-in
         </h2>
-        <p className="section-text">Fällige Check-ins erscheinen hier, sobald du deinen Rhythmus eingestellt hast.</p>
-        <p className="soon">Kommt in Phase 5</p>
+        <CheckinStatusCard compact />
       </section>
     </main>
   );

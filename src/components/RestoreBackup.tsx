@@ -12,7 +12,8 @@ export function describeContent(manifest: BackupManifest): string {
   const entries = Object.entries(manifest.counts)
     .filter(([table]) => table !== 'meta')
     .reduce((sum, [, n]) => sum + n, 0);
-  const files = manifest.fileCount;
+  // Jedes Foto liegt zweimal in der ZIP (groß + Vorschaubild) -> Fotos nach Zeilen der Foto-Tabelle zählen.
+  const files = manifest.counts.photos ?? manifest.fileCount;
   const entryText = `${entries} ${entries === 1 ? 'Eintrag' : 'Einträgen'}`;
   if (files === 0) return `${entryText}, ohne Fotos`;
   return `${entryText} und ${files} ${files === 1 ? 'Foto' : 'Fotos'}`;

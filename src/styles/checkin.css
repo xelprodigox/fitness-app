@@ -1,0 +1,482 @@
+/*
+ * Check-ins und Fotos (Phase 5): Werte-Liste, Foto-Plätze, Kamera, Großansicht, Vergleich.
+ */
+
+.checkin-next {
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.checkin-next strong {
+  color: var(--chalk);
+  font-weight: 650;
+}
+
+.form-error {
+  margin-top: var(--space-5);
+}
+
+/* ---------- Werte eines Check-ins ---------- */
+
+.ci-values {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.ci-values li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ci-label {
+  color: var(--muted);
+}
+
+.ci-value {
+  font-size: var(--fs-lead);
+  font-weight: 800;
+  font-stretch: var(--stretch-label);
+  text-align: right;
+}
+
+.ci-value small {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ci-sub {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.stats dd small {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  font-stretch: 100%;
+  color: var(--muted);
+}
+
+/* ---------- Foto-Plätze im Formular ---------- */
+
+.photo-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.photo-slot {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+  min-width: 0;
+}
+
+.photo-slot-btn {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.photo-slot-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--accent);
+}
+
+.photo-slot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-slot-label {
+  font-weight: 650;
+}
+
+.photo-slot-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.thumb--empty {
+  display: block;
+  background: var(--surface);
+}
+
+/* Fotos eines Check-ins */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.photo-grid-item {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.photo-grid-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+/* ---------- Kamera und Großansicht (Vollbild) ---------- */
+
+.cam,
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: var(--chalk);
+  padding: var(--safe-top) 0 var(--safe-bottom);
+}
+
+.cam-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.cam-title {
+  font-weight: 700;
+  font-stretch: var(--stretch-label);
+  font-size: var(--fs-lead);
+  text-align: center;
+}
+
+.cam-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: inherit;
+  cursor: pointer;
+}
+
+.cam-icon:disabled {
+  opacity: 0.35;
+}
+
+span.cam-icon {
+  background: transparent;
+}
+
+.cam-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cam-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cam-media.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.cam-ghost {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.cam-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 9rem;
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  color: var(--accent);
+  text-shadow: 0 4px 24px rgb(0 0 0 / 0.6);
+}
+
+.cam-wait,
+.cam-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--muted);
+}
+
+.cam-error p {
+  max-width: 32ch;
+  color: var(--chalk);
+}
+
+.cam-bottom {
+  flex: none;
+  padding: var(--space-3) var(--gutter) var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cam-hint {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+
+.cam-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.cam-timer {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.cam-chip {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--chalk);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cam-chip[aria-checked='true'],
+.cam-chip[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cam-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.cam-actions .btn {
+  flex: 1;
+  max-width: 220px;
+  gap: var(--space-2);
+}
+
+.cam-side {
+  width: 72px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--chalk);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.cam-side:disabled {
+  opacity: 0.4;
+}
+
+.cam-shutter {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 5px solid var(--chalk);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.cam-shutter:disabled {
+  opacity: 0.4;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Vergleich ---------- */
+
+.compare-pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.compare-pick .field-label {
+  margin: 0;
+}
+
+.compare-gap {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.compare-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.compare-side figure {
+  margin: 0;
+}
+
+.compare-side img,
+.compare-single {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.compare-side figcaption {
+  margin-top: var(--space-1);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.compare-slider {
+  position: relative;
+  width: 100%;
+  max-height: 70dvh;
+  margin: var(--space-4) auto 0;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--surface);
+  touch-action: pan-y;
+}
+
+.compare-slider img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+.compare-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+
+.compare-tag {
+  position: absolute;
+  top: var(--space-2);
+  padding: 2px var(--space-2);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.6);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.compare-tag--left {
+  left: var(--space-2);
+}
+
+.compare-tag--right {
+  right: var(--space-2);
+}
+
+.compare-slider input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.compare-help {
+  margin-top: var(--space-3);
+}
+
+.stats + .detail-note,
+.ci-values + .detail-note {
+  margin-top: var(--space-4);
+}

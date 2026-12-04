@@ -3,10 +3,10 @@
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, sicherst und aktuell hältst.
 Sie wird nach jeder Bauphase ergänzt.
 
-**Stand:** Phase 4 (Trainingsplan). Beim ersten Start führt dich die App durch die Einrichtung.
-Unter **Training** erstellt dir die App jetzt einen Wochenplan aus deinem Profil – mit Begründung und
-Quelle für jeden Teil. Gym, Laufen und Intervalle schreibst du live mit, Padel, Fußball und andere
-Sportarten trägst du ein. Check-ins, Fotos und Motivation kommen in den nächsten Phasen.
+**Stand:** Phase 5 (Check-ins und Fotos). Beim ersten Start führt dich die App durch die Einrichtung.
+Unter **Training** erstellt dir die App einen Wochenplan mit Begründungen und schreibt dein Training live mit.
+Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Motivation, Level und
+Auswertungen kommen in den nächsten Phasen.
 
 ---
 
@@ -135,6 +135,44 @@ Ohne Plan trainieren geht weiter: Im Training-Tab unter **„Frei trainieren“*
 
 ---
 
+## Check-in und Fortschrittsfotos
+
+Unten auf **Check-in** tippen.
+
+**Der erste Check-in ist der Start-Check-in.** Danach erinnert dich die App im eingestellten Rhythmus –
+nur beim Öffnen der App, ohne Benachrichtigung. Den Rhythmus stellst du auf der Check-in-Seite unter
+**Rhythmus** ein: **wöchentlich** (mit Wochentag) oder **monatlich** (mit Tag im Monat).
+
+**So geht ein Check-in:**
+1. **„Check-in starten“** (bzw. „Start-Check-in machen“) antippen.
+2. Gewicht und Maße eintragen. Unter jedem Feld steht dein Wert vom letzten Mal.
+   Am besten morgens vor dem Frühstück, immer unter gleichen Bedingungen.
+3. Gefühl, Energie und Schlaf von 1 bis 10 antippen, optional eine Notiz.
+4. **Fotos:** Auf „Vorne“, „Seite“ oder „Rücken“ tippen. Die Kamera öffnet sich in der App.
+   - Beim ersten Mal fragt das iPhone, ob die App die Kamera benutzen darf → **Erlauben**.
+   - **Selbstauslöser:** „Sofort“, „3 s“ oder „10 s“. Mit 10 Sekunden hast du Zeit, das iPhone hinzustellen
+     und zurückzutreten.
+   - **Posen-Hilfe:** Ab dem zweiten Mal liegt dein letztes Foto halb durchsichtig über dem Kamerabild.
+     Stell dich so hin, dass du dich damit deckst – dann sind die Fotos vergleichbar.
+   - Oben rechts wechselst du zwischen Front- und Rückkamera. **„Galerie“** nimmt ein vorhandenes Foto.
+   - „Passt das Foto?“ → **„Foto nehmen“** oder **„Nochmal“**.
+5. **„Speichern“**.
+
+Die Fotos werden verkleinert gespeichert (spart Platz) und liegen **nur in der App** – nicht in deiner
+Foto-Galerie und nirgends im Internet. Nur wenn du ein Foto antippst und **„Teilen / Sichern“** wählst,
+gibst du es bewusst heraus.
+
+**Nur Gewicht eintragen:** Für zwischendurch, z. B. wenn du dich öfter wiegst. Zählt in der Gewichtskurve,
+ersetzt aber keinen Check-in.
+
+**Fotos vergleichen:** Im Check-in oder unter **Fortschritt → Fotos vergleichen**. Oben die Ansicht wählen
+(vorne, Seite, Rücken), darunter zwei Tage. Standard ist dein Start gegen das neueste Foto.
+**Schieberegler:** mit dem Finger über das Bild ziehen – links vorher, rechts nachher. Oder **Nebeneinander**.
+
+**Ändern oder löschen:** Unter **„Bisher“** einen Check-in antippen → **„Bearbeiten“** oder **„Check-in löschen“**.
+
+---
+
 ## Training mitschreiben
 
 Unten auf **Training** tippen. Unter **„Frei trainieren“** startest du eine Einheit ohne Plan oder trägst sie ein.
@@ -256,6 +294,8 @@ Danach startet die Einrichtung neu. Das geht nur mit einem Backup wieder rückg�
 | Kein Gewichts-Vorschlag | Den gibt es erst, wenn du die Übung einmal mit Gewicht gespeichert hast. |
 | Die Vorschläge passen nicht | Im Live-Modus die echten Wiederholungen eintragen, nicht die vorausgefüllten Ziele stehen lassen. |
 | „Woche“ oder Haken stimmen nicht | Die Woche beginnt am Montag. Eine Einheit zählt für den Plan, wenn du sie aus dem Plan startest oder am geplanten Tag die gleiche Sportart einträgst. |
+| Kamera bleibt schwarz oder „darf die Kamera nicht benutzen“ | Beim Nachfragen „Erlauben“ tippen. Sonst: iPhone-Einstellungen → Apps → Safari → Kamera → „Fragen“ oder „Erlauben“, App neu öffnen. Notfalls „Foto wählen“: Dann öffnet sich die iPhone-Kamera bzw. die Galerie (ohne Posen-Hilfe). |
+| Speicher wird knapp | Fotos brauchen am meisten Platz (etwa 0,3 MB pro Foto). Im Profil unter „Deine Daten“ steht, wie viel die App belegt. Backup machen, alte Check-ins mit Fotos ggf. löschen. |
 | Backup-Datei lässt sich nicht öffnen | Nur ZIP-Dateien aus dieser App funktionieren. Die App sagt dir, was nicht stimmt. Deine Daten bleiben dabei unverändert. |
 
 ---
