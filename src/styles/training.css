@@ -277,8 +277,8 @@
 }
 
 .btn-big {
-  min-height: 68px;
-  font-size: var(--fs-lead);
+  min-height: 64px;
+  font-size: 1rem;
 }
 
 .btn-huge {
@@ -584,7 +584,7 @@
 
 .restbar-time {
   font-size: 2.75rem;
-  font-stretch: var(--stretch-display);
+  font-stretch: var(--stretch-timer);
   font-weight: 800;
 }
 
@@ -826,7 +826,7 @@
 }
 
 .scale-btn[aria-checked='true'] {
-  background: var(--accent);
+  background: var(--scale-c, var(--accent));
   color: var(--accent-ink);
   box-shadow: none;
 }
@@ -877,15 +877,15 @@
 .stopwatch {
   margin-top: var(--space-5);
   padding: var(--space-6) var(--space-4);
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
   text-align: center;
 }
 
 .stopwatch-time {
-  font-size: clamp(4.5rem, 26vw, 8rem);
-  font-stretch: var(--stretch-display);
+  font-size: clamp(4rem, 23vw, 8rem);
+  font-stretch: var(--stretch-timer);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.02em;
@@ -912,7 +912,7 @@
 
 .stage {
   padding: var(--space-5) var(--space-4) var(--space-4);
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
   text-align: center;
@@ -940,8 +940,8 @@
 
 .stage-time {
   margin-top: var(--space-2);
-  font-size: clamp(5rem, 32vw, 9rem);
-  font-stretch: var(--stretch-display);
+  font-size: clamp(4.5rem, 28vw, 9rem);
+  font-stretch: var(--stretch-timer);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.02em;
@@ -953,8 +953,8 @@
 
 .stage-distance {
   margin-top: var(--space-2);
-  font-size: clamp(4rem, 24vw, 7rem);
-  font-stretch: var(--stretch-display);
+  font-size: clamp(3.5rem, 21vw, 7rem);
+  font-stretch: var(--stretch-timer);
   font-weight: 800;
   line-height: 0.95;
 }
@@ -1007,7 +1007,15 @@
 }
 
 .stage-controls .btn {
+  gap: 6px;
   padding: 0 var(--space-2);
+  font-size: var(--fs-small);
+  letter-spacing: 0.03em;
+}
+
+.stage-controls .btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .splits {
@@ -1069,13 +1077,17 @@
 
 .stats > div {
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-panel);
   background: var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
 }
 
 .stats dt {
   color: var(--muted);
-  font-size: var(--fs-small);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .stats dd {

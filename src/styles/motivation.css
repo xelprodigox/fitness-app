@@ -1,9 +1,10 @@
 /* ---------- Motivation: Sprüche, Level, Staunen-Moment, Weckruf (Phase 6) ---------- */
 
-/* Spruch oben auf "Heute": groß, aber so, dass auch lange Sprüche passen */
+/* Spruch auf "Heute": die Stimme der App, ruhig und groß */
 .hero-quote {
-  font-size: clamp(1.85rem, 8.6vw, 2.5rem);
-  line-height: 1.02;
+  margin-top: var(--space-6);
+  font-size: var(--fs-hero);
+  line-height: 1.22;
 }
 
 .notice-quote {
@@ -13,37 +14,215 @@
 .notice-xp {
   margin-top: var(--space-3);
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 750;
   font-size: var(--fs-small);
+  letter-spacing: 0.02em;
 }
 
-/* Staunen-Moment */
-.wow-card {
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.wow-kicker,
 .level-kicker,
 .level-up-kicker,
 .comeback-kicker,
 .comeback-label {
-  color: var(--accent);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Cockpit: drei Ringe + Woche ---------- */
+
+.cockpit {
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--raised) 70%, var(--surface)), var(--surface));
+}
+
+.rings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.ring-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ring-stat:active .ring {
+  transform: scale(0.97);
+}
+
+.ring {
+  position: relative;
+  display: block;
+  transition: transform 120ms ease;
+}
+
+.ring svg {
+  display: block;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--raised);
+}
+
+.ring-fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--ring-off);
+  animation: ring-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ring-in {
+  from {
+    stroke-dashoffset: var(--ring-c);
+  }
+  to {
+    stroke-dashoffset: var(--ring-off);
+  }
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 30px;
+}
+
+.ring-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ring-unit {
+  margin-left: 1px;
+  color: var(--muted);
   font-size: var(--fs-small);
   font-weight: 700;
-  font-stretch: var(--stretch-label);
+}
+
+.ring-label {
+  margin-top: var(--space-3);
+  font-size: var(--fs-label);
+  font-weight: 750;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.ring-sub {
+  max-width: 100%;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  line-height: 1.3;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Woche Montag bis Sonntag */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: var(--space-5) var(--space-1) 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.ws-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ws-name {
+  color: var(--faint);
+  font-size: var(--fs-label);
+  font-weight: 700;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ws-day.is-today .ws-name {
+  color: var(--chalk);
+}
+
+.ws-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.ws-day.is-rest .ws-mark::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.ws-day.is-planned .ws-mark {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-train) 70%, transparent);
+}
+
+.ws-day.is-missed .ws-mark {
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.ws-day.is-done .ws-mark {
+  background: var(--c-train);
+  color: #fff;
+}
+
+.ws-day.is-today .ws-mark {
+  outline: 2px solid var(--chalk);
+  outline-offset: 3px;
+}
+
+/* ---------- Staunen-Moment ---------- */
+
+.wow-count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.wow-big {
+  font-size: var(--fs-metric);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.wow-unit {
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .wow-title {
   margin-top: var(--space-1);
   font-size: var(--fs-lead);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
+}
+
+.wow-date {
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .wow-card .section-text {
@@ -52,70 +231,64 @@
 }
 
 .wow-empty {
-  margin-top: var(--space-4);
   margin-bottom: 0;
 }
 
-/* Balken auch als <span> (in der Karte) als Block */
-.level-track,
-.level-fill {
-  display: block;
-}
+/* ---------- Level-Seite ---------- */
 
-/* Level-Karte auf Heute */
-.level-card {
-  display: block;
-  padding: var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: inherit;
-  text-decoration: none;
-}
-
-.level-card:active {
-  background: var(--raised);
-}
-
-.level-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
-
-.level-head > span {
+.level-hero {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-4);
+  text-align: center;
 }
 
-.level-name {
-  font-size: var(--fs-h2);
-  font-stretch: var(--stretch-display);
-  font-weight: 800;
-  line-height: 1.05;
+.level-hero-ring {
+  margin-bottom: var(--space-4);
+}
+
+.ring--big .ring-center {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+}
+
+.ring--big .ring-value {
+  font-size: 2.75rem;
+}
+
+.ring--big .ring-unit {
+  margin: 2px 0 0;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
 }
 
 .level-screen-name {
   margin-top: var(--space-1);
 }
 
-.level-track--big {
-  height: 16px;
-  border-radius: 8px;
+.level-meta {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.level-story {
   margin-top: var(--space-5);
+  text-align: center;
+  text-wrap: balance;
 }
 
-.level-track--big .level-fill {
-  border-radius: 8px;
-}
-
-/* XP-Regeln */
+/* XP-Regeln: Karte mit Zeilen */
 .xp-rules {
   margin: 0 0 var(--space-4);
-  padding: 0;
+  padding: 0 var(--space-4);
   list-style: none;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
 }
 
 .xp-rules li {
@@ -127,12 +300,18 @@
   border-bottom: 1px solid var(--line);
 }
 
+.xp-rules li:last-child {
+  border-bottom: 0;
+}
+
 .xp-rules strong {
   color: var(--accent);
+  font-size: var(--fs-lead);
+  font-weight: 800;
   white-space: nowrap;
 }
 
-/* Alle Level */
+/* Alle Level: Leiter mit Punkten */
 .level-list {
   margin: 0;
   padding: 0;
@@ -140,13 +319,28 @@
 }
 
 .level-list li {
+  position: relative;
   display: grid;
   grid-template-columns: 2.25rem 1fr auto;
   align-items: start;
   gap: var(--space-3);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
   color: var(--faint);
+}
+
+/* senkrechte Linie zwischen den Punkten */
+.level-list li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(1.125rem - 1px);
+  top: calc(var(--space-3) + 2.25rem);
+  bottom: calc(-1 * var(--space-3));
+  width: 2px;
+  background: var(--line);
+}
+
+.level-list li.is-reached:not(.is-current)::after {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .level-list li.is-reached {
@@ -154,35 +348,40 @@
 }
 
 .level-list-no {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--line);
+  font-size: var(--fs-small);
   font-weight: 800;
 }
 
 .level-list li.is-reached .level-list-no {
-  background: var(--accent-soft);
+  background: var(--bg);
   color: var(--accent);
-  box-shadow: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 .level-list li.is-current .level-list-no {
   background: var(--accent);
   color: var(--accent-ink);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .level-list-main {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  padding-top: 2px;
 }
 
 .level-list-name {
-  font-weight: 700;
+  font-weight: 750;
   font-size: var(--fs-lead);
   line-height: 1.25;
 }
@@ -199,6 +398,7 @@
 .level-list-xp {
   padding-top: var(--space-2);
   font-size: var(--fs-small);
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -206,7 +406,7 @@
   color: var(--accent);
 }
 
-/* Level-Feier */
+/* ---------- Level-Feier ---------- */
 .level-up {
   position: relative;
   overflow: hidden;
@@ -218,12 +418,15 @@
 }
 
 .level-up-name {
-  margin-top: var(--space-1);
-  font-size: var(--fs-h1);
+  margin-top: var(--space-2);
+  font-size: 2.25rem;
   font-stretch: var(--stretch-display);
   font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--accent);
+  text-wrap: balance;
+  animation: level-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
 .level-up-story {
@@ -239,7 +442,7 @@
 /* Strahlen hinter dem Level-Namen */
 .level-burst {
   position: absolute;
-  top: 5.2rem;
+  top: 5.4rem;
   left: 50%;
   width: 0;
   height: 0;
@@ -248,11 +451,11 @@
 
 .level-burst span {
   position: absolute;
-  top: -3px;
+  top: -2px;
   left: 0;
   width: 46px;
-  height: 6px;
-  border-radius: 3px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--accent);
   transform-origin: 0 50%;
   transform: rotate(calc(var(--i) * 30deg)) translateX(28px) scaleX(0.2);
@@ -274,10 +477,6 @@
   }
 }
 
-.level-up-name {
-  animation: level-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-
 @keyframes level-pop {
   0% {
     transform: scale(0.6);
@@ -291,7 +490,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .level-burst span,
-  .level-up-name {
+  .level-up-name,
+  .ring-fill {
     animation: none;
   }
   .level-burst span {
@@ -299,15 +499,17 @@
   }
 }
 
-/* Weckruf nach einer Pause: ganzer Bildschirm */
+/* ---------- Weckruf nach einer Pause: ganzer Bildschirm ---------- */
 .comeback {
   position: fixed;
   inset: 0;
   z-index: 50;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--bg);
-  padding: calc(env(safe-area-inset-top) + var(--space-5)) var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-5));
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--bg-glow), transparent 70%),
+    var(--bg);
+  padding: calc(env(safe-area-inset-top) + var(--space-5)) var(--gutter) calc(env(safe-area-inset-bottom) + var(--space-5));
 }
 
 .comeback-inner {
@@ -315,12 +517,17 @@
   margin: 0 auto;
 }
 
+.comeback-kicker {
+  color: var(--warn);
+}
+
 .comeback-title {
   margin-top: var(--space-2);
   font-size: var(--fs-h1);
   font-stretch: var(--stretch-display);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -350,13 +557,20 @@
 }
 
 .comeback-block {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.comeback-photo + .comeback-block,
+.comeback-quote + .comeback-block {
   margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
 }
 
 .comeback-why {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--fs-lead);
   font-weight: 700;
   line-height: 1.3;
@@ -376,18 +590,18 @@
 .comeback-list li {
   padding: var(--space-1) 0 var(--space-1) var(--space-5);
   position: relative;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .comeback-list li::before {
   content: '';
   position: absolute;
   left: 2px;
-  top: 0.75em;
-  width: 10px;
-  height: 10px;
+  top: 0.8em;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--c-train);
 }
 
 .comeback .section-text {
@@ -399,11 +613,14 @@
   margin-top: var(--space-5);
 }
 
-/* Sprüche verwalten */
+/* ---------- Sprüche verwalten ---------- */
 .quote-list {
   margin: 0;
-  padding: 0;
+  padding: 0 var(--space-4);
   list-style: none;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
 }
 
 .quote-list li {
@@ -413,6 +630,10 @@
   gap: var(--space-3);
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--line);
+}
+
+.quote-list li:last-child {
+  border-bottom: 0;
 }
 
 .quote-list li.is-hidden .quote-text {
@@ -439,13 +660,15 @@
   min-height: 44px;
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line);
   color: var(--muted);
   font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 600;
+  font-size: var(--fs-label);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .quote-toggle[aria-pressed='true'] {

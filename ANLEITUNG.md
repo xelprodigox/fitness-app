@@ -2,10 +2,32 @@
 
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, benutzt, sicherst und aktuell hältst.
 
-**Stand:** fertig, Version 1.0.0. Beim ersten Start führt dich die App durch die Einrichtung.
+**Stand:** fertig, Version 1.1.0 (neues, dunkles Design mit Ringen). Beim ersten Start führt dich die App durch die Einrichtung.
 Unter **Training** erstellt dir die App einen Wochenplan mit Begründungen und schreibt dein Training live mit.
-Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** motivieren
-dich Sprüche, dein Staunen-Moment und dein Level. Unter **Fortschritt** siehst du Kurven und Erkenntnisse.
+Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** siehst du
+deine Woche auf einen Blick, dazu Sprüche, deinen Staunen-Moment und dein Level. Unter **Fortschritt** siehst du Kurven und Erkenntnisse.
+
+---
+
+## So liest du die App
+
+Oben auf **Heute** stehen drei Ringe. Je voller ein Ring, desto weiter bist du:
+
+| Ring | Zeigt | Antippen öffnet |
+|---|---|---|
+| **Woche** (blau) | Einheiten diese Woche von deinem Ziel, z. B. 4/6 (inkl. fester Termine) | Training |
+| **Energie** (grün, gelb oder rot) | deine Energie beim letzten Check-in | Check-in |
+| **Level** (deine Akzentfarbe) | wie viel Prozent bis zum nächsten Level fehlen | Level-Seite |
+
+Darunter die Woche von Montag bis Sonntag: **gefüllter Kreis mit Haken** = erledigt, **leerer blauer Kreis** =
+geplant, **grauer Kreis** = geplant, aber nicht gemacht, **Punkt** = frei. Der Tag mit dem weißen Rand ist heute.
+
+Die Farben haben überall dieselbe Bedeutung:
+
+- **Blau** = Training (Ring „Woche“, Wochenleiste, Kurven unter Training, Kraft und Laufen)
+- **Grün / Gelb / Rot** = Befinden: ab 7 von 10 grün, ab 4 gelb, darunter rot (Energie-Ring, Check-in-Bewertungen,
+  Gefühl beim Laufen)
+- **Deine Akzentfarbe** (Profil → Akzentfarbe) = Knöpfe, Level und Körper-Kurven (Gewicht, Maße)
 
 ---
 
@@ -185,7 +207,7 @@ hinzufügen und einzelne Sprüche **ausschalten** („An“/„Aus“ antippen).
 **Staunen-Moment:** Hast du einen eingetragen (z. B. Urlaub), zeigt Heute den Countdown und ungefähr,
 wie viele Einheiten bis dahin noch liegen (Wochen × deine Einheiten pro Woche inkl. fester Termine).
 
-**Level:** Für Regelmäßigkeit bekommst du Punkte (XP). Antipp auf die Level-Karte auf Heute zeigt alle Regeln
+**Level:** Für Regelmäßigkeit bekommst du Punkte (XP). Antippen des Level-Rings auf Heute zeigt alle Regeln
 und alle 12 Level – von **Neustarter** bis **Maschine**.
 
 | Wofür | Punkte |
@@ -328,10 +350,11 @@ Achtung: Dabei werden **alle aktuellen Daten auf dem Gerät ersetzt**.
 
 ## Alles einmal ausprobieren (ca. 15 Minuten)
 
-Am besten nach dem Update auf Version 1.0.0 einmal durchgehen. Vorher ein Backup machen (siehe unten).
+Am besten nach dem Update auf Version 1.1.0 einmal durchgehen. Vorher ein Backup machen (siehe unten).
 
-1. **Heute:** Oben steht ein Spruch, darunter dein Staunen-Moment mit Countdown, die nächste Einheit und
-   deine **Level-Karte**. Tipp auf die Level-Karte → alle Regeln und Level.
+1. **Heute:** Oben die drei Ringe (Woche, Energie, Level) und darunter deine Woche von Montag bis Sonntag.
+   Dann ein Spruch, die nächste Einheit und dein Staunen-Moment mit Countdown.
+   Tipp auf den **Level-Ring** → großer Ring mit deinen XP, alle Regeln und alle Level.
 2. **Training:** Eine Einheit aus dem Plan starten, einen Satz abhaken, beenden. Danach steht ein Spruch und
    „+20 XP“ (oder mehr) im Hinweis oben.
 3. **Check-in:** „Check-in starten“, Gewicht eintragen, ein Foto mit dem Selbstauslöser machen, speichern.

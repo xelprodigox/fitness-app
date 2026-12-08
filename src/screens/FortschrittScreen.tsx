@@ -173,7 +173,7 @@ function ScaleSection({ m }: { m: MotivationState }) {
   const scale = CHECKIN_SCALES.find((s) => s.key === key)!;
   const any = CHECKIN_SCALES.some((s) => scaleSeries(s.key, m.checkins).length > 0);
   return (
-    <section className="section" aria-labelledby="scale-title">
+    <section className="section tone-feel" aria-labelledby="scale-title">
       <h2 id="scale-title" className="section-title">
         Gefühl, Energie, Schlaf
       </h2>
@@ -223,7 +223,7 @@ function TrainingSection({ m }: { m: MotivationState }) {
     return done.length ? done.reduce((s, w) => s + w.sessions, 0) / done.length : 0;
   })();
   return (
-    <section className="section" aria-labelledby="training-title">
+    <section className="section tone-train" aria-labelledby="training-title">
       <h2 id="training-title" className="section-title">
         Training pro Woche
       </h2>
@@ -284,7 +284,7 @@ function StrengthSection({ m }: { m: MotivationState }) {
     .map((p) => ({ t: p.t, v: mode === 'heaviest' ? p.heaviestKg : p.e1rmKg }))
     .filter((p): p is { t: number; v: number } => p.v !== undefined);
   return (
-    <section className="section" aria-labelledby="strength-title">
+    <section className="section tone-train" aria-labelledby="strength-title">
       <h2 id="strength-title" className="section-title">
         Kraft pro Übung
       </h2>
@@ -332,7 +332,7 @@ function RunSection({ m }: { m: MotivationState }) {
   const runs = useMemo(() => runSeries(m.workouts), [m.workouts]);
   const [mode, setMode] = useState<'pace' | 'distance'>('pace');
   return (
-    <section className="section" aria-labelledby="run-title">
+    <section className="section tone-train" aria-labelledby="run-title">
       <h2 id="run-title" className="section-title">
         Laufen
       </h2>

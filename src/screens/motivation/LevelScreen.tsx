@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Check, ChevronLeft } from 'lucide-react';
 import { useMotivation } from '../../motivation/hooks';
+import { Ring } from './Cockpit';
 import { CHECKIN_MIN_GAP_DAYS, EXTRA_WORKOUTS_PER_WEEK, LEVELS, MAX_WORKOUTS_PER_DAY, XP, xpThisWeek } from '../../motivation/level';
 
 /*
@@ -18,17 +19,25 @@ export function LevelScreen() {
       <Link to="/heute" className="back-link">
         <ChevronLeft size={22} aria-hidden="true" /> Heute
       </Link>
-      <p className="level-kicker">Level {current.level}</p>
-      <h1 className="screen-title level-screen-name">{current.name}</h1>
-      <p className="screen-intro">{current.story}</p>
-
-      <div className="level-track level-track--big" role="progressbar" aria-label="Fortschritt" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-        <span className="level-fill" style={{ width: `${Math.max(3, Math.round(progress * 100))}%` }} />
+      <div className="level-hero">
+        <div
+          className="level-hero-ring"
+          role="progressbar"
+          aria-label={next ? `Fortschritt bis ${next.name}` : 'Fortschritt'}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={next ? Math.round(progress * 100) : 100}
+        >
+          <Ring value={next ? progress : 1} color="var(--accent)" size={176} stroke={12} className="ring--big">
+            <span className="ring-value num">{xp}</span>
+            <span className="ring-unit">XP</span>
+          </Ring>
+        </div>
+        <p className="level-kicker">Level {current.level}</p>
+        <h1 className="screen-title level-screen-name">{current.name}</h1>
+        <p className="level-meta num">{next ? `noch ${toNext} XP bis ${next.name}` : 'Höchstes Level erreicht'}</p>
       </div>
-      <p className="level-meta num">
-        <span>{xp} XP</span>
-        <span>{next ? `noch ${toNext} XP bis ${next.name}` : 'Höchstes Level erreicht'}</span>
-      </p>
+      <p className="screen-intro level-story">{current.story}</p>
       <dl className="stats">
         <div>
           <dt>Diese Woche</dt>

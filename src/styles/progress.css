@@ -1,7 +1,25 @@
 /* ---------- Fortschritt: Diagramme und Erkenntnisse (Phase 7) ---------- */
 
+/* Farbe nach Bedeutung: Körper = Akzent, Training = Blau, Befinden = Grün */
+.section {
+  --chart-c: var(--accent);
+}
+
+.tone-train {
+  --chart-c: var(--c-train);
+}
+
+.tone-feel {
+  --chart-c: var(--c-good);
+}
+
+/* Jedes Diagramm auf einer eigenen Karte */
 .chart {
   margin-top: var(--space-3);
+  padding: var(--space-4) var(--space-3) var(--space-2) var(--space-4);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--raised) 55%, var(--surface)), var(--surface));
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
 }
 
 .chart-svg {
@@ -33,10 +51,11 @@
 }
 
 .chart-readout-value {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-metric);
   font-stretch: var(--stretch-display);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .chart-readout-sub {
@@ -45,7 +64,7 @@
 }
 
 .chart-grid {
-  stroke: var(--line);
+  stroke: color-mix(in srgb, var(--line) 80%, transparent);
   stroke-width: 1;
   shape-rendering: crispEdges;
 }
@@ -67,17 +86,22 @@
   shape-rendering: crispEdges;
 }
 
+.chart-area {
+  fill: var(--chart-c);
+  opacity: 0.1;
+}
+
 .chart-line {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
+  stroke: var(--chart-c);
+  stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .chart-dot {
-  fill: var(--accent);
-  stroke: var(--bg);
+  fill: var(--chart-c);
+  stroke: var(--surface);
   stroke-width: 2;
 }
 
@@ -87,15 +111,15 @@
 }
 
 .chart-dot--active {
-  fill: var(--accent);
-  stroke: var(--bg);
+  fill: var(--chart-c);
+  stroke: var(--chalk);
   stroke-width: 3;
   opacity: 1;
 }
 
 .chart-bar {
-  fill: var(--accent);
-  opacity: 0.55;
+  fill: var(--chart-c);
+  opacity: 0.5;
 }
 
 .chart-bar.is-active {
@@ -140,16 +164,16 @@
 
 .chart-key--line {
   width: 18px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--accent);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--chart-c);
 }
 
 .chart-key--dot {
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--chart-c);
 }
 
 .chart-key--raw {
@@ -206,7 +230,10 @@
 .chart-table th {
   padding: var(--space-2) 0;
   color: var(--muted);
-  font-weight: 600;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
@@ -235,20 +262,23 @@
 /* Erkenntnisse */
 .insights {
   margin: var(--space-3) 0 0;
-  padding: 0;
+  padding: 0 var(--space-4);
   list-style: none;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
 }
 
 .insights li {
   display: grid;
   grid-template-columns: 20px 1fr;
   gap: var(--space-3);
-  padding: var(--space-3) 0;
+  padding: var(--space-4) 0;
   border-bottom: 1px solid var(--line);
 }
 
-.insights li:first-child {
-  border-top: 1px solid var(--line);
+.insights li:last-child {
+  border-bottom: 0;
 }
 
 .insight-icon {

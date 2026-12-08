@@ -32,11 +32,13 @@ export function NextSession() {
         <h2 id="next-title" className="section-title">
           Nächste Einheit
         </h2>
-        <p className="section-text">Noch kein Plan. Die App erstellt ihn dir aus deinem Profil – mit Begründung für jeden Teil.</p>
-        <div className="btn-row">
-          <Link to="/training" className="btn btn-primary btn-block">
-            Zum Plan
-          </Link>
+        <div className="card">
+          <p className="section-text">Noch kein Plan. Die App erstellt ihn dir aus deinem Profil – mit Begründung für jeden Teil.</p>
+          <div className="btn-row">
+            <Link to="/training" className="btn btn-primary btn-block">
+              Zum Plan
+            </Link>
+          </div>
         </div>
       </section>
     );
@@ -51,6 +53,7 @@ export function NextSession() {
       <h2 id="next-title" className="section-title">
         Nächste Einheit
       </h2>
+      <div className="card next-card">
       <p className="next-when">{whenLabel(inDays)}</p>
       <p className="next-label">{session.label}</p>
       <p className="section-text num">{sessionSummary(session)}</p>
@@ -71,6 +74,7 @@ export function NextSession() {
         <Link to={`/training/plan/${session.id}`} className="btn btn-secondary btn-block">
           Ansehen
         </Link>
+      </div>
       </div>
     </section>
   );

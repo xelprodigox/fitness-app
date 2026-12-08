@@ -58,7 +58,7 @@ function dayInFuture(days) {
   let levelUps = 0;
   const heute = async () => {
     await page.click('.tabbar >> text=Heute');
-    await visible(page, '.level-card');
+    await visible(page, '.cockpit');
     if (await visible(page, 'dialog.level-up[open]', 800)) {
       levelUps++;
       await shot(`50-level-up-${levelUps}`);
@@ -569,9 +569,10 @@ function dayInFuture(days) {
   /* ---------- 4e. Motivation und Level (Phase 6) ---------- */
   check('Heute: Spruch beim Öffnen', await visible(page, '.hero-quote[data-quote]'));
   check('Heute: Staunen-Moment mit Countdown', await page.isVisible('.wow-card:has-text("Sommerurlaub")'));
-  check('Heute: Level mit Fortschrittsbalken', await page.isVisible('.level-card [role=progressbar]'));
+  check('Heute: Cockpit mit drei Ringen und Woche', (await count(page, '.cockpit .ring-stat', 3)) && (await count(page, '.week-strip .ws-day', 7)));
+  check('Heute: Woche zeigt erledigte Einheit', await page.isVisible('.ws-day.is-done'));
   await shot('51-heute-motivation', true);
-  const levelText = await page.textContent('.level-card .level-kicker');
+  const levelText = await page.textContent('.ring-stat--level .ring-label');
   check('Level ist aufgestiegen (über Level 1)', levelText !== 'Level 1', levelText);
   check('Level-Feier ist erschienen', levelUps >= 1, `${levelUps}×`);
   // Level-Feier gezielt noch einmal: gesehenes Level zurücksetzen
@@ -594,7 +595,8 @@ function dayInFuture(days) {
   await page.waitForTimeout(400); // Speichern abwarten
   await page.reload();
   check('Feier kommt nicht noch einmal', !(await visible(page, 'dialog.level-up[open]', 1000)));
-  await page.click('.level-card');
+  await page.click('.ring-stat--level');
+  check('Level-Seite: großer Ring mit Fortschritt', await visible(page, '.level-hero [role=progressbar]'));
   check('Level-Seite: XP-Regeln und alle 12 Level', (await visible(page, 'h2:text-is("So sammelst du XP")')) && (await count(page, '.level-list li', 12)) && (await page.isVisible('text=/Fair:/')));
   await shot('53-level-seite', true);
   await page.click('.tabbar >> text=Profil');

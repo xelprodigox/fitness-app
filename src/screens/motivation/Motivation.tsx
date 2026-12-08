@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ChevronRight } from 'lucide-react';
 import { db, profileData } from '../../db/db';
 import { useApp } from '../../hooks/useApp';
 import { useObjectUrl } from '../../checkin/image';
@@ -38,40 +37,6 @@ export function Quote({ situation, className }: { situation: QuoteSituation; cla
     <p className={className} data-quote={picked.id}>
       {picked.text}
     </p>
-  );
-}
-
-/** Level mit Fortschrittsbalken (Heute). */
-export function LevelCard({ m }: { m: MotivationState }) {
-  const { current, next, progress, toNext, xp } = m.level;
-  return (
-    <section className="section" aria-labelledby="level-title">
-      <Link to="/level" className="level-card">
-        <span className="level-head">
-          <span>
-            <span className="level-kicker">Level {current.level}</span>
-            <span id="level-title" className="level-name">
-              {current.name}
-            </span>
-          </span>
-          <ChevronRight size={22} className="row-chevron" aria-hidden="true" />
-        </span>
-        <span
-          className="level-track"
-          role="progressbar"
-          aria-label={next ? `Fortschritt bis ${next.name}` : 'Höchstes Level'}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress * 100)}
-        >
-          <span className="level-fill" style={{ width: `${Math.max(3, Math.round(progress * 100))}%` }} />
-        </span>
-        <span className="level-meta num">
-          <span>{xp} XP</span>
-          <span>{next ? `noch ${toNext} XP bis ${next.name}` : 'Höchstes Level erreicht'}</span>
-        </span>
-      </Link>
-    </section>
   );
 }
 
@@ -139,9 +104,14 @@ export function WowCard({ m }: { m: MotivationState }) {
   const wow = profileData(profile).wow;
   if (!wow?.title.trim()) {
     return (
-      <p className="section-text wow-empty">
-        Gibt es ein Ereignis, bei dem dich andere sehen werden? <Link to="/profil/staunen">Staunen-Moment eintragen</Link>
-      </p>
+      <section className="section" aria-labelledby="wow-title">
+        <h2 id="wow-title" className="section-title">
+          Staunen-Moment
+        </h2>
+        <p className="section-text wow-empty">
+          Gibt es ein Ereignis, bei dem dich andere sehen werden? <Link to="/profil/staunen">Staunen-Moment eintragen</Link>
+        </p>
+      </section>
     );
   }
   const days = daysUntil(wow.date);
@@ -149,29 +119,50 @@ export function WowCard({ m }: { m: MotivationState }) {
   if (days < 0) {
     if (days < -30) return null;
     return (
-      <div className="wow-card">
-        <p className="wow-kicker">Staunen-Moment</p>
-        <p className="wow-title">{wow.title.trim()} ist vorbei.</p>
-        <p className="section-text">
-          Wie war&apos;s? Such dir das nächste Ziel, bei dem man dich sieht. <Link to="/profil/staunen">Neuen Staunen-Moment eintragen</Link>
-        </p>
-      </div>
+      <section className="section" aria-labelledby="wow-title">
+        <h2 id="wow-title" className="section-title">
+          Staunen-Moment
+        </h2>
+        <div className="card wow-card">
+          <p className="wow-title">{wow.title.trim()} ist vorbei.</p>
+          <p className="section-text">
+            Wie war&apos;s? Such dir das nächste Ziel, bei dem man dich sieht. <Link to="/profil/staunen">Neuen Staunen-Moment eintragen</Link>
+          </p>
+        </div>
+      </section>
     );
   }
   const f = m.facts.wow;
+  // Große Zahl: ab 2 Wochen in Wochen, sonst in Tagen
+  const inWeeks = days >= 14;
+  const big = inWeeks ? Math.floor(days / 7) : days;
+  const unit = inWeeks ? 'Wochen' : days === 1 ? 'Tag' : 'Tage';
   return (
-    <div className="wow-card">
-      <p className="wow-kicker">Staunen-Moment · {formatDayKey(wow.date)}</p>
-      <p className="wow-title">
-        {wow.title.trim()}: {describeCountdown(days)}
-      </p>
-      {f && f.sessionsLeft >= 1 && (
-        <p className="section-text">
-          Etwa {f.sessionsLeft} {f.sessionsLeft === 1 ? 'Einheit liegt' : 'Einheiten liegen'} noch dazwischen.
-          {f.people && ` Dann sieht dich ${f.people}.`}
+    <section className="section" aria-labelledby="wow-title">
+      <h2 id="wow-title" className="section-title">
+        Staunen-Moment
+      </h2>
+      <div className="card wow-card">
+        <p className="wow-count">
+          {days === 0 ? (
+            <span className="wow-big">Heute</span>
+          ) : (
+            <>
+              <span className="wow-big num">{big}</span> <span className="wow-unit">{unit}</span>
+            </>
+          )}
         </p>
-      )}
-    </div>
+        <p className="wow-title">
+          {days === 0 ? wow.title.trim() : `bis ${wow.title.trim()}`} <span className="wow-date num">({formatDayKey(wow.date)})</span>
+        </p>
+        {f && f.sessionsLeft >= 1 && (
+          <p className="section-text">
+            Etwa {f.sessionsLeft} {f.sessionsLeft === 1 ? 'Einheit liegt' : 'Einheiten liegen'} noch dazwischen.
+            {f.people && ` Dann sieht dich ${f.people}.`}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
 

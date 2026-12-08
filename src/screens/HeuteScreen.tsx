@@ -6,10 +6,12 @@ import { useMotivation } from '../motivation/hooks';
 import { ActiveWorkoutBanner } from '../training/ui';
 import { NextSession } from './plan/NextSession';
 import { CheckinStatusCard } from './CheckinScreen';
-import { Comeback, LevelCard, LevelUp, Quote, WowCard } from './motivation/Motivation';
+import { Comeback, LevelUp, Quote, WowCard } from './motivation/Motivation';
+import { Cockpit } from './motivation/Cockpit';
 
 /*
- * Heute: auf einen Blick, was ansteht – Spruch, Staunen-Moment, nächste Einheit, Level, Check-in.
+ * Heute: auf einen Blick, was ansteht – Ringe (Woche, Energie, Level), Wochenleiste, Spruch,
+ * nächste Einheit, Staunen-Moment, Check-in.
  * Nach einer Woche ohne Eintrag erscheint zuerst der ehrliche Weckruf.
  */
 
@@ -38,12 +40,13 @@ export function HeuteScreen() {
       {m && comeback && <Comeback m={m} days={pauseDays!} />}
       {m && !comeback && <LevelUp m={m} />}
 
+      {m && <Cockpit m={m} />}
+
       <Quote situation="oeffnen" className="hero-line hero-quote" />
-      {m && <WowCard m={m} />}
 
       <NextSession />
 
-      {m && <LevelCard m={m} />}
+      {m && <WowCard m={m} />}
 
       <section className="section" aria-labelledby="checkin-title">
         <h2 id="checkin-title" className="section-title">

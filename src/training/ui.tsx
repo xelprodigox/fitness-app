@@ -8,6 +8,7 @@ import { useNow } from '../hooks/useNow';
 import { Group } from '../components/form';
 import { formatClock } from '../lib/time';
 import { formatDate, formatWeekday } from '../lib/dates';
+import { scoreColor } from '../lib/score';
 import { getActiveWorkout } from './repo';
 import { workoutTitle, type Workout } from './model';
 
@@ -22,12 +23,15 @@ export function ScalePicker({
   value,
   onChange,
   describe,
+  rating = false,
 }: {
   label: string;
   hint?: string;
   value: number | undefined;
   onChange: (value: number | undefined) => void;
   describe: (value: number) => string;
+  /** Höher = besser: die Auswahl wird grün, gelb oder rot. */
+  rating?: boolean;
 }) {
   return (
     <Group label={label} hint={hint}>
@@ -39,6 +43,7 @@ export function ScalePicker({
             className="scale-btn num"
             role="radio"
             aria-checked={value === n}
+            style={rating && value === n ? { ['--scale-c' as string]: scoreColor(n) } : undefined}
             onClick={() => onChange(value === n ? undefined : n)}
           >
             {n}

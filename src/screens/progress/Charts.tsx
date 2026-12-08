@@ -19,7 +19,8 @@ function useWidth() {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    setWidth(el.clientWidth);
+    const cs = getComputedStyle(el);
+    setWidth(Math.round(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
     const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
     ro.observe(el);
     return () => ro.disconnect();
@@ -90,6 +91,8 @@ export function LineChart({
     return PAD.top + (invert ? f : 1 - f) * plotH;
   };
   const path = (ps: LinePoint[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+  /** Zarte Fläche unter der Linie bis zur Grundlinie. */
+  const area = (ps: LinePoint[]) => `${path(ps)}L${x(ps[ps.length - 1].t).toFixed(1)},${PAD.top + plotH}L${x(ps[0].t).toFixed(1)},${PAD.top + plotH}Z`;
   const withYear = new Date(t0).getFullYear() !== new Date(t1).getFullYear();
   const active = points[index];
   const activeTrend = trend?.[index];
@@ -145,11 +148,13 @@ export function LineChart({
               {points.map((p) => (
                 <circle key={p.t} className="chart-dot chart-dot--raw" cx={x(p.t)} cy={y(p.v)} r={4} />
               ))}
+              {trend.length > 1 && <path className="chart-area" d={area(trend)} />}
               {trend.length > 1 && <path className="chart-line" d={path(trend)} />}
               {activeTrend && <circle className="chart-dot chart-dot--active" cx={x(activeTrend.t)} cy={y(activeTrend.v)} r={6} />}
             </>
           ) : (
             <>
+              {points.length > 1 && !invert && <path className="chart-area" d={area(points)} />}
               {points.length > 1 && <path className="chart-line" d={path(points)} />}
               {points.length <= 40 && points.map((p) => <circle key={p.t} className="chart-dot" cx={x(p.t)} cy={y(p.v)} r={4} />)}
               <circle className="chart-dot chart-dot--active" cx={x(active.t)} cy={y(active.v)} r={6} />

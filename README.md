@@ -14,6 +14,9 @@ Sicherung über eine Backup-Datei (ZIP), die man selbst exportiert und importier
 - React + TypeScript + Vite, `vite-plugin-pwa` (Offline, installierbar)
 - Dexie.js (IndexedDB), `fflate` (ZIP für Backups), `react-router` (Hash-Routing), `lucide-react` (Symbole)
 - Schrift: Archivo (variabel, lokal eingebunden, keine externen Anfragen)
+- Design (ab 1.1.0): dunkler Nachthimmel, Karten, Ringe für die Kennzahlen. Farben mit Bedeutung:
+  Blau `--c-train` = Training, Grün/Gelb/Rot `--c-good/--c-mid/--c-low` = Befinden, `--accent` = Aktionen und Level
+  (alles in `src/styles/tokens.css`). Große Uhren nutzen die schmalere Schriftbreite `--stretch-timer`.
 - Sicherheitsregel (CSP) im Build: `connect-src 'self'` – die App kann keine Daten an fremde Server senden
 - Hosting: GitHub Pages über GitHub Actions (`.github/workflows/deploy.yml`)
 

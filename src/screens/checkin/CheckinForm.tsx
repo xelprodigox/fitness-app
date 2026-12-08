@@ -207,6 +207,7 @@ function CheckinForm({ existing, existingPhotos = [] }: { existing?: Checkin; ex
             value={v[s.key]}
             onChange={(val) => set({ [s.key]: val })}
             describe={(n) => scaleWord(n, s.low, s.high)}
+            rating
           />
         ))}
         <TextField

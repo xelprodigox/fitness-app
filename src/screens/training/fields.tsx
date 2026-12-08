@@ -74,7 +74,7 @@ export function RunFields({
         onChange={(v) => set({ avgHr: v })}
         error={errors.avgHr}
       />
-      <ScalePicker label="Gefühl" hint={FEELING_HINT} value={values.feeling} onChange={(v) => set({ feeling: v })} describe={feelingLabel} />
+      <ScalePicker label="Gefühl" hint={FEELING_HINT} value={values.feeling} onChange={(v) => set({ feeling: v })} describe={feelingLabel} rating />
     </>
   );
 }
