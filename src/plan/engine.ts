@@ -1,9 +1,9 @@
 import type { Experience, FixedSession, GoalId, ProfileData, Weekday } from '../profile/model';
-import { EQUIPMENT, findExercise, isBodyweight, type Equipment, type Exercise, type Muscle } from '../training/exercises';
+import { EQUIPMENT, findExercise, hasExercise, isBodyweight, type Equipment, type Exercise, type Muscle } from '../training/exercises';
 import { BUILTIN_TEMPLATES } from '../training/intervals';
 import type { IntervalConfig } from '../training/model';
 import type { PlannedExercise, PlannedKind, PlannedSession, Plan, SplitId, StrengthFocus } from './model';
-import { NOT_FOR_BEGINNERS, SLOTS, templatesFor, type SessionTemplate } from './slots';
+import { NOT_FOR_BEGINNERS, REGION_BY_ID, SLOTS, templatesFor, type SessionTemplate } from './slots';
 import type { WhyId } from './why';
 
 /*
@@ -151,7 +151,13 @@ export function targetsFor(
     [repMin, repMax] = [10, 15];
   }
   const careful = experience === 'anfaenger' || (experience === 'wiedereinsteiger' && cycle === 1);
-  const [rirMin, rirMax] = careful ? [2, 3] : [1, 2];
+  let [rirMin, rirMax] = careful ? [2, 3] : [1, 2];
+  // Kleine Übungen (z. B. Curls) dürfen näher an die Grenze: eine Wiederholung weniger Reserve.
+  // Ausnahme: echte Anfänger lernen erst, die Reserve einzuschätzen.
+  if (!exercise.compound && exercise.unit === 'wdh' && experience !== 'anfaenger') {
+    rirMin -= 1;
+    rirMax -= 1;
+  }
   const short = sessionMinutes <= 30;
   const restSec = exercise.compound ? (short ? 90 : 120) : short ? 60 : 90;
   return { repMin, repMax, rirMin, rirMax, restSec };
@@ -256,7 +262,7 @@ export function intervalFor(experience: Experience, sessionMinutes: number): { n
 
 /* ---------- 4. Wochentage ---------- */
 
-interface DraftSession {
+export interface DraftSession {
   kind: PlannedKind;
   label: string;
   focus?: StrengthFocus;
@@ -382,22 +388,39 @@ export function planBasis(data: ProfileData): string {
   });
 }
 
-export function buildPlan(data: ProfileData, opts: BuildOptions): Plan {
+/** Fertig gebaute Kraft-Einheit (noch ohne Wochentag). */
+export interface StrengthDraft {
+  label: string;
+  focus: StrengthFocus;
+  exercises: PlannedExercise[];
+  why: WhyId[];
+}
+
+/**
+ * Plan zusammensetzen: Kraft-Einheiten (schon gebaut) + Ausdauer nach Hauptziel, dann Wochentage.
+ * Wird vom Vorlagen-Plan (buildPlan) und vom Schwerpunkt-Plan (focus.ts) genutzt.
+ */
+export function assemblePlan(
+  data: ProfileData,
+  opts: BuildOptions,
+  strength: StrengthDraft[],
+  split: SplitId,
+  head: WhyId[],
+  extra: Partial<Plan> = {},
+): Plan {
   const newId = opts.idFactory ?? (() => crypto.randomUUID());
   const experience = data.experience ?? 'anfaenger';
   const goal = data.primaryGoal ?? data.goals[0] ?? 'fitness';
   const minutes = data.sessionMinutes || 60;
   const mix = sessionMix(data, opts.cycle);
-  const split = splitFor(mix.strength);
-  const templates = templatesFor(mix.strength);
 
   // Entwürfe: erst Kraft, dann Intervall, dann Läufe.
-  const drafts: (DraftSession & { template?: SessionTemplate; long?: boolean })[] = templates.map((t, i) => ({
+  const drafts: (DraftSession & { strength?: StrengthDraft; long?: boolean })[] = strength.map((t, i) => ({
     kind: 'kraft',
-    label: t.name,
+    label: t.label,
     focus: t.focus,
     order: i,
-    template: t,
+    strength: t,
   }));
   for (let i = 0; i < mix.intervals; i++) drafts.push({ kind: 'intervall', label: 'Intervalle' });
   for (let i = 0; i < mix.runs; i++) {
@@ -406,14 +429,11 @@ export function buildPlan(data: ProfileData, opts: BuildOptions): Plan {
   }
 
   const days = placeSessions(drafts, data.fixedSessions, data.preferredDays);
-  const strengthWhy: WhyId[] = [mix.strength === 1 ? 'splitGk1' : SPLIT_WHY[split]!, 'exerciseChoice', 'volume'].filter(Boolean) as WhyId[];
+  const hasStrength = strength.length > 0;
 
   const sessions: PlannedSession[] = drafts.map((d, i) => {
     const base = { id: newId(), weekday: days[i], kind: d.kind, label: d.label, exercises: [] as PlannedExercise[] };
-    if (d.kind === 'kraft') {
-      const exercises = buildStrengthExercises(d.template!, data, mix.strength, opts.cycle, opts.volumeStep, newId);
-      return { ...base, focus: d.focus, exercises, why: strengthWhy };
-    }
+    if (d.kind === 'kraft') return { ...base, focus: d.focus, exercises: d.strength!.exercises, why: d.strength!.why };
     if (d.kind === 'intervall') {
       const interval = intervalFor(experience, minutes);
       return { ...base, label: interval.name, interval, why: ['intervals', 'concurrent'] as WhyId[] };
@@ -421,17 +441,15 @@ export function buildPlan(data: ProfileData, opts: BuildOptions): Plan {
     const why: WhyId[] = d.long ? ['longRun', 'easyRun'] : ['easyRun'];
     // Der erste Lauf erklärt, warum (noch) keine Intervalle geplant sind.
     if (mix.intervalNote && drafts.findIndex((x) => x.kind === 'lauf') === i) why.push(mix.intervalNote);
-    if (mix.strength > 0) why.push('concurrent');
+    if (hasStrength) why.push('concurrent');
     return { ...base, run: { minutes: runMinutes(experience, opts.volumeStep, minutes, !!d.long), long: d.long || undefined }, why };
   });
   sessions.sort((a, b) => a.weekday - b.weekday);
 
-  const why: WhyId[] = [];
-  if (mix.strength === 1) why.push('splitGk1');
-  else if (SPLIT_WHY[split]) why.push(SPLIT_WHY[split]!);
+  const why: WhyId[] = [...head];
   why.push('mixGoal');
   if (goal === 'abnehmen') why.push('fatLoss');
-  if (mix.strength > 0 && mix.runs + mix.intervals > 0) why.push('concurrent');
+  if (hasStrength && mix.runs + mix.intervals > 0) why.push('concurrent');
   if (data.fixedSessions.length > 0) why.push('fixedSport');
   why.push('placement', 'consistency', 'who', 'review');
 
@@ -448,7 +466,24 @@ export function buildPlan(data: ProfileData, opts: BuildOptions): Plan {
     why,
     basis: planBasis(data),
     status: 'aktiv',
+    ...extra,
   };
+}
+
+/** Plan nach festen Vorlagen (Ganzkörper, Oberkörper/Unterkörper, Drücken/Ziehen/Beine). */
+export function buildPlan(data: ProfileData, opts: BuildOptions): Plan {
+  const newId = opts.idFactory ?? (() => crypto.randomUUID());
+  const mix = sessionMix(data, opts.cycle);
+  const split = splitFor(mix.strength);
+  const strengthWhy: WhyId[] = [mix.strength === 1 ? 'splitGk1' : SPLIT_WHY[split]!, 'exerciseChoice', 'volume'].filter(Boolean) as WhyId[];
+  const strength: StrengthDraft[] = templatesFor(mix.strength).map((t) => ({
+    label: t.name,
+    focus: t.focus,
+    exercises: buildStrengthExercises(t, data, mix.strength, opts.cycle, opts.volumeStep, newId),
+    why: strengthWhy,
+  }));
+  const head: WhyId[] = mix.strength === 1 ? ['splitGk1'] : SPLIT_WHY[split] ? [SPLIT_WHY[split]!] : [];
+  return assemblePlan(data, { ...opts, idFactory: newId }, strength, split, head);
 }
 
 /* ---------- Auswertung ---------- */
@@ -477,9 +512,10 @@ export function retarget(planned: PlannedExercise, exercise: Exercise, data: Pro
 export function swapOptions(planned: PlannedExercise, data: ProfileData, all: Exercise[]): Exercise[] {
   const current = findExercise(planned.exerciseId, all);
   const equipment = availableEquipment(data);
-  const slot = SLOTS[planned.slot];
+  const region = REGION_BY_ID.get(planned.slot);
+  const slot = region ? { muscle: region.muscle, candidates: region.options.map((o) => o.exerciseId) } : SLOTS[planned.slot];
   const fits = (e: Exercise) => e.id !== current.id && equipment.has(e.equipment);
-  const bySlot = (slot?.candidates ?? []).map((id) => findExercise(id, all)).filter(fits);
+  const bySlot = (slot?.candidates ?? []).filter((id) => hasExercise(id, all)).map((id) => findExercise(id, all)).filter(fits);
   const byMuscle = all.filter((e) => fits(e) && e.muscle === (slot?.muscle ?? current.muscle) && !bySlot.includes(e));
   return [...bySlot, ...byMuscle];
 }

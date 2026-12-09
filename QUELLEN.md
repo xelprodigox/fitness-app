@@ -1,6 +1,6 @@
 # Quellen für den Trainingsplan
 
-Stand: Dezember 2026 (Phase 4)
+Stand: Dezember 2026 (Phase 4, ergänzt um Version 1.2: Pläne mit Schwerpunkt)
 
 Der Trainingsplan in Keep.Going wird von festen Regeln in der App erstellt – ohne KI und ohne Internet.
 Hier steht zu jeder Regel, worauf sie beruht. Dieselben Erklärungen siehst du in der App hinter den
@@ -116,7 +116,9 @@ leichte. Das ACSM empfahl 2009 Anfängern Gewichte für 8–12 Wiederholungen.
 ## 6. Wie nah an die Grenze? (RIR = Wiederholungen in Reserve)
 
 **Regel in der App:** Anfänger RIR 2–3 (auch Wiedereinsteiger im ersten Block), sonst RIR 1–2.
-Kein Training bis zum völligen Versagen nötig.
+Kein Training bis zum völligen Versagen nötig. Ab Version 1.2 gilt für kleine Übungen (z. B. Curls,
+Seitheben) eine Wiederholung weniger Reserve: RIR 0–1, bei Wiedereinsteigern im ersten Block 1–2.
+Anfänger bleiben überall bei 2–3. Mehr dazu in Abschnitt 18.
 
 **Erklärung:** Eine Meta-Analyse fand keinen nennenswerten Vorteil, wenn Sätze bis zum Muskelversagen gehen,
 verglichen mit „kurz davor aufhören“. Eine weitere Auswertung (von den Autoren selbst als vorläufig bezeichnet)
@@ -314,6 +316,125 @@ Tauschen bietet Übungen mit derselben Bewegung oder Muskelgruppe an.
 
 - 🔧 Faustregel der App. Hintergrund: Laut ACSM 2026 zählt vor allem, dass jeder große Muskel regelmäßig genug
   Sätze nah an der Grenze bekommt – nicht eine bestimmte Übung.
+
+## 18. Pläne mit Schwerpunkt (ab Version 1.2)
+
+Du stellst für jede Muskelgruppe eine Stufe ein: **Schwerpunkt**, **Normal** oder **Erhalten**. Für jeden
+Bereich (z. B. obere Brust) wählst du deine Übung aus einer Liste. Du kannst mehrere Pläne speichern und
+zwischen ihnen wechseln. Ältere Pläne ohne Schwerpunkt laufen nach den Regeln aus Abschnitt 3–17 weiter.
+
+**Wichtig vorab:** Fast alle Quellen in diesem Abschnitt konnten nur über Suchergebnisse und Zusammenfassungen
+geprüft werden, weil die Original-Seiten aus der Arbeitsumgebung nicht erreichbar waren. Darum stehen sie auf 🟡.
+
+### 18.1 Sätze pro Woche je Stufe
+
+**Regel in der App:** Ziel pro Muskel und Woche: Schwerpunkt etwa 16 Sätze, Normal etwa 10, Erhalten etwa 4
+(bei den Armen genau diese Zahlen; bei den anderen Muskeln ergeben sie sich aus den Bereichen). Anfänger
+bekommen 80 %, Fortgeschrittene 120 %. Jeder Bereich hat mindestens 2 Sätze. Gezählt wird wie in Abschnitt 4:
+direkt = 1, mithelfend = 0,5.
+
+**Erklärung:** Mehr Sätze bringen mehr Wachstum, aber jeder weitere Satz etwas weniger. Das ACSM nennt rund
+10 Sätze pro Muskel und Woche als Richtwert.
+
+- 🟡 Pelland u. a. (2025), siehe Abschnitt 3.
+- ✅ Schoenfeld, Ogborn, Krieger (2017), siehe Abschnitt 4.
+- 🟡 ACSM 2026, siehe Abschnitt 2.
+- 🔧 Die Zahlen 16 / 10 / 4, die Sätze je Bereich und die Faktoren 80 % / 120 % sind Faustregeln der App.
+
+### 18.2 Erhalten statt weglassen
+
+**Regel in der App:** Muskeln auf „Erhalten“ bekommen nur wenige, aber anstrengende Sätze (zum Beispiel Beine:
+eine Kniebeuge-Übung und eine Hüft-Übung). Padel und Fußball belasten die Beine zusätzlich.
+
+**Erklärung:** In einer Studie behielten jüngere Erwachsene (20–35 Jahre) ihre Muskeln 32 Wochen lang mit einem
+Drittel des vorherigen Trainings; bei Älteren reichte das nicht. Eine Übersichtsarbeit kommt zum Schluss, dass zum
+Erhalten wenig Training reicht, solange die Anstrengung hoch bleibt.
+
+- 🟡 Bickel, Cross, Bamman (2011): *Exercise dosing to retain resistance training adaptations in young and older adults.*
+  Medicine & Science in Sports & Exercise (Band und Seiten nicht geprüft).
+  https://pubmed.ncbi.nlm.nih.gov/21131862/
+- 🟡 Spiering u. a. (2021): *Maintaining Physical Performance: The Minimal Dose of Exercise Training.*
+  Journal of Strength and Conditioning Research 35(5): 1449–1458. Erzählende Übersicht, keine Meta-Analyse.
+  https://pubmed.ncbi.nlm.nih.gov/33629972/
+- 🔧 Wie viele Sätze „Erhalten“ genau bedeutet, ist eine Faustregel der App.
+
+### 18.3 Wie oft pro Woche und wie viel pro Einheit?
+
+**Regel in der App:** Bereiche auf Normal oder Schwerpunkt mit mindestens 4 Sätzen kommen an mindestens 2 Tagen
+dran. Pro Übung und Tag höchstens 4 Sätze (Fortgeschrittene 5). Pro Muskel und Einheit höchstens etwa 10 Sätze
+(mithelfend halb gezählt).
+
+**Erklärung:** Ob ein Muskel ein-, zwei- oder dreimal pro Woche trainiert wird, macht fürs Wachstum kaum einen
+Unterschied, wenn die Sätze pro Woche gleich sind. Einmal pro Woche wäre also möglich. Eine noch nicht
+begutachtete Auswertung deutet aber an, dass ab etwa 11 Sätzen für einen Muskel in einer Einheit jeder weitere
+Satz deutlich weniger bringt. Darum verteilt die App größere Mengen auf mehrere Tage.
+
+- 🟡 Pelland u. a. (2025), siehe Abschnitt 3.
+- 🟡 Remmert u. a. (2025): *Is There Too Much of a Good Thing? Meta-Regressions of the Effect of Per-Session Volume on Hypertrophy and Strength.*
+  SportRxiv, **Vorabversion, nicht von Fachleuten begutachtet**. Nur über Zusammenfassungen und eine
+  Pressemitteilung geprüft; die Zahl „etwa 11“ stammt von dort.
+  https://sportrxiv.org/index.php/server/preprint/view/537
+- 🔧 Die Grenzen 10 pro Einheit, 4 (bzw. 5) pro Übung und „mindestens 2 Tage“ sind Faustregeln der App.
+
+### 18.4 Wie nah ans Muskelversagen?
+
+**Regel in der App:** Große Übungen RIR 1–2, kleine Übungen RIR 0–1 (der letzte Satz darf bis zum Versagen
+gehen). Am Anfang mehr Reserve (siehe Abschnitt 6).
+
+**Erklärung:** Je näher ein Satz am Versagen endet, desto mehr wächst der Muskel im Schnitt. Bei Trainierten
+brachte Training bis zum Versagen aber nicht mehr als 1–2 Wiederholungen davor aufzuhören. Dass kleine Übungen
+näher an die Grenze gehen als große, wurde nicht gezielt in Studien geprüft.
+
+- ✅ Robinson u. a. (2024), siehe Abschnitt 6.
+- ✅ Refalo u. a. (2023), siehe Abschnitt 6.
+- 🟡 Refalo u. a. (2024): *Similar muscle hypertrophy following eight weeks of resistance training to momentary muscular failure or with repetitions-in-reserve in resistance-trained individuals.*
+  Journal of Sports Sciences 42(1): 85–101.
+  https://doi.org/10.1080/02640414.2024.2321021
+- 🔧 Die Aufteilung „große Übungen 1–2, kleine 0–1“ ist eine Faustregel der App.
+
+### 18.5 Welche Übung steht oben?
+
+**Regel in der App:** Pro Bereich steht eine Empfehlung oben. Wenn möglich ist das eine Übung, die den Muskel
+in der Dehnung belastet. Übungen, die Bereiche mit Beschwerden belasten, bekommen einen Hinweis; die Empfehlung
+ist dann die Übung mit den wenigsten solchen Hinweisen. Du kannst jede Übung aus der Liste wählen.
+
+**Erklärung:** Eine Übersichtsarbeit fand: Bewegungen über den ganzen Weg oder im gedehnten Bereich ließen
+Muskeln meist mehr wachsen als Bewegungen nur im verkürzten Bereich. Einzelne kleine Studien zu bestimmten Übungen:
+
+- Obere Brust: Schrägbankdrücken ließ den oberen Brustbereich stärker wachsen als flaches Bankdrücken
+  (72 untrainierte junge Männer, 8 Wochen; Unterschied nur an einer von drei Messstellen).
+- Trizeps: Strecken über Kopf ließ den Trizeps etwa 1,5-mal so stark wachsen wie Trizepsdrücken am Kabel
+  (21 Personen, ein Arm je Übung).
+- Bizeps: Schrägbank-Curls eher oberer Teil, Scottcurls eher unterer Teil (63 junge Frauen).
+- Beinbeuger: sitzend etwa 14 % Zuwachs, liegend etwa 9 % (20 Personen, ein Bein je Variante).
+
+- 🟡 Kassiano u. a. (2023): *Which ROMs Lead to Rome? A Systematic Review of the Effects of Range of Motion on Muscle Hypertrophy.*
+  Journal of Strength and Conditioning Research 37(5): 1135–1144.
+  https://pubmed.ncbi.nlm.nih.gov/36662126/
+- 🟡 Chaves u. a. (2020): *Effects of Horizontal and Incline Bench Press on Neuromuscular Adaptations in Untrained Young Men.*
+  International Journal of Exercise Science 13(6): 859–872.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC7449336/
+- 🟡 Maeo u. a. (2023): *Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.*
+  European Journal of Sport Science 23(7).
+  https://doi.org/10.1080/17461391.2022.2100279
+- 🟡 Curl-Studie (2025, Autorenliste nicht vollständig geprüft): *Distinct muscle growth and strength adaptations after preacher and incline biceps curls.*
+  International Journal of Sports Medicine 46(5): 334–343.
+  https://doi.org/10.1055/a-2517-0509
+- 🟡 Maeo u. a. (2021): *Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths.*
+  Medicine & Science in Sports & Exercise 53(4): 825–837.
+  https://pubmed.ncbi.nlm.nih.gov/33009197/
+- 🔧 Welche Übungen zur Auswahl stehen und in welcher Reihenfolge, ist eine Auswahl der App. Laut ACSM 2026
+  zählt vor allem, dass der Muskel genug anstrengende Sätze bekommt – nicht eine bestimmte Übung.
+  „Eine Übung, die du gerne machst, machst du eher regelmäßig“ ist eine Annahme der App, keine Studie.
+
+### 18.6 Aufteilung auf die Tage
+
+**Regel in der App:** Bis 3 Kraft-Einheiten: Ganzkörper. Bei 4–5: Oberkörper/Unterkörper; wenn die Beine nur
+erhalten werden, stattdessen Oberkörper- und Ganzkörper-Tage (und umgekehrt). Ab 6: Drücken/Ziehen/Beine.
+Wenn eine Einheit zu lang wird, kürzt die App zuerst Sätze bei „Erhalten“, dann bei kleinen Übungen, und zeigt
+das im Plan an.
+
+- 🔧 Faustregel der App (siehe auch Abschnitt 3: Die Aufteilung ist zweitrangig, solange die Sätze pro Woche stimmen).
 
 ---
 

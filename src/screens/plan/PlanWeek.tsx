@@ -7,7 +7,7 @@ import { sportLabel, type ProfileData } from '../../profile/model';
 import { planBasis } from '../../plan/engine';
 import { usePlan } from '../../plan/hooks';
 import { CYCLE_WEEKS, type Plan } from '../../plan/model';
-import { adherence, createPlan, isLighterWeek, mondayKey, renewPlan, reviewDue, savePlan, weekdayOf, weekOfCycle, type DayOverview } from '../../plan/repo';
+import { adherence, createPlan, focusInput, isLighterWeek, mondayKey, renewPlan, reviewDue, savePlan, weekdayOf, weekOfCycle, type DayOverview } from '../../plan/repo';
 import { Disclaimer, sessionSummary, WhyButton } from '../../plan/ui';
 import { workoutTitle } from '../../training/model';
 
@@ -19,8 +19,7 @@ import { workoutTitle } from '../../training/model';
 const dayShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
 
 export function PlanWeek() {
-  const { profileId, data, plan, week } = usePlan();
-  const [busy, setBusy] = useState(false);
+  const { data, plan, week } = usePlan();
 
   if (plan === undefined) return null;
 
@@ -31,21 +30,14 @@ export function PlanWeek() {
           Dein Trainingsplan
         </h2>
         <p className="section-text">
-          Die App baut dir aus deinem Profil einen Wochenplan: welche Einheit an welchem Tag, mit Übungen, Sätzen und Pausen.
-          Zu jedem Teil gibt es ein „Warum?“ mit Quelle. Alles bleibt auf deinem Handy.
+          Du wählst, worauf du dich konzentrieren willst (zum Beispiel Brust und Arme) und welche Übungen du magst. Die App baut daraus
+          einen Wochenplan mit Sätzen, Wiederholungen und Pausen. Zu jedem Teil gibt es ein „Warum?“ mit Quelle. Alles bleibt auf deinem
+          Handy.
         </p>
         <div className="btn-row">
-          <button
-            type="button"
-            className="btn btn-primary btn-block"
-            disabled={busy}
-            onClick={() => {
-              setBusy(true);
-              void createPlan(db, profileId, data).finally(() => setBusy(false));
-            }}
-          >
+          <Link to="/training/plan/neu" className="btn btn-primary btn-block">
             Plan erstellen
-          </button>
+          </Link>
         </div>
         <Disclaimer />
       </section>
@@ -64,7 +56,7 @@ export function PlanWeek() {
           Diese Woche
         </h2>
         <span className="week-meta num">
-          Woche {weekNo} von {CYCLE_WEEKS}
+          {plan.name && `${plan.name} · `}Woche {weekNo} von {CYCLE_WEEKS}
           {lighter && ' · leichter'}
         </span>
       </div>
@@ -153,7 +145,7 @@ export function PlanNotices({ plan, data }: { plan: Plan; data: ProfileData }) {
         <p className="notice-title">Dein Profil hat sich geändert</p>
         <p className="notice-text">Soll die App den Plan passend zu deinen neuen Angaben neu erstellen? Dein Verlauf bleibt erhalten.</p>
         <div className="btn-row">
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => createPlan(db, plan.profileId, data))}>
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => createPlan(db, plan.profileId, data, Date.now(), focusInput(plan)))}>
             Neu erstellen
           </button>
           <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => run(() => savePlan(db, { ...plan, basis: planBasis(data) }))}>

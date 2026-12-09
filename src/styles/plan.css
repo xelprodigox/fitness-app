@@ -466,3 +466,313 @@
   font-size: var(--fs-small);
   overflow-wrap: anywhere;
 }
+
+/* ---------- Plan erstellen / ändern (Schwerpunkt) ---------- */
+
+.builder .screen-intro + .why {
+  margin-top: var(--space-2);
+}
+
+.builder-own {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+}
+
+.builder-actions {
+  margin-top: var(--space-6);
+}
+
+.builder .rows + .section-text {
+  margin-top: var(--space-3);
+}
+
+.region-more {
+  margin-top: var(--space-2);
+}
+
+.builder-trim,
+.builder-keep {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+.focus-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-group {
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.focus-group[data-level='schwerpunkt'] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.focus-name {
+  font-weight: 750;
+  font-size: var(--fs-lead);
+}
+
+.focus-hint {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.focus-levels {
+  margin-top: var(--space-3);
+  background: var(--bg);
+}
+
+.focus-levels .segment[data-level='schwerpunkt'][aria-checked='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.focus-levels .segment[data-level='erhalten'][aria-checked='true'] {
+  background: var(--raised);
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.focus-meter {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+
+.focus-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.focus-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--chalk);
+  transition: width 0.25s ease;
+}
+
+.focus-group[data-level='schwerpunkt'] .focus-bar > span {
+  background: var(--accent);
+}
+
+.focus-group[data-level='erhalten'] .focus-bar > span {
+  background: var(--muted);
+}
+
+.focus-sets {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.focus-note {
+  margin-top: var(--space-2);
+  color: var(--chalk);
+  font-size: var(--fs-small);
+}
+
+.region + .region {
+  margin-top: var(--space-5);
+}
+
+.region-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-3);
+}
+
+.region-title {
+  font-size: var(--fs-lead);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.region-sets {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.ex-choice {
+  min-height: 56px;
+}
+
+.ex-choice .choice-label {
+  font-size: var(--fs-body);
+}
+
+.ex-choice:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ex-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.tag--accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag--warn {
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+  color: var(--warn);
+}
+
+.rx-list {
+  margin: var(--space-3) 0 0;
+  padding: 0 var(--space-4);
+  list-style: none;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.rx {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rx:last-child {
+  border-bottom: 0;
+}
+
+.rx-region {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.rx-exercise {
+  font-weight: 700;
+}
+
+.rx-dose {
+  margin-top: 2px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+/* ---------- Deine Pläne ---------- */
+
+.plan-list {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.plan-card {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.plan-card.is-active {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.plan-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.plan-card-name {
+  font-weight: 750;
+  font-size: var(--fs-lead);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plan-card-sub {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.plan-card .btn-row {
+  margin-top: var(--space-3);
+}
+
+.plan-card .btn-secondary {
+  flex: 1 1 100%;
+}
+
+.plan-card .btn {
+  min-height: 44px;
+  font-size: var(--fs-small);
+  padding: 0 var(--space-4);
+}
+
+.focus-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.focus-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.focus-summary dt {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  min-width: 0;
+}
+
+.focus-summary dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+.focus-summary dd[data-level='schwerpunkt'] {
+  color: var(--accent);
+}
+
+.focus-summary dd[data-level='erhalten'] {
+  color: var(--muted);
+}
+
+.btn-danger-text {
+  color: var(--danger);
+}

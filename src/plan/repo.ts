@@ -5,12 +5,15 @@ import { findExercise, hasExercise, type Exercise } from '../training/exercises'
 import { createWorkout, exerciseHistory, getActiveWorkout, saveWorkout } from '../training/repo';
 import { newId, type GymEntry, type Workout, type WorkoutType } from '../training/model';
 import { availableEquipment, buildPlan, retarget } from './engine';
+import { buildFocusPlan } from './focus';
 import { CYCLE_WEEKS, type Plan, type PlannedExercise, type PlannedKind, type PlannedSession } from './model';
+import type { Focus } from './slots';
 import { suggestNext } from './progression';
 
 /*
  * Plan in der Datenbank: erstellen, anpassen, Übungen tauschen, Einheiten aus dem Plan starten.
- * Pro Profil gibt es höchstens einen aktiven Plan; frühere Pläne bleiben als 'alt' erhalten.
+ * Pro Profil gibt es höchstens einen aktiven Plan. Weitere Pläne sind 'gespeichert' (du kannst wechseln),
+ * frühere Blöcke bleiben als 'alt' erhalten.
  */
 
 /** Montag der Woche als 'JJJJ-MM-TT'. */
@@ -22,14 +25,44 @@ export function getActivePlan(database: FitnessDB, profileId: string): Promise<P
   return database.plans.where({ profileId, status: 'aktiv' }).first();
 }
 
-async function archiveActive(database: FitnessDB, profileId: string, now: number): Promise<void> {
+async function archiveActive(database: FitnessDB, profileId: string, now: number, status: 'alt' | 'gespeichert' = 'alt'): Promise<void> {
   const active = await database.plans.where({ profileId, status: 'aktiv' }).toArray();
-  for (const p of active) await database.plans.put({ ...p, status: 'alt', updatedAt: now });
+  for (const p of active) await database.plans.put({ ...p, status, updatedAt: now });
 }
 
-/** Neuen Plan aus dem Profil erstellen (Block 1). Der bisherige Plan wird archiviert. */
-export async function createPlan(database: FitnessDB, profileId: string, data: ProfileData, now = Date.now()): Promise<Plan> {
-  const plan = buildPlan(data, { profileId, cycle: 1, volumeStep: 0, startDate: mondayKey(now), now });
+/** Schwerpunkt, Übungswahl und Name eines Plans. */
+export interface FocusInput {
+  focus: Focus;
+  choices: Record<string, string>;
+  name?: string;
+}
+
+/** Schwerpunkt-Angaben eines gespeicherten Plans (ältere Pläne ohne Schwerpunkt: undefined). */
+export function focusInput(plan: Plan | undefined): FocusInput | undefined {
+  if (!plan?.focus) return undefined;
+  return { focus: plan.focus, choices: plan.choices ?? {}, name: plan.name };
+}
+
+function build(
+  data: ProfileData,
+  input: FocusInput | undefined,
+  opts: { profileId: string; cycle: number; volumeStep: number; startDate: string; now: number },
+): Plan {
+  return input ? buildFocusPlan(data, { ...opts, ...input }) : buildPlan(data, opts);
+}
+
+/**
+ * Plan neu aus dem Profil erstellen (Block 1), z. B. nach geänderten Profil-Angaben.
+ * Mit `input` (Schwerpunkt-Plan) bleiben Schwerpunkt, Übungen und Name gleich. Der bisherige Plan wird archiviert.
+ */
+export async function createPlan(
+  database: FitnessDB,
+  profileId: string,
+  data: ProfileData,
+  now = Date.now(),
+  input?: FocusInput,
+): Promise<Plan> {
+  const plan = build(data, input, { profileId, cycle: 1, volumeStep: 0, startDate: mondayKey(now), now });
   await database.transaction('rw', database.plans, async () => {
     await archiveActive(database, profileId, now);
     await database.plans.add(plan);
@@ -37,15 +70,97 @@ export async function createPlan(database: FitnessDB, profileId: string, data: P
   return plan;
 }
 
+/** Neuen Schwerpunkt-Plan erstellen und aktiv setzen. Der bisherige aktive Plan bleibt gespeichert. */
+export async function createFocusPlan(
+  database: FitnessDB,
+  profileId: string,
+  data: ProfileData,
+  input: FocusInput,
+  now = Date.now(),
+): Promise<Plan> {
+  const plan = build(data, input, { profileId, cycle: 1, volumeStep: 0, startDate: mondayKey(now), now });
+  await database.transaction('rw', database.plans, async () => {
+    await archiveActive(database, profileId, now, 'gespeichert');
+    await database.plans.add(plan);
+  });
+  return plan;
+}
+
+/**
+ * Schwerpunkt oder Übungen eines Plans ändern. Der Plan behält ID, Block, Startdatum und Status;
+ * Einheiten und Übungen werden neu berechnet.
+ */
+export async function updateFocusPlan(database: FitnessDB, plan: Plan, data: ProfileData, input: FocusInput, now = Date.now()): Promise<Plan> {
+  const fresh = build(data, input, {
+    profileId: plan.profileId,
+    cycle: plan.cycle,
+    volumeStep: plan.volumeStep,
+    startDate: plan.startDate,
+    now,
+  });
+  const next: Plan = {
+    ...fresh,
+    id: plan.id,
+    createdAt: plan.createdAt,
+    status: plan.status,
+    lighterWeek: plan.lighterWeek,
+    reviewSnoozedUntil: plan.reviewSnoozedUntil,
+  };
+  await database.plans.put(next);
+  return next;
+}
+
+/** Aktiver Plan und gespeicherte Pläne: der aktive zuerst, dann die zuletzt geänderten. */
+export async function listPlans(database: FitnessDB, profileId: string): Promise<Plan[]> {
+  const list = await database.plans
+    .where('[profileId+status]')
+    .anyOf([
+      [profileId, 'aktiv'],
+      [profileId, 'gespeichert'],
+    ])
+    .toArray();
+  return list.sort((a, b) => (a.status === b.status ? b.updatedAt - a.updatedAt : a.status === 'aktiv' ? -1 : 1));
+}
+
+/** Zu einem gespeicherten Plan wechseln. Er beginnt in dieser Woche neu; der bisherige bleibt gespeichert. */
+export async function activatePlan(database: FitnessDB, profileId: string, planId: string, now = Date.now()): Promise<Plan | undefined> {
+  return database.transaction('rw', database.plans, async () => {
+    const target = await database.plans.get(planId);
+    if (!target || target.profileId !== profileId || target.status === 'alt') return undefined;
+    if (target.status === 'aktiv') return target;
+    await archiveActive(database, profileId, now, 'gespeichert');
+    const next: Plan = { ...target, status: 'aktiv', startDate: mondayKey(now), updatedAt: now, lighterWeek: undefined, reviewSnoozedUntil: undefined };
+    await database.plans.put(next);
+    return next;
+  });
+}
+
+/** Gespeicherten Plan löschen. Der aktive Plan kann nicht gelöscht werden (erst wechseln). */
+export async function deletePlan(database: FitnessDB, planId: string): Promise<boolean> {
+  return database.transaction('rw', database.plans, async () => {
+    const plan = await database.plans.get(planId);
+    if (!plan || plan.status === 'aktiv') return false;
+    await database.plans.delete(planId);
+    return true;
+  });
+}
+
+/** Plan umbenennen (leerer Name: bisheriger Name bleibt). */
+export async function renamePlan(database: FitnessDB, plan: Plan, name: string, now = Date.now()): Promise<Plan> {
+  const trimmed = name.trim().slice(0, 40);
+  if (!trimmed) return plan;
+  return savePlan(database, { ...plan, name: trimmed }, now);
+}
+
 /**
  * Plan für den nächsten Block: Lief es regelmäßig (mindestens 75 % der Einheiten), gibt es
  * einen Satz mehr bei den ersten Grundübungen (höchstens 2 zusätzlich). Läufe werden etwas länger.
- * Getauschte Übungen bleiben erhalten, wenn sie noch passen.
+ * Schwerpunkt, Name und getauschte Übungen bleiben erhalten, wenn sie noch passen.
  */
 export async function renewPlan(database: FitnessDB, current: Plan, data: ProfileData, ratio: number, now = Date.now()): Promise<Plan> {
   const volumeStep = ratio >= 0.75 ? Math.min(2, current.volumeStep + 1) : current.volumeStep;
   const next = carryOverExercises(
-    buildPlan(data, { profileId: current.profileId, cycle: current.cycle + 1, volumeStep, startDate: mondayKey(now), now }),
+    build(data, focusInput(current), { profileId: current.profileId, cycle: current.cycle + 1, volumeStep, startDate: mondayKey(now), now }),
     current,
     data,
   );

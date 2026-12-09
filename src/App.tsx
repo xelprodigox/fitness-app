@@ -23,6 +23,7 @@ import { LiveScreen } from './screens/training/LiveScreen';
 import { IntervalSetup } from './screens/training/IntervalSetup';
 import { LogEditScreen, LogNewScreen } from './screens/training/WorkoutForm';
 import { WorkoutDetail } from './screens/training/WorkoutDetail';
+import { PlanBuilder } from './screens/plan/PlanBuilder';
 import { PlanScreen } from './screens/plan/PlanScreen';
 import { PlanSessionScreen } from './screens/plan/PlanSessionScreen';
 import { SourcesScreen } from './screens/plan/SourcesScreen';
@@ -50,6 +51,8 @@ const router = createHashRouter([
       { path: 'training/einheit/:id/bearbeiten', element: <LogEditScreen /> },
       { path: 'training/einheit/:id/saetze', element: <LiveScreen /> },
       { path: 'training/plan', element: <PlanScreen /> },
+      { path: 'training/plan/neu', element: <PlanBuilder /> },
+      { path: 'training/plan/bearbeiten/:planId', element: <PlanBuilder /> },
       { path: 'training/plan/:sessionId', element: <PlanSessionScreen /> },
       { path: 'training/quellen', element: <SourcesScreen /> },
       { path: 'fortschritt', element: <FortschrittScreen /> },

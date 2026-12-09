@@ -1,5 +1,6 @@
 import type { Weekday } from '../profile/model';
 import type { IntervalConfig } from '../training/model';
+import type { Focus } from './slots';
 import type { WhyId } from './why';
 
 /*
@@ -77,8 +78,20 @@ export interface Plan {
   why: WhyId[];
   /** Profil-Angaben, aus denen der Plan entstand (zum Erkennen von Änderungen). */
   basis: string;
-  /** 'aktiv' = aktueller Plan (höchstens einer pro Profil), 'alt' = frühere Pläne. */
-  status: 'aktiv' | 'alt';
+  /**
+   * 'aktiv' = aktueller Plan (höchstens einer pro Profil),
+   * 'gespeichert' = weiterer Plan, zu dem du wechseln kannst,
+   * 'alt' = frühere Blöcke (Verlauf, nicht in der Liste).
+   */
+  status: 'aktiv' | 'gespeichert' | 'alt';
+  /** Name, z. B. "Brust & Arme" (ab Version 1.2; ältere Pläne haben keinen). */
+  name?: string;
+  /** Schwerpunkt je Muskelgruppe (ab Version 1.2; ältere Pläne: Aufbau nach Vorlagen). */
+  focus?: Focus;
+  /** Gewählte Übung je Bereich (Bereich-ID -> Übungs-ID). */
+  choices?: Record<string, string>;
+  /** Bereiche, bei denen die App Sätze kürzen musste, damit die Einheit in deine Zeit passt. */
+  trimmed?: string[];
   /** Montag einer leichteren Woche, 'JJJJ-MM-TT'. */
   lighterWeek?: string;
   /** Hinweis zur Anpassung erst wieder ab diesem Zeitpunkt zeigen ("Später"). */

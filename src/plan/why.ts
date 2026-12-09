@@ -195,6 +195,62 @@ export const WHY = {
     text: 'In einer leichteren Woche machst du weniger Sätze mit mehr Reserve, um Müdigkeit abzubauen. Trainer setzen das oft ein; in Studien ist es aber kaum geprüft. Darum ist die leichtere Woche freiwillig.',
     sources: ['bell2023'],
   },
+  /* ---------- Schwerpunkt-Pläne ---------- */
+  focusVolume: {
+    title: 'Schwerpunkt, normal, erhalten',
+    text: 'Mehr Sätze pro Muskel und Woche bringen mehr Muskelwachstum, jeder weitere Satz aber etwas weniger. Darum bekommen Schwerpunkt-Muskeln etwa 16 Sätze pro Woche, normale etwa 10 – das ACSM nennt rund 10 als Richtwert. Die genauen Zahlen (am Anfang etwas weniger) sind Faustregeln der App.',
+    sources: ['pelland2025', 'schoenfeld2017', 'acsm2026'],
+  },
+  maintain: {
+    title: 'Muskeln erhalten',
+    text: 'Um Muskeln zu halten, reicht deutlich weniger Training: In einer Studie behielten jüngere Erwachsene ihre Muskeln 32 Wochen lang mit einem Drittel des vorherigen Trainings. Wichtig ist, dass die Sätze anstrengend bleiben. Darum bekommen Bereiche mit „Erhalten“ nur wenige, aber echte Sätze.',
+    sources: ['bickel2011', 'spiering2021'],
+  },
+  frequency: {
+    title: 'Wie oft pro Woche?',
+    text: 'Ob ein Muskel 1-, 2- oder 3-mal pro Woche drankommt, macht fürs Wachstum kaum einen Unterschied, wenn die Sätze pro Woche gleich sind. Die App verteilt die Sätze trotzdem auf mindestens 2 Tage: So bleibt jede Einheit kürzer, und das ACSM empfiehlt 2-mal pro Woche.',
+    sources: ['pelland2025', 'acsm2026'],
+  },
+  perSession: {
+    title: 'Nicht zu viel auf einmal',
+    text: 'Eine Auswertung vieler Studien deutet an: Ab etwa 11 Sätzen für einen Muskel in einer Einheit bringt jeder weitere Satz deutlich weniger. Die App plant darum höchstens etwa 10 pro Muskel und Einheit und verteilt den Rest auf andere Tage. Die Arbeit ist noch nicht von Fachleuten begutachtet.',
+    sources: ['remmert2025'],
+  },
+  rirIsolation: {
+    title: 'Kleine Übungen näher an die Grenze',
+    text: 'Je näher ein Satz am Muskelversagen endet, desto mehr wächst der Muskel im Schnitt – bis zum völligen Versagen zu gehen brachte aber nicht mehr als 1–2 Wiederholungen davor aufzuhören und ermüdet stärker. Darum: große Übungen 1–2 in Reserve, kleine Übungen wie Curls 0–1 (der letzte Satz darf bis zum Versagen gehen). Am Anfang plant die App überall mehr Reserve ein.',
+    sources: ['robinson2024', 'refalo2024', 'refalo2023'],
+  },
+  lengthened: {
+    title: 'Muskel in der Dehnung trainieren',
+    text: 'Eine Übersichtsarbeit fand: Bewegungen über den ganzen Weg oder im gedehnten Bereich ließen Muskeln meist mehr wachsen als nur im verkürzten Bereich. Darum steht bei jedem Bereich eine Übung mit guter Dehnung oben. Trotzdem gilt: Die beste Übung ist die, die du gerne und sauber machst.',
+    sources: ['kassiano2023'],
+  },
+  upperChest: {
+    title: 'Obere Brust: schräg drücken',
+    text: 'In einer Studie mit 72 untrainierten jungen Männern wuchs der obere Teil der Brust beim Schrägbankdrücken am meisten, verglichen mit flachem Bankdrücken. Die Studie ist klein und lief nur 8 Wochen.',
+    sources: ['chaves2020'],
+  },
+  tricepsOverhead: {
+    title: 'Trizeps über Kopf',
+    text: 'Über Kopf wird der lange Teil des Trizeps stärker gedehnt. In einer Studie wuchs er mit Strecken über Kopf etwa 1,5-mal so stark wie mit Trizepsdrücken am Kabel (21 Personen, ein Arm je Übung).',
+    sources: ['maeo2023'],
+  },
+  bicepsRegions: {
+    title: 'Bizeps: zwei Arten Curls',
+    text: 'In einer Studie mit 63 jungen Frauen wuchs der Bizeps bei Schrägbank-Curls (Arm hinter dem Körper) eher im oberen Teil, bei Scottcurls eher im unteren. Bei Schwerpunkt Arme plant die App darum beide Arten ein.',
+    sources: ['curls2025'],
+  },
+  legCurlSeated: {
+    title: 'Beinbeuger sitzend',
+    text: 'Im Sitzen ist die Oberschenkel-Rückseite stärker gedehnt. In einer Studie wuchs sie sitzend um etwa 14 %, liegend um etwa 9 % (20 Personen, ein Bein je Variante).',
+    sources: ['maeo2021'],
+  },
+  ownChoice: {
+    title: 'Deine Übung',
+    text: 'Fürs Wachstum zählt vor allem, dass der Muskel genug anstrengende Sätze bekommt – nicht eine bestimmte Übung. Darum wählst du pro Bereich selbst; oben steht die Empfehlung der App mit Begründung. Wer eine Übung gerne macht, bleibt eher dran.',
+    sources: ['acsm2026'],
+  },
 } satisfies Record<string, Why>;
 
 export type WhyId = keyof typeof WHY;

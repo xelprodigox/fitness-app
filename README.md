@@ -53,9 +53,13 @@ src/
   training/repo.ts     Einheiten lesen/speichern, „Letztes Mal“, eigene Übungen und Vorlagen
   training/ui.tsx      Gemeinsame Bausteine (Skala 1–10, Min./Sek.-Feld, „Läuft gerade“, Kopfzeile)
   plan/engine.ts       Plan-Regelwerk (ohne KI): Mischung Kraft/Ausdauer, Aufteilung, Übungen, Ziele, Tage
-  plan/slots.ts        Bewegungsmuster mit Übungs-Kandidaten und Vorlagen (Ganzkörper, OK/UK, PPL)
+  plan/focus.ts        Schwerpunkt-Pläne (ab 1.2): Sätze je Stufe, Arme indirekt gezählt, Verteilung auf Tage
+                       (max. ~10 Sätze pro Muskel und Einheit), Kürzen bei wenig Zeit, Übungswahl je Bereich
+  plan/slots.ts        Bewegungsmuster mit Übungs-Kandidaten und Vorlagen (Ganzkörper, OK/UK, PPL);
+                       ab 1.2 auch Muskelgruppen, Vorschläge und Bereiche (REGIONS) mit Übungs-Auswahl
   plan/progression.ts  Gewichts-Vorschläge (doppelte Progression, Pausen, leichtere Woche)
-  plan/repo.ts         Plan speichern, Woche, nächste Einheit, Regelmäßigkeit, aus dem Plan starten
+  plan/repo.ts         Plan speichern, mehrere Pläne (aktiv/gespeichert, wechseln, löschen), Woche,
+                       nächste Einheit, Regelmäßigkeit, aus dem Plan starten
   plan/why.ts          Texte für „Warum?“ (1–3 Sätze) mit Quellen-IDs
   plan/sources.ts      Quellenliste (wie QUELLEN.md) mit Prüf-Status
   plan/ui.tsx, hooks.ts „Warum?“-Knopf, Hinweis, Kurztexte, Plan laden, Einheit starten
@@ -78,7 +82,8 @@ src/
   screens/checkin/     Check-in-Formular, Kamera (Posen-Hilfe, Selbstauslöser), Detail, Fotovergleich
   screens/motivation/  Spruch, Level-Karte, Level-Feier, Staunen-Moment, Weckruf, Level-Seite, Sprüche verwalten
   screens/progress/    Eigene SVG-Diagramme (Linie, Balken, Legende, Werte-Liste) – ohne Fremd-Bibliothek
-  screens/plan/        Wochenansicht, geplante Einheit (Tauschen, Tag ändern), ganzer Plan, Quellen, Nächste Einheit
+  screens/plan/        Wochenansicht, geplante Einheit (Tauschen, Tag ändern), ganzer Plan mit „Deine Pläne“,
+                       Plan erstellen/ändern in 3 Schritten (PlanBuilder), Quellen, Nächste Einheit
   styles/              Design-Grundwerte (tokens.css), Stile (app.css, training.css, plan.css, checkin.css, motivation.css, progress.css)
 scripts/               Symbole erzeugen, Klick-Test
 QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
@@ -93,7 +98,7 @@ QUELLEN.md             Alle Plan-Regeln mit Quellen und Prüf-Status
 - Laufende Einheiten werden bei jeder Änderung gespeichert. Timer rechnen nur mit Zeitpunkten
   (`endsAt`, `runningSince`, `phaseStartedAt`), damit sie das Schließen der App überstehen.
 
-Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene) · 3 = `plans` (aktiver + alte Pläne; Einheiten verweisen per `plan` auf die geplante Einheit) · 4 = `checkins`, `photos` (Fotos als Blob: groß + Vorschaubild).
+Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exercises` (eigene), `intervalTemplates` (eigene) · 3 = `plans` (Status `aktiv` / `gespeichert` / `alt`; ab 1.2 optional `name`, `focus`, `choices`, `trimmed` – ohne neue Datenbank-Version, da nur Felder; Einheiten verweisen per `plan` auf die geplante Einheit) · 4 = `checkins`, `photos` (Fotos als Blob: groß + Vorschaubild).
 
 ## Phasen
 
@@ -108,3 +113,5 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 6 | Motivation & Level | fertig |
 | 7 | Fortschritt & Analyse | fertig |
 | 8 | Feinschliff, Abschlusstest | fertig (Version 1.0.0) |
+| – | Neues Design im Stil von Fitness-Trackern | fertig (Version 1.1.0) |
+| – | Trainingspläne mit Schwerpunkt, Übungswahl, mehrere Pläne | fertig (Version 1.2.0), wartet auf Freigabe |

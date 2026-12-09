@@ -6,7 +6,8 @@ import { formatDecimal } from '../profile/model';
 import { findExercise, type Exercise } from '../training/exercises';
 import { describeConfig } from '../training/intervals';
 import { estimateMinutes } from './engine';
-import { formatRange, formatRir, type PlannedExercise, type PlannedSession } from './model';
+import { formatRange, formatRir, type Plan, type PlannedExercise, type PlannedSession } from './model';
+import { REGION_BY_ID } from './slots';
 import { SOURCES } from './sources';
 import { WHY, type Why, type WhyId } from './why';
 
@@ -98,10 +99,20 @@ export function exerciseWhy(exercise: Exercise, e: PlannedExercise, careful: boo
   if (exercise.unit === 'sek') ids.push('repsTime');
   else if (exercise.equipment === 'koerper') ids.push('repsBodyweight');
   else ids.push(exercise.compound ? 'repsCompound' : 'repsIsolation');
+  // Empfehlung für diesen Bereich (z. B. obere Brust: schräg drücken).
+  const option = REGION_BY_ID.get(e.slot)?.options.find((o) => o.exerciseId === e.exerciseId);
+  if (option?.why) ids.unshift(option.why);
   if (exercise.unit !== 'sek') ids.push(careful ? 'rirBeginner' : 'rir');
+  // Kleine Übungen nah an die Grenze (RIR 0–1).
+  if (exercise.unit === 'wdh' && !exercise.compound && e.rirMin <= 1) ids.push('rirIsolation');
   ids.push(short ? 'restShort' : 'rest');
   if (e.restSec && exercise.unit !== 'sek') ids.push('progression');
   return ids;
+}
+
+/** Name eines Plans; ältere Pläne haben keinen. */
+export function planTitle(plan: Pick<Plan, 'name'>): string {
+  return plan.name ?? 'Plan ohne Schwerpunkt';
 }
 
 /** Name einer Übung im Plan (auch eigene Übungen). */
