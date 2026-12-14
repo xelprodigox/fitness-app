@@ -116,6 +116,8 @@ export interface ExerciseHistory {
   sets: Map<string, PastSet[]>;
   /** Letzte Einheit je Übung: wann und welche Sätze. */
   last: Map<string, { startedAt: number; sets: GymSet[] }>;
+  /** Alle früheren Einheiten je Übung, älteste zuerst (für "kein Fortschritt seit 3 Einheiten"). */
+  sessions: Map<string, { startedAt: number; sets: GymSet[] }[]>;
 }
 
 /**
@@ -129,7 +131,7 @@ export async function exerciseHistory(
   before: number,
   excludeId?: string,
 ): Promise<ExerciseHistory> {
-  const result: ExerciseHistory = { sets: new Map(), last: new Map() };
+  const result: ExerciseHistory = { sets: new Map(), last: new Map(), sessions: new Map() };
   if (exerciseIds.length === 0) return result;
   const wanted = new Set(exerciseIds);
   const workouts = (await database.workouts.where('exerciseIds').anyOf(exerciseIds).distinct().toArray())
@@ -149,10 +151,12 @@ export async function exerciseHistory(
       result.sets.set(entry.exerciseId, list);
       const prev = result.last.get(entry.exerciseId);
       // Dieselbe Übung zweimal in einer Einheit: Sätze zusammenfassen.
-      result.last.set(
-        entry.exerciseId,
-        prev && prev.startedAt === w.startedAt ? { startedAt: w.startedAt, sets: [...prev.sets, ...done] } : { startedAt: w.startedAt, sets: done },
-      );
+      const session = prev && prev.startedAt === w.startedAt ? { startedAt: w.startedAt, sets: [...prev.sets, ...done] } : { startedAt: w.startedAt, sets: done };
+      result.last.set(entry.exerciseId, session);
+      const all = result.sessions.get(entry.exerciseId) ?? [];
+      if (all.length > 0 && all[all.length - 1].startedAt === w.startedAt) all[all.length - 1] = session;
+      else all.push(session);
+      result.sessions.set(entry.exerciseId, all);
     }
   }
   return result;

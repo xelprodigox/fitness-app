@@ -29,6 +29,7 @@ import { gymStats } from '../../training/summary';
 import { LiveHeader, ScalePicker } from '../../training/ui';
 import { ExercisePicker } from './ExercisePicker';
 import { formatRange, formatRir } from '../../plan/model';
+import { sideLabel } from '../../plan/ui';
 
 /*
  * Gym-Einheit: live mitschreiben (Status "aktiv") oder nachträglich bearbeiten (Status "fertig").
@@ -39,9 +40,9 @@ import { formatRange, formatRir } from '../../plan/model';
  */
 
 const REST_STEP = 15;
-const REST_MIN = 15;
+const REST_MIN = 0;
 const REST_MAX = 600;
-const EMPTY_HISTORY: ExerciseHistory = { sets: new Map(), last: new Map() };
+const EMPTY_HISTORY: ExerciseHistory = { sets: new Map(), last: new Map(), sessions: new Map() };
 
 export function GymSession({ initial }: { initial: GymWorkout }) {
   const { profileId, profile } = useApp();
@@ -161,7 +162,8 @@ export function GymSession({ initial }: { initial: GymWorkout }) {
       entries: ref.current.entries.map((e) =>
         e.id !== entry.id ? e : { ...e, sets: e.sets.map((s) => (s.id === set.id ? { ...s, done: true, doneAt: at } : s)) },
       ),
-      rest: { endsAt: at + entry.restSec * 1000, totalSec: entry.restSec },
+      // Pause 0 (z. B. erste Übung im Supersatz): kein Timer, direkt weiter.
+      rest: entry.restSec > 0 ? { endsAt: at + entry.restSec * 1000, totalSec: entry.restSec } : undefined,
     };
     update(() => next);
     setRestOver(false);
@@ -421,6 +423,7 @@ function EntryCard(p: EntryCardProps) {
           {entry.target && (
             <p className="entry-target num">
               Ziel: {entry.target.sets} × {formatRange(entry.target.repMin, entry.target.repMax)} {sec ? 'Sek.' : 'Wdh.'}
+              {entry.target.perSide && ` ${sideLabel(exercise)}`}
               {!sec && ` · ${formatRir(entry.target)}`}
             </p>
           )}
@@ -452,6 +455,13 @@ function EntryCard(p: EntryCardProps) {
       )}
 
       {showHint && <p className="entry-hint">{exercise.hint}</p>}
+
+      {entry.target?.superset && <p className="plan-superset">{entry.target.superset}</p>}
+      {entry.target?.note && (
+        <p className="plan-note">
+          <span className="plan-note-label">Ausführung:</span> {entry.target.note}
+        </p>
+      )}
 
       {p.warn.length > 0 && (
         <p className="entry-warn">
@@ -565,7 +575,7 @@ function EntryCard(p: EntryCardProps) {
             <button type="button" className="icon-btn" aria-label="Pause kürzer" onClick={() => p.onRest(entry, -REST_STEP)}>
               <Minus size={18} />
             </button>
-            <span className="num">Pause {formatClock(entry.restSec)}</span>
+            <span className="num">{entry.restSec > 0 ? `Pause ${formatClock(entry.restSec)}` : 'Keine Pause'}</span>
             <button type="button" className="icon-btn" aria-label="Pause länger" onClick={() => p.onRest(entry, REST_STEP)}>
               <Plus size={18} />
             </button>

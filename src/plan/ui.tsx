@@ -3,11 +3,10 @@ import { Link } from 'react-router';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { formatRest } from '../lib/time';
 import { formatDecimal } from '../profile/model';
-import { findExercise, type Exercise } from '../training/exercises';
+import type { Exercise, Muscle } from '../training/exercises';
 import { describeConfig } from '../training/intervals';
-import { estimateMinutes } from './engine';
-import { formatRange, formatRir, type Plan, type PlannedExercise, type PlannedSession } from './model';
-import { REGION_BY_ID } from './slots';
+import { formatRange, formatRir, type PlannedExercise, type PlannedSession } from './model';
+import { programSlot } from './program';
 import { SOURCES } from './sources';
 import { WHY, type Why, type WhyId } from './why';
 
@@ -18,7 +17,10 @@ import { WHY, type Why, type WhyId } from './why';
 /** Quellen einer Begründung als kurzer Text. */
 export function whySourceLine(why: Why): string {
   const names = why.sources.map((s) => SOURCES[s].short);
-  if ('rule' in why && why.rule) return names.length > 0 ? `Faustregel der App · Hintergrund: ${names.join(', ')}` : 'Faustregel der App (keine Studie)';
+  if (why.rule) {
+    const label = why.rule === 'plan' ? 'Regel aus deinem Plan' : 'Faustregel der App';
+    return names.length > 0 ? `${label} · Hintergrund: ${names.join(', ')}` : `${label} (keine Studie)`;
+  }
   return `Quelle: ${names.join(', ')}`;
 }
 
@@ -74,53 +76,83 @@ export function Disclaimer() {
   );
 }
 
-/** "3 × 8–12 Wdh. · RIR 2–3 · Pause 2:00" */
-export function describePlanned(e: Pick<PlannedExercise, 'sets' | 'repMin' | 'repMax' | 'rirMin' | 'rirMax' | 'restSec'>, exercise: Exercise): string {
-  const sec = exercise.unit === 'sek';
-  const parts = [`${e.sets} × ${formatRange(e.repMin, e.repMax)} ${sec ? 'Sek.' : 'Wdh.'}`];
-  if (!sec) parts.push(formatRir(e));
-  parts.push(`Pause ${formatRest(e.restSec)}`);
-  return parts.join(' · ');
+/** Minuten wie im Plan-Dokument: "2", "1,5". */
+function minutes(sec: number): string {
+  return formatDecimal(sec / 60, 1);
 }
 
-/** Kurzbeschreibung einer geplanten Einheit, z. B. "6 Übungen · ca. 50 Min." */
+/** Pause als Text: "2–3 Min.", "1,5 Min.", "45 Sek." oder "ohne Pause" (Supersatz). */
+export function formatRestRange(restSec: number, restMaxSec?: number): string {
+  if (restSec <= 0) return 'ohne Pause';
+  if (restMaxSec && restMaxSec > restSec) return `${minutes(restSec)}–${minutes(restMaxSec)} Min.`;
+  if (restSec < 60) return `${restSec} Sek.`;
+  return restSec % 30 === 0 ? `${minutes(restSec)} Min.` : formatRest(restSec);
+}
+
+const LEGS: Muscle[] = ['beine_vorne', 'beine_hinten', 'po', 'waden'];
+
+/** "je Bein" oder "je Arm" (bei einseitigen Übungen). */
+export function sideLabel(exercise: Pick<Exercise, 'muscle'>): string {
+  return LEGS.includes(exercise.muscle) ? 'je Bein' : 'je Arm';
+}
+
+/** Teile des Ziels: ["3 × 8–12 Wdh. je Bein", "RIR 1–2", "Pause 2 Min."] */
+export function targetParts(
+  e: Pick<PlannedExercise, 'sets' | 'repMin' | 'repMax' | 'rirMin' | 'rirMax' | 'restSec' | 'restMaxSec' | 'perSide'>,
+  exercise: Exercise,
+): string[] {
+  const sec = exercise.unit === 'sek';
+  const side = e.perSide ? ` ${sideLabel(exercise)}` : '';
+  const parts = [`${e.sets} × ${formatRange(e.repMin, e.repMax)} ${sec ? 'Sek.' : 'Wdh.'}${side}`];
+  if (!sec) parts.push(formatRir(e));
+  parts.push(e.restSec > 0 ? `Pause ${formatRestRange(e.restSec, e.restMaxSec)}` : 'Supersatz');
+  return parts;
+}
+
+/** "3 × 8–12 Wdh. · RIR 1–2 · Pause 2 Min." */
+export function describePlanned(
+  e: Pick<PlannedExercise, 'sets' | 'repMin' | 'repMax' | 'rirMin' | 'rirMax' | 'restSec' | 'restMaxSec' | 'perSide'>,
+  exercise: Exercise,
+): string {
+  return targetParts(e, exercise).join(' · ');
+}
+
+/** Kurzbeschreibung einer geplanten Einheit, z. B. "6 Übungen · ca. 70 Min." */
 export function sessionSummary(s: PlannedSession): string {
-  if (s.kind === 'kraft') return `${s.exercises.length} Übungen · ca. ${estimateMinutes(s.exercises)} Min.`;
+  if (s.kind === 'kraft') return `${s.exercises.length} Übungen${s.minutes ? ` · ca. ${s.minutes} Min.` : ''}`;
   if (s.kind === 'lauf') return `${s.run?.minutes ?? 30} Min. locker`;
   return s.interval ? describeConfig(s.interval.config) : 'Intervalle';
 }
 
+/** Nummern wie im Plan-Dokument: 1, 2, 3a, 3b, 4 … (Supersätze teilen sich eine Nummer). */
+export function exerciseNumbers(exercises: Pick<PlannedExercise, 'id' | 'superset'>[]): Map<string, string> {
+  const numbers = new Map<string, string>();
+  let n = 0;
+  for (let i = 0; i < exercises.length; i++) {
+    const e = exercises[i];
+    const prev = exercises[i - 1];
+    if (e.superset && prev?.superset === e.superset) {
+      const letter = String.fromCharCode('a'.charCodeAt(0) + exercises.slice(0, i).filter((x) => x.superset === e.superset).length);
+      numbers.set(e.id, `${n}${letter}`);
+      continue;
+    }
+    n++;
+    numbers.set(e.id, e.superset ? `${n}a` : String(n));
+  }
+  return numbers;
+}
+
 /**
- * Warum diese Übung so geplant ist: Wiederholungen, Reserve, Pause, Steigerung.
- * (Die Auswahl der Übungen erklärt „Warum diese Einheit?“ – so bleibt das Feld kurz.)
+ * Warum diese Übung so geplant ist: Wiederholungen, Reserve, Pause, Steigerung,
+ * dazu die besonderen Gründe aus dem Plan (z. B. obere Brust, Trizeps über Kopf).
  */
-export function exerciseWhy(exercise: Exercise, e: PlannedExercise, careful: boolean, short: boolean): WhyId[] {
+export function exerciseWhy(exercise: Exercise, e: PlannedExercise): WhyId[] {
   const ids: WhyId[] = [];
-  if (exercise.unit === 'sek') ids.push('repsTime');
-  else if (exercise.equipment === 'koerper') ids.push('repsBodyweight');
+  const slot = programSlot(e.slot);
+  if (slot?.why && slot.exerciseId === exercise.id) ids.push(...slot.why);
+  if (exercise.equipment === 'koerper') ids.push('repsBodyweight');
   else ids.push(exercise.compound ? 'repsCompound' : 'repsIsolation');
-  // Empfehlung für diesen Bereich (z. B. obere Brust: schräg drücken).
-  const option = REGION_BY_ID.get(e.slot)?.options.find((o) => o.exerciseId === e.exerciseId);
-  if (option?.why) ids.unshift(option.why);
-  if (exercise.unit !== 'sek') ids.push(careful ? 'rirBeginner' : 'rir');
-  // Kleine Übungen nah an die Grenze (RIR 0–1).
-  if (exercise.unit === 'wdh' && !exercise.compound && e.rirMin <= 1) ids.push('rirIsolation');
-  ids.push(short ? 'restShort' : 'rest');
-  if (e.restSec && exercise.unit !== 'sek') ids.push('progression');
-  return ids;
-}
-
-/** Name eines Plans; ältere Pläne haben keinen. */
-export function planTitle(plan: Pick<Plan, 'name'>): string {
-  return plan.name ?? 'Plan ohne Schwerpunkt';
-}
-
-/** Name einer Übung im Plan (auch eigene Übungen). */
-export function plannedName(e: PlannedExercise, custom: Exercise[]): string {
-  return findExercise(e.exerciseId, custom).name;
-}
-
-/** "6,8 km" */
-export function km(n: number): string {
-  return `${formatDecimal(n, 1)} km`;
+  if (exercise.unit !== 'sek') ids.push(e.rirMin <= 0 ? 'rirIsolation' : 'rir');
+  ids.push('rest', 'progression');
+  return [...new Set(ids)];
 }

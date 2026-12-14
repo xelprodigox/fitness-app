@@ -1,62 +1,44 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, ChevronRight } from 'lucide-react';
 import { db } from '../../db/db';
 import { formatDate } from '../../lib/dates';
-import { sportLabel, type ProfileData } from '../../profile/model';
-import { planBasis } from '../../plan/engine';
+import { sportLabel } from '../../profile/model';
 import { usePlan } from '../../plan/hooks';
-import { CYCLE_WEEKS, type Plan } from '../../plan/model';
-import { adherence, createPlan, focusInput, isLighterWeek, mondayKey, renewPlan, reviewDue, savePlan, weekdayOf, weekOfCycle, type DayOverview } from '../../plan/repo';
+import type { Plan } from '../../plan/model';
+import { PROGRAM_NAME, PROGRAM_WEEKS } from '../../plan/program';
+import { hasOldPlan, isLighterWeek, legDaysTooClose, planEnd, planFinished, startProgram, weekdayOf, weekOfPlan, type DayOverview } from '../../plan/repo';
 import { Disclaimer, sessionSummary, WhyButton } from '../../plan/ui';
 import { workoutTitle } from '../../training/model';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 
 /*
- * Training-Tab oben: "Diese Woche" mit Plan, erledigten Einheiten und Hinweisen
- * (Anpassung nach 6 Wochen, Profil geändert). Ohne Plan: Knopf "Plan erstellen".
+ * Training-Tab oben: "Diese Woche" mit deinem Plan, erledigten Einheiten und Hinweisen.
+ * Ohne Plan: Karte "Plan starten".
  */
 
 const dayShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
 
 export function PlanWeek() {
-  const { data, plan, week } = usePlan();
+  const { profileId, plan, week } = usePlan();
 
   if (plan === undefined) return null;
-
-  if (plan === null) {
-    return (
-      <section className="plan-intro" aria-labelledby="plan-title">
-        <h2 id="plan-title" className="section-title">
-          Dein Trainingsplan
-        </h2>
-        <p className="section-text">
-          Du wählst, worauf du dich konzentrieren willst (zum Beispiel Brust und Arme) und welche Übungen du magst. Die App baut daraus
-          einen Wochenplan mit Sätzen, Wiederholungen und Pausen. Zu jedem Teil gibt es ein „Warum?“ mit Quelle. Alles bleibt auf deinem
-          Handy.
-        </p>
-        <div className="btn-row">
-          <Link to="/training/plan/neu" className="btn btn-primary btn-block">
-            Plan erstellen
-          </Link>
-        </div>
-        <Disclaimer />
-      </section>
-    );
-  }
+  if (plan === null) return <StartCard profileId={profileId} />;
 
   const now = Date.now();
-  const weekNo = Math.min(weekOfCycle(plan, now), CYCLE_WEEKS);
+  const weekNo = Math.min(weekOfPlan(plan, now), PROGRAM_WEEKS);
   const lighter = isLighterWeek(plan, now);
 
   return (
     <section aria-labelledby="week-title">
-      <PlanNotices plan={plan} data={data} />
+      <PlanNotices plan={plan} />
       <div className="week-head">
         <h2 id="week-title" className="section-title">
           Diese Woche
         </h2>
         <span className="week-meta num">
-          {plan.name && `${plan.name} · `}Woche {weekNo} von {CYCLE_WEEKS}
+          Woche {weekNo} von {PROGRAM_WEEKS}
           {lighter && ' · leichter'}
         </span>
       </div>
@@ -66,6 +48,57 @@ export function PlanWeek() {
           Ganzer Plan mit „Warum?“
         </Link>
       </div>
+    </section>
+  );
+}
+
+/** Noch kein Plan (oder noch ein Plan aus dem früheren Baukasten): festen Plan starten. */
+function StartCard({ profileId }: { profileId: string }) {
+  const old = useLiveQuery(() => hasOldPlan(db, profileId), [profileId]);
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const start = () => {
+    setBusy(true);
+    void startProgram(db, profileId).finally(() => {
+      setBusy(false);
+      setConfirm(false);
+    });
+  };
+
+  return (
+    <section className="plan-intro" aria-labelledby="plan-title">
+      <h2 id="plan-title" className="section-title">
+        Dein Trainingsplan
+      </h2>
+      <p className="plan-intro-name">{PROGRAM_NAME}</p>
+      <p className="section-text">
+        5 Krafttage pro Woche, {PROGRAM_WEEKS} Wochen lang. Brust und Arme trainierst du je 3-mal pro Woche. Zu jeder Übung stehen Sätze,
+        Wiederholungen, Reserve, Pause und die Ausführung aus deinem Plan-Dokument – dazu eine Tauschliste.
+      </p>
+      {old && (
+        <p className="section-text">
+          Dein bisheriger Plan aus dem Plan-Baukasten wird dabei ersetzt. Deine eingetragenen Einheiten bleiben erhalten.
+        </p>
+      )}
+      <div className="btn-row">
+        <button type="button" className="btn btn-primary btn-block" disabled={busy || old === undefined} onClick={() => (old ? setConfirm(true) : start())}>
+          Plan starten
+        </button>
+      </div>
+      <p className="section-text plan-intro-note">Woche 1 ist die aktuelle Woche. Tage und Übungen kannst du danach anpassen.</p>
+      <Disclaimer />
+      <ConfirmDialog
+        open={confirm}
+        title="Neuen Plan starten?"
+        confirmLabel="Plan starten"
+        busy={busy}
+        onConfirm={start}
+        onCancel={() => setConfirm(false)}
+      >
+        <p className="dialog-text">
+          „{PROGRAM_NAME}“ ersetzt deinen bisherigen Plan. Deine eingetragenen Einheiten, Bestleistungen und Check-ins bleiben erhalten.
+        </p>
+      </ConfirmDialog>
     </section>
   );
 }
@@ -119,83 +152,47 @@ function WeekList({ week }: { week: DayOverview[] }) {
   );
 }
 
-/** Hinweise: Anpassung nach 6 Wochen fällig, Profil geändert. */
-export function PlanNotices({ plan, data }: { plan: Plan; data: ProfileData }) {
+/** Hinweise: Plan vorbei, Beintage zu nah beieinander. */
+export function PlanNotices({ plan }: { plan: Plan }) {
   const now = Date.now();
-  const due = reviewDue(plan, now);
-  const changed = plan.basis !== planBasis(data);
-  const [stats, setStats] = useState<{ planned: number; done: number; ratio: number } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!due) return;
-    void adherence(db, plan, now).then(setStats);
-    // Nur neu rechnen, wenn sich der Plan ändert.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [due, plan.id]);
-
-  const run = (fn: () => Promise<unknown>) => {
-    setBusy(true);
-    void fn().finally(() => setBusy(false));
-  };
-
-  if (changed) {
+  if (planFinished(plan, now)) {
     return (
       <div className="notice" role="status">
-        <p className="notice-title">Dein Profil hat sich geändert</p>
-        <p className="notice-text">Soll die App den Plan passend zu deinen neuen Angaben neu erstellen? Dein Verlauf bleibt erhalten.</p>
+        <p className="notice-title">Dein Plan ist geschafft</p>
+        <p className="notice-text num">
+          Die {PROGRAM_WEEKS} Wochen endeten am {formatDate(planEnd(plan))}. Du kannst einfach weitertrainieren oder den Plan mit Woche 1 neu
+          starten.
+        </p>
         <div className="btn-row">
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => createPlan(db, plan.profileId, data, Date.now(), focusInput(plan)))}>
-            Neu erstellen
-          </button>
-          <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => run(() => savePlan(db, { ...plan, basis: planBasis(data) }))}>
-            Plan behalten
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={busy}
+            onClick={() => {
+              setBusy(true);
+              void startProgram(db, plan.profileId).finally(() => setBusy(false));
+            }}
+          >
+            Neu starten
           </button>
         </div>
       </div>
     );
   }
 
-  if (!due || !stats) return null;
-  const percent = Math.round(stats.ratio * 100);
-  const text =
-    stats.ratio >= 0.75
-      ? 'Stark! Im nächsten Block gibt es bei den ersten Grundübungen einen Satz mehr und die Läufe werden etwas länger.'
-      : stats.ratio >= 0.5
-        ? 'Gut dabei. Der nächste Block bleibt beim gleichen Umfang, die Läufe werden etwas länger.'
-        : `Vielleicht sind ${data.sessionsPerWeek} Einheiten pro Woche gerade zu viel. Du kannst die Zahl im Profil senken – ein kleiner Plan, den du schaffst, bringt mehr.`;
-
-  return (
-    <div className="notice" role="status">
-      <p className="notice-title">{CYCLE_WEEKS} Wochen mit diesem Plan – Zeit für ein Update</p>
-      <p className="notice-text num">
-        Du hast {stats.done} von {stats.planned} geplanten Einheiten gemacht ({percent} %).
-      </p>
-      <p className="notice-text">{text}</p>
-      <div className="btn-row">
-        <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => renewPlan(db, plan, data, stats.ratio))}>
-          Plan anpassen
-        </button>
-        {!isLighterWeek(plan, now) && (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={busy}
-            onClick={() => run(() => savePlan(db, { ...plan, lighterWeek: mondayKey(now), reviewSnoozedUntil: now + 7 * 24 * 60 * 60 * 1000 }))}
-          >
-            Erst eine leichtere Woche
-          </button>
-        )}
-        <button
-          type="button"
-          className="btn btn-quiet"
-          disabled={busy}
-          onClick={() => run(() => savePlan(db, { ...plan, reviewSnoozedUntil: now + 3 * 24 * 60 * 60 * 1000 }))}
-        >
-          Später
-        </button>
+  if (legDaysTooClose(plan)) {
+    return (
+      <div className="notice notice--warn" role="status">
+        <p className="notice-title">Beintage direkt hintereinander</p>
+        <p className="notice-text">
+          Deine beiden Beintage liegen ohne freien Tag dazwischen. Dein Plan rät zu mindestens einem Ruhetag zwischen den Beintagen. Tipp auf
+          eine Einheit und dann auf „Anderer Tag?“.
+        </p>
+        <WhyButton ids={['placement']} />
       </div>
-      <WhyButton ids={['review', 'deload', 'volume']} />
-    </div>
-  );
+    );
+  }
+  return null;
 }

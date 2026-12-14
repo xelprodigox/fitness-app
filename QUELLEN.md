@@ -1,10 +1,13 @@
 # Quellen für den Trainingsplan
 
-Stand: Dezember 2026 (Phase 4, ergänzt um Version 1.2: Pläne mit Schwerpunkt)
+Stand: 14.12.2026 (Version 2.0: fester Plan „Sommer 2027 – Brust & Arme“)
 
-Der Trainingsplan in Keep.Going wird von festen Regeln in der App erstellt – ohne KI und ohne Internet.
-Hier steht zu jeder Regel, worauf sie beruht. Dieselben Erklärungen siehst du in der App hinter den
-**„Warum?“**-Knöpfen.
+Ab Version 2.0 hat Keep.Going einen festen Trainingsplan: **„Sommer 2027 – Brust & Arme“** aus deinem
+Dokument „Trainingsplan Sommer 2027 – Fokus Brust & Arme“ (Stand 11.12.2026). Abschnitt 0 sagt, worauf seine
+Regeln beruhen. Dieselben Erklärungen siehst du in der App hinter den **„Warum?“**-Knöpfen.
+
+Die Abschnitte 1–18 beschreiben die Regeln des früheren Plan-Baukastens (bis Version 1.2). Sie bleiben als
+Nachschlagewerk stehen; wo der neue Plan sie weiter nutzt, verweist Abschnitt 0 darauf.
 
 **Wichtig:** Keep.Going ist keine medizinische Beratung. Bei Schmerzen, Vorerkrankungen oder Unsicherheit
 frag bitte deine Ärztin oder deinen Arzt.
@@ -17,10 +20,98 @@ frag bitte deine Ärztin oder deinen Arzt.
 | 🟡 teilweise geprüft | Die Veröffentlichung gibt es sicher. Einzelne Details (z. B. Seitenzahlen oder genaue Zahlen) kommen nur aus Pressemitteilungen oder Zusammenfassungen anderer. |
 | ⚪ nicht überprüft | Das Original konnte nicht eingesehen werden. |
 | 🔧 Faustregel der App | Keine Studie dahinter, oder die genaue Zahl ist von der App gewählt. Wird in der App auch so gekennzeichnet. |
+| 📄 Regel aus deinem Plan | Steht so in deinem Plan-Dokument, ohne eigene Studie. In der App: „Regel aus deinem Plan“. |
 
 Ehrlicher Hinweis: Die Studien wurden über ihre Zusammenfassungen, Bibliotheks-Einträge und Berichte geprüft,
 nicht jede im kompletten Volltext. Autoren stehen nur mit Nachnamen da, damit keine Vornamen erfunden werden.
 „u. a.“ heißt: Es gibt weitere Autoren.
+
+---
+
+## 0. Dein Plan „Sommer 2027 – Brust & Arme“ (ab Version 2.0)
+
+**Was die App übernimmt:** die 5 Krafttage (Mo Oberkörper A, Di Unterkörper A, Do Oberkörper B, Fr Unterkörper B,
+Sa Brust & Arme) mit Übungen, Sätzen × Wiederholungen, RIR, Pausen und Ausführung, das Aufwärmen, die
+Technik-Regeln, die Tauschliste und die Gewichtssprünge. Die Übungen und Zahlen stehen in `src/plan/program.ts`;
+ein Test prüft sie gegen eine zweite, unabhängig abgeschriebene Fassung des Dokuments.
+
+**Was (noch) nicht eingebaut ist:** Blöcke und Deload-Woche, Zusatzsätze ab Block 2, Cardio (Zone 2),
+Ernährung und „Messen und anpassen“. Die 4-Tage-Variante („Samstag streichen und je 2 Sätze Brust und Arme
+auf Montag und Donnerstag verteilen“) ist ebenfalls nicht eingebaut.
+
+Das Dokument nennt 9 Regeln aus der Forschung. Für das Training gelten diese:
+
+| Regel im Plan | Quelle | Stand |
+|---|---|---|
+| Brust und Arme ca. 15–17 Sätze pro Woche, übrige Muskeln ca. 6–12; mithelfende Sätze zählen halb | Pelland u. a. 2025, Schoenfeld u. a. 2017 (siehe 4) | 🟡 / ✅ |
+| Höchstens ca. 10 Sätze pro Muskel und Tag, Brust und Arme auf 3 Tage verteilt | Remmert u. a. 2025, Vorabversion (siehe 18.3) | 🟡 |
+| Grundübungen 1–2 Wiederholungen in Reserve, kleine Übungen 0–1 | Robinson u. a. 2024, Refalo u. a. 2023 und 2024 (siehe 6, 18.4) | ✅ / 🟡 |
+| Übungen mit tiefer Dehnung | Strey u. a. 2026 (im Dokument „Ulster-Metaanalyse“), Kassiano u. a. 2023 | 🟡 |
+| Teilwiederholungen in der Dehnung am Satzende | Wolf u. a. 2025 | 🟡 |
+| Trizeps über Kopf 2-mal pro Woche | Maeo u. a. 2023 (siehe 18.5) | 🟡 |
+| Pausen: Grundübungen 2–3 Minuten, kleine Übungen meist 1–1,5 Minuten | Singer u. a. 2024, Schoenfeld u. a. 2016 (siehe 7) | ✅ |
+| Doppelte Progression; +1–2,5 kg (Oberkörper, kleine Übungen) bzw. +2,5–5 kg (Bein-Grundübungen) | ACSM 2009 (2–10 %, siehe 8); die Spannen stehen in deinem Plan | ✅ / 📄 |
+
+### 0.1 Übungen mit tiefer Dehnung
+
+**Erklärung:** Eine Auswertung von 8 Studien fand einen kleinen Vorteil für Training im gedehnten Bereich
+gegenüber dem verkürzten Bereich (Effektstärke etwa 0,28). Ganz einig ist sich die Forschung nicht: Eine
+Vorabversion von 2024 (nicht in der App zitiert) fand keinen solchen Vorteil für einzelne Muskelbereiche.
+
+- 🟡 Strey, Irigoyen, McMahon, Pinto (2026): *Muscle hypertrophy from partial repetition at long vs. short muscle length: A systematic review and meta-analysis.*
+  Sport Sciences for Health 22(1): 1–14.
+  https://doi.org/10.1007/s11332-025-01586-5
+  Kernaussage über den Eintrag der Ulster University geprüft; Autoren und Zeitschrift über Suchergebnisse,
+  Originalseite nicht direkt geöffnet.
+- 🟡 Kassiano u. a. (2023), siehe 18.5.
+
+### 0.2 Teilwiederholungen in der Dehnung („Lengthened Partials“)
+
+**Regel in der App:** Bei einigen kleinen Übungen steht in der Ausführung: im letzten Satz Teilwiederholungen
+in der Dehnung anhängen. Die Technik-Regel aus dem Plan: nach der letzten vollen Wiederholung 3–5 halbe
+Wiederholungen im gedehnten Bereich.
+
+**Erklärung:** In einer Studie mit 30 trainierten Personen brachten halbe Wiederholungen im gedehnten Bereich
+ähnlich viel Muskelwachstum wie volle Wiederholungen. Ob das *Anhängen* an volle Wiederholungen zusätzlich
+etwas bringt, hat die Studie nicht geprüft – das ist eine Regel aus deinem Plan (📄).
+
+- 🟡 Wolf u. a. (2025, vollständige Autorenliste nicht geprüft): *Lengthened partial repetitions elicit similar muscular adaptations as full range of motion repetitions during resistance training in trained individuals.*
+  PeerJ 13: e18904.
+  https://doi.org/10.7717/peerj.18904
+
+### 0.3 Regeln aus deinem Plan ohne eigene Studie (📄)
+
+- Aufwärmen: 5 Minuten locker, dann 2–3 Aufwärmsätze bei der ersten Übung je Muskel.
+- Technik: 2–3 Sekunden ablassen, zügig hochdrücken; volle Bewegung mit Fokus auf die Dehnung; RIR alle
+  2–3 Wochen an einer Maschinen-Übung testen.
+- Tage verschieben: Reihenfolge beibehalten, mindestens ein Ruhetag zwischen den beiden Beintagen. Die App
+  zeigt einen Hinweis, wenn die Beintage direkt hintereinander liegen (auch Sonntag und Montag).
+- Tauschliste: je zwei Alternativen für 11 Übungen, dazu die „oder“-Varianten aus den Tabellen (z. B. T-Bar
+  oder Maschine). Beim Tauschen bleiben Sätze, Wiederholungen, RIR und Pause gleich. Die Ausführung aus dem
+  Plan zeigt die App nur bei der Original-Übung, weil sie für diese geschrieben ist.
+- Kein Fortschritt seit 3 Einheiten: Hinweis zum Tauschen. 🔧 Wie die App „kein Fortschritt“ erkennt: Die
+  letzten 3 Einheiten waren nicht besser als die Einheit davor (nicht mehr Gewicht und mit gleichem Gewicht
+  nicht mehr Wiederholungen).
+- Bei Schulter- oder Ellbogenschmerzen eine Variante aus der Tauschliste wählen. Schmerz ist kein Trainingsreiz.
+
+### 0.4 Gewichtssprünge
+
+**Regel in der App:** Schaffst du in allen Sätzen das obere Ende, schlägt die App mehr Gewicht vor:
+
+- Oberkörper und kleine Übungen (auch kleine Bein-Übungen wie Beinstrecker oder Waden): 📄 +1–2,5 kg bzw. die
+  nächste Kurzhantel. 🔧 Die App nimmt den kleinsten üblichen Schritt des Geräts: Kurzhanteln 2 kg, sonst 2,5 kg.
+- Bein-Grundübungen (z. B. Kniebeuge, Beinpresse, Rumänisches Kreuzheben): 📄 +2,5–5 kg. 🔧 Die App nimmt
+  etwa 5 % des Gewichts, auf 2,5 kg gerundet, mindestens 2,5 und höchstens 5 kg. Grundlage für die 5 %: ACSM 2009
+  (2–10 %, siehe 8).
+
+🔧 Wie die App das Dokument liest: „Oberkörper und Isolation“ = alle Oberkörper-Übungen und alle kleinen
+Übungen; „Beine und Grundübungen“ = Grundübungen für die Beine. Das Dokument sagt das nicht ganz eindeutig.
+
+### 0.5 Was aus den früheren Abschnitten weiter gilt
+
+- Nach einer Trainingspause weniger Gewicht (Abschnitt 9).
+- Leichtere Woche auf Knopfdruck (Abschnitt 16, nur der freiwillige Teil; die Anpassung alle 6 Wochen gibt es nicht mehr).
+- Feste Termine wie Padel und Fußball stehen mit in der Woche (Abschnitt 14).
 
 ---
 
@@ -403,8 +494,9 @@ Muskeln meist mehr wachsen als Bewegungen nur im verkürzten Bereich. Einzelne k
 
 - Obere Brust: Schrägbankdrücken ließ den oberen Brustbereich stärker wachsen als flaches Bankdrücken
   (72 untrainierte junge Männer, 8 Wochen; Unterschied nur an einer von drei Messstellen).
-- Trizeps: Strecken über Kopf ließ den Trizeps etwa 1,5-mal so stark wachsen wie Trizepsdrücken am Kabel
-  (21 Personen, ein Arm je Übung).
+- Trizeps: Strecken über Kopf ließ den Trizeps insgesamt etwa 1,4-mal so stark wachsen wie Trizepsdrücken am Kabel
+  (21 Personen, 12 Wochen, ein Arm je Übung). Korrigiert in Version 2.0: Vorher stand hier „1,5-mal“; die
+  geprüften Zusammenfassungen nennen etwa 1,4-mal für den ganzen Trizeps.
 - Bizeps: Schrägbank-Curls eher oberer Teil, Scottcurls eher unterer Teil (63 junge Frauen).
 - Beinbeuger: sitzend etwa 14 % Zuwachs, liegend etwa 9 % (20 Personen, ein Bein je Variante).
 

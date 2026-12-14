@@ -29,15 +29,6 @@ export interface Source {
 }
 
 export const SOURCES = {
-  who2020: {
-    short: 'WHO 2020 (Bull u. a.)',
-    authors: 'Bull, Al-Ansari, Biddle u. a.',
-    year: 2020,
-    title: 'World Health Organization 2020 guidelines on physical activity and sedentary behaviour',
-    journal: 'British Journal of Sports Medicine 54(24): 1451–1462',
-    link: 'https://doi.org/10.1136/bjsports-2020-102955',
-    status: 'geprueft',
-  },
   acsm2026: {
     short: 'ACSM 2026 (Currier u. a.)',
     authors: 'Currier, D’Souza, Fiatarone Singh, Phillips',
@@ -79,15 +70,6 @@ export const SOURCES = {
     link: 'https://doi.org/10.1007/s40279-025-02344-w',
     status: 'teilweise',
     note: 'Erschienen und bei PubMed gelistet (41343037). Band und Seiten nicht geprüft; genaue Zahlen nur aus Zusammenfassungen anderer.',
-  },
-  schoenfeld2016freq: {
-    short: 'Schoenfeld u. a. 2016',
-    authors: 'Schoenfeld, Ogborn, Krieger',
-    year: 2016,
-    title: 'Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis',
-    journal: 'Sports Medicine 46(11)',
-    link: 'https://doi.org/10.1007/s40279-016-0543-8',
-    status: 'geprueft',
   },
   refalo2023: {
     short: 'Refalo u. a. 2023',
@@ -138,45 +120,6 @@ export const SOURCES = {
     status: 'geprueft',
     note: 'Einzelne kleine Studie (21 trainierte Männer).',
   },
-  schumann2022: {
-    short: 'Schumann u. a. 2022',
-    authors: 'Schumann u. a.',
-    year: 2022,
-    title:
-      'Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis',
-    journal: 'Sports Medicine 52(3): 601–612',
-    link: 'https://doi.org/10.1007/s40279-021-01587-7',
-    status: 'geprueft',
-  },
-  murlasits2018: {
-    short: 'Murlasits u. a. 2018',
-    authors: 'Murlasits, Kneffel, Thalib',
-    year: 2018,
-    title: 'The physiological effects of concurrent strength and endurance training sequence: A systematic review and meta-analysis',
-    journal: 'Journal of Sports Sciences 36(11): 1212–1219',
-    link: 'https://doi.org/10.1080/02640414.2017.1364405',
-    status: 'geprueft',
-  },
-  robineau2016: {
-    short: 'Robineau u. a. 2016',
-    authors: 'Robineau u. a.',
-    year: 2016,
-    title: 'Specific Training Effects of Concurrent Aerobic and Strength Exercises Depend on Recovery Duration',
-    journal: 'Journal of Strength and Conditioning Research 30(3): 672–683',
-    link: 'https://pubmed.ncbi.nlm.nih.gov/25546450/',
-    status: 'geprueft',
-    note: 'Untersucht an Amateur-Rugbyspielern.',
-  },
-  seiler2010: {
-    short: 'Seiler 2010',
-    authors: 'Seiler',
-    year: 2010,
-    title: 'What is best practice for training intensity and duration distribution in endurance athletes?',
-    journal: 'International Journal of Sports Physiology and Performance 5(3): 276–291',
-    link: 'https://pubmed.ncbi.nlm.nih.gov/20861519/',
-    status: 'geprueft',
-    note: 'Übersichtsarbeit. Beschreibt, wie erfahrene Ausdauersportler trainieren – kein Beweis, dass genau 80/20 am besten ist.',
-  },
   helgerud2007: {
     short: 'Helgerud u. a. 2007',
     authors: 'Helgerud u. a.',
@@ -187,16 +130,6 @@ export const SOURCES = {
     status: 'geprueft',
     note: 'Einzelne kleinere Studie mit jungen Männern.',
   },
-  frandsen2025: {
-    short: 'Frandsen u. a. 2025',
-    authors: 'Frandsen, Hulme u. a.',
-    year: 2025,
-    title: 'How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study',
-    journal: 'British Journal of Sports Medicine 59(17): 1203–1210',
-    link: 'https://doi.org/10.1136/bjsports-2024-109380',
-    status: 'geprueft',
-    note: 'Beobachtungsstudie: zeigt einen Zusammenhang, keinen sicheren Beweis für Ursache und Wirkung.',
-  },
   nedelec2012: {
     short: 'Nédélec u. a. 2012',
     authors: 'Nédélec u. a.',
@@ -206,16 +139,6 @@ export const SOURCES = {
     link: 'https://hal-insep.archives-ouvertes.fr/hal-01660950',
     status: 'teilweise',
     note: 'Nur Zusammenfassung und Auszüge eingesehen. Untersucht Fußball, nicht Padel.',
-  },
-  murphy2022: {
-    short: 'Murphy & Koehler 2022',
-    authors: 'Murphy, Koehler',
-    year: 2022,
-    title: 'Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression',
-    journal: 'Scandinavian Journal of Medicine & Science in Sports 32(1)',
-    link: 'https://pubmed.ncbi.nlm.nih.gov/34623696/',
-    status: 'geprueft',
-    note: 'Fast alle Studien mit untrainierten Personen.',
   },
   bell2023: {
     short: 'Bell u. a. 2023',
@@ -247,7 +170,7 @@ export const SOURCES = {
     note: 'Original nicht eingesehen. Die Formel stammt aus einer Tabelle für Sportler, nicht aus einer Studie.',
   },
 
-  /* ---------- Schwerpunkt-Pläne (Version 1.2) ---------- */
+  /* ---------- Übungsauswahl, Dehnung, Reserve (ab Version 1.2) ---------- */
   remmert2025: {
     short: 'Remmert u. a. 2025 (Vorabversion)',
     authors: 'Remmert, Pelland, Robinson, Hinson, Zourdos',
@@ -277,7 +200,7 @@ export const SOURCES = {
     journal: 'European Journal of Sport Science 23(7)',
     link: 'https://doi.org/10.1080/17461391.2022.2100279',
     status: 'teilweise',
-    note: 'Zusammenfassung über Suchergebnisse geprüft, Originalseite nicht direkt geöffnet. Kleine Studie (21 Personen, ein Arm je Übung).',
+    note: 'Zusammenfassung über Suchergebnisse geprüft, Originalseite nicht direkt geöffnet. Kleine Studie (21 Personen, 12 Wochen, ein Arm je Übung). Der Trizeps wuchs insgesamt etwa 1,4-mal so stark; diese Zahl stammt aus einer Zusammenfassung anderer.',
   },
   maeo2021: {
     short: 'Maeo u. a. 2021',
@@ -319,25 +242,27 @@ export const SOURCES = {
     status: 'teilweise',
     note: 'Zusammenfassung über Suchergebnisse geprüft, Originalseite nicht direkt geöffnet.',
   },
-  bickel2011: {
-    short: 'Bickel u. a. 2011',
-    authors: 'Bickel, Cross, Bamman',
-    year: 2011,
-    title: 'Exercise dosing to retain resistance training adaptations in young and older adults',
-    journal: 'Medicine & Science in Sports & Exercise',
-    link: 'https://pubmed.ncbi.nlm.nih.gov/21131862/',
+  /* ---------- Plan „Sommer 2027“ (ab Version 2.0) ---------- */
+  wolf2025: {
+    short: 'Wolf u. a. 2025',
+    authors: 'Wolf u. a. (vollständige Autorenliste nicht geprüft)',
+    year: 2025,
+    title:
+      'Lengthened partial repetitions elicit similar muscular adaptations as full range of motion repetitions during resistance training in trained individuals',
+    journal: 'PeerJ 13: e18904',
+    link: 'https://doi.org/10.7717/peerj.18904',
     status: 'teilweise',
-    note: 'Zusammenfassung über Suchergebnisse geprüft, Originalseite nicht direkt geöffnet. Band und Seiten nicht geprüft. 70 Personen; ein Drittel des Trainings hielt die Muskeln bei Jüngeren (20–35), nicht bei Älteren.',
+    note: 'Zusammenfassung über Suchergebnisse geprüft, Originalseite nicht direkt geöffnet. 30 trainierte Personen, Oberkörper, Vergleich innerhalb derselben Person.',
   },
-  spiering2021: {
-    short: 'Spiering u. a. 2021',
-    authors: 'Spiering u. a.',
-    year: 2021,
-    title: 'Maintaining Physical Performance: The Minimal Dose of Exercise Training',
-    journal: 'Journal of Strength and Conditioning Research 35(5): 1449–1458',
-    link: 'https://pubmed.ncbi.nlm.nih.gov/33629972/',
+  strey2026: {
+    short: 'Strey u. a. 2026',
+    authors: 'Strey, Irigoyen, McMahon, Pinto',
+    year: 2026,
+    title: 'Muscle hypertrophy from partial repetition at long vs. short muscle length: A systematic review and meta-analysis',
+    journal: 'Sport Sciences for Health 22(1): 1–14',
+    link: 'https://doi.org/10.1007/s11332-025-01586-5',
     status: 'teilweise',
-    note: 'Zusammenfassung über Suchergebnisse geprüft, Originalseite nicht direkt geöffnet. Erzählende Übersicht (keine Meta-Analyse).',
+    note: 'Im Plan-Dokument „Ulster-Metaanalyse“ genannt. Zusammenfassung über den Eintrag der Ulster University geprüft (8 Studien, kleiner Vorteil für Training im gedehnten Bereich). Autoren und Zeitschrift über Suchergebnisse, Originalseite nicht direkt geöffnet.',
   },
 } satisfies Record<string, Source>;
 

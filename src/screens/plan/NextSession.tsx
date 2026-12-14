@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import { formatWeekday } from '../../lib/dates';
 import { usePlan, useStartSession } from '../../plan/hooks';
+import { PROGRAM_NAME } from '../../plan/program';
 import { nextPlannedSession } from '../../plan/repo';
 import { sessionSummary } from '../../plan/ui';
 import { getActiveWorkout } from '../../training/repo';
@@ -33,10 +34,10 @@ export function NextSession() {
           Nächste Einheit
         </h2>
         <div className="card">
-          <p className="section-text">Noch kein Plan. Die App erstellt ihn dir aus deinem Profil – mit Begründung für jeden Teil.</p>
+          <p className="section-text">Dein Plan „{PROGRAM_NAME}“ ist noch nicht gestartet. Du startest ihn im Training-Tab.</p>
           <div className="btn-row">
             <Link to="/training" className="btn btn-primary btn-block">
-              Zum Plan
+              Zum Training
             </Link>
           </div>
         </div>

@@ -2,8 +2,8 @@
 
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, benutzt, sicherst und aktuell hältst.
 
-**Stand:** fertig, Version 1.2.0 (Trainingspläne mit Schwerpunkt, eigene Übungswahl, mehrere Pläne). Beim ersten Start führt dich die App durch die Einrichtung.
-Unter **Training** erstellt dir die App einen Wochenplan mit Begründungen und schreibt dein Training live mit.
+**Stand:** Version 2.0.0 (dein Plan „Sommer 2027 – Brust & Arme“ aus dem Plan-Dokument). Beim ersten Start führt dich die App durch die Einrichtung.
+Unter **Training** steht dein Wochenplan mit Begründungen, und die App schreibt dein Training live mit.
 Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** siehst du
 deine Woche auf einen Blick, dazu Sprüche, deinen Staunen-Moment und dein Level. Unter **Fortschritt** siehst du Kurven und Erkenntnisse.
 
@@ -105,90 +105,84 @@ Schließt du die App mittendrin, geht es beim nächsten Öffnen an derselben Ste
 
 ## Dein Trainingsplan
 
-Den Plan rechnet die App selbst aus festen Regeln aus – ohne KI und ohne Internet.
-Grundlage sind deine Angaben aus dem Profil: Ziel, Erfahrung, Einheiten pro Woche, Zeit pro Einheit,
-Trainingsort, Lieblingstage, feste Termine (Padel, Fußball) und Beschwerden.
+Ab Version 2.0 kennt die App genau einen Plan: **„Sommer 2027 – Brust & Arme“**. Er stammt aus deinem
+Plan-Dokument „Trainingsplan Sommer 2027 – Fokus Brust & Arme“. Übungen, Sätze, Wiederholungen, Reserve, Pausen,
+Ausführung und Tauschliste stehen genau so in der App wie im Dokument. Die App rechnet nichts mehr selbst aus,
+außer dem Gewicht für die nächste Einheit.
 
-**Plan erstellen:** Unten auf **Training** → **„Plan erstellen“**. Dann drei Schritte:
+**So sieht deine Woche aus (28 Wochen lang):**
 
-1. **Schwerpunkt:** Tipp oben auf einen Vorschlag (**Ausgewogen**, **Brust & Arme**, **Oberkörper**, **Beine & Po**)
-   oder stell für jede Muskelgruppe selbst ein:
-   - **Schwerpunkt** = viel (etwa 16 Sätze pro Woche),
-   - **Normal** = etwa 10 Sätze pro Woche,
-   - **Erhalten** = wenige, aber anstrengende Sätze, damit nichts verloren geht.
-   Unter jeder Gruppe siehst du sofort, wie viele Sätze pro Woche daraus werden.
-   Padel und Fußball belasten deine Beine zusätzlich – darum reicht dort oft „Erhalten“.
-2. **Übungen:** Für jeden Bereich (z. B. **obere Brust**) stehen mehrere Übungen zur Auswahl.
-   Oben steht die **Empfehlung** der App, mit **„Warum diese Empfehlung?“** und Quelle.
-   Nimm die Übung, bei der du dich am wohlsten fühlst. Gelb markiert: Die Übung belastet einen Bereich,
-   bei dem du Beschwerden angegeben hast. Bei „Normal“ und „Erhalten“ siehst du zuerst nur die gewählte Übung –
-   **„… andere Übungen zeigen“** klappt die Liste auf.
-3. **Vorschau:** Für jeden Bereich steht genau da, was du machst, zum Beispiel
-   „Schrägbank-Curls: 7 Sätze · an 2 Tagen (4 + 3) · 10–15 Wdh. · RIR 0–1“.
-   Darunter die Sätze pro Muskel und deine Woche. Gib dem Plan einen Namen und tipp auf **„Plan speichern und starten“**.
+| Tag | Einheit | Dauer |
+|---|---|---|
+| Montag | Oberkörper A – Brust-Fokus | ca. 70 Min. |
+| Dienstag | Unterkörper A – Oberschenkel vorne (dazu Padel) | ca. 60 Min. |
+| Mittwoch | Ruhetag | – |
+| Donnerstag | Oberkörper B – Rücken & Arme | ca. 70 Min. |
+| Freitag | Unterkörper B – Hüfte, Gesäß, Rumpf | ca. 60 Min. |
+| Samstag | Brust & Arme – Spezialisierung (dazu Fußball) | ca. 60 Min. |
+| Sonntag | Ruhetag | – |
 
-**Wie nah ans Muskelversagen?** Große Übungen (z. B. Bankdrücken): **RIR 1–2**, also aufhören, wenn noch 1–2 saubere
-Wiederholungen gegangen wären. Kleine Übungen (z. B. Curls, Seitheben): **RIR 0–1**, der letzte Satz darf bis
-zum Versagen gehen. Am Anfang (Anfänger, oder im ersten Block nach einer Pause) plant die App etwas mehr Reserve ein.
+Brust und Arme kommen so 3-mal pro Woche dran. Padel und Fußball stehen als **„fest“** in der Woche.
 
-**„Reicht der Bizeps nicht einmal pro Woche?“** Laut Studien wächst ein Muskel ähnlich gut, egal ob er ein-, zwei-
-oder dreimal pro Woche drankommt – solange die Sätze pro Woche gleich sind. Eine noch nicht begutachtete
-Auswertung deutet aber an, dass mehr als etwa 10–11 Sätze für einen Muskel an einem Tag kaum noch zusätzlich bringen.
-Darum verteilt die App größere Mengen auf 2 Tage. Das steht auch hinter den „Warum?“-Knöpfen.
+**Plan starten (einmalig):** Unten auf **Training** → **„Plan starten“**. Woche 1 ist die aktuelle Woche.
+Hattest du noch einen Plan aus dem früheren Plan-Baukasten (Version 1.x), fragt die App vorher nach und ersetzt ihn.
+Deine eingetragenen Einheiten, Bestleistungen und Check-ins bleiben dabei erhalten.
 
-**Mehrere Pläne:** Unter **„Ganzer Plan mit „Warum?““** → **„Deine Pläne“**:
-- **„Neuen Plan erstellen“**: Der neue Plan wird aktiv, der bisherige bleibt gespeichert.
-- **„Zu diesem Plan wechseln“**: Der gespeicherte Plan wird aktiv und beginnt in dieser Woche neu.
-- **„Ändern“** / **„Schwerpunkt & Übungen ändern“**: dieselben drei Schritte, der Plan behält seinen Block.
-- **„Löschen“**: nur für gespeicherte Pläne. Deine eingetragenen Einheiten bleiben immer erhalten.
+**Diese Woche:** Oben im Training-Tab siehst du Montag bis Sonntag. Erledigte Einheiten bekommen einen Haken.
+Rechts oben steht, in welcher Woche du bist (z. B. „Woche 3 von 28“).
 
-Ältere Pläne (vor Version 1.2) heißen **„Plan ohne Schwerpunkt“** und laufen normal weiter.
-Über **„Schwerpunkt wählen“** kannst du sie umstellen.
+**Eine Einheit ansehen:** Einheit in der Woche antippen. Du siehst:
+- oben **„Vor dem Start“**: 5 Minuten locker aufwärmen, dann 2–3 Aufwärmsätze bei der ersten Übung für jeden Muskel,
+- jede Übung mit Nummer (1, 2, 3a, 3b …), **Sätzen × Wiederholungen**, **RIR** (so viele Wiederholungen sollen noch
+  „im Tank“ bleiben) und **Pause** (z. B. „Pause 2–3 Min.“),
+- **„Ausführung:“** – der Hinweis aus deinem Plan, z. B. „Bank auf 30°. Unten 1 Sekunde in der Dehnung halten.“,
+- einen **Gewichts-Vorschlag** aus deinem letzten Training. Beim ersten Mal wählst du selbst ein Gewicht, lieber etwas zu leicht.
 
-**Diese Woche:** Oben im Training-Tab siehst du Montag bis Sonntag. Padel und Fußball stehen als
-**„fest“** drin, die App plant drumherum. Erledigte Einheiten bekommen einen Haken.
-Rechts oben steht, in welcher Woche des 6-Wochen-Blocks du bist.
+**Supersatz (Samstag, 3a und 3b):** Erst einen Satz 3a, dann ohne Pause direkt einen Satz 3b, dann Pause.
+Im Live-Modus läuft deshalb nach 3a kein Pausen-Timer.
 
-**Eine Einheit ansehen:** Einheit in der Woche antippen. Du siehst jede Übung mit
-**Sätzen × Wiederholungen**, **RIR** (so viele Wiederholungen sollen noch „im Tank“ bleiben) und **Pause**.
-Darunter steht ein **Gewichts-Vorschlag** aus deinem letzten Training, z. B. „Bleib bei 62,5 kg und
-versuch 1 Wiederholung mehr“. Beim ersten Mal wählst du selbst ein Gewicht, lieber etwas zu leicht.
+**„Je Bein“ / „je Arm“:** Bei einseitigen Übungen (z. B. Bulgarische Split Squats) gilt die Zahl für jede Seite.
 
-**„Warum?“:** Überall, wo dieser Knopf steht, erklärt die App in 1–3 Sätzen, warum sie es so plant,
-und nennt die Quelle. Steht dort „Faustregel der App“, gibt es dafür keine eigene Studie.
+**„Warum?“:** Überall, wo dieser Knopf steht, erklärt die App in 1–3 Sätzen, warum der Plan es so macht,
+und nennt die Quelle. **„Regel aus deinem Plan“** heißt: So steht es im Plan-Dokument, ohne eigene Studie.
+**„Faustregel der App“** heißt: Das hat die App ergänzt.
 
-**Übung tauschen:** In der Einheit an der Übung **„Tauschen“** → Alternative für dieselbe Bewegung wählen.
-Wiederholungen und Pause passen sich an. Der Tausch bleibt auch beim nächsten 6-Wochen-Block erhalten.
-Willst du eine Übung überall im Plan ändern, nimm lieber **„Schwerpunkt & Übungen ändern“**.
+**Übung tauschen:** In der Einheit an der Übung **„Tauschen“**. Oben steht die **Tauschliste aus deinem Plan**,
+darunter weitere Übungen für denselben Muskel. Sätze, Wiederholungen, Reserve und Pause bleiben wie im Plan.
+Der Tausch gilt für diese Einheit in jeder Woche.
 
 **Anderer Tag:** In der Einheit ganz unten **„Anderer Tag?“** → Tag wählen. Liegt dort schon eine
-Einheit, tauschen beide die Tage.
+Einheit, tauschen beide die Tage. Zwischen den beiden Beintagen (Dienstag und Freitag) sollte mindestens ein
+Ruhetag liegen. Liegen sie direkt hintereinander, warnt dich die App.
 
 **Starten:** In der Einheit **„Einheit starten“** oder auf **Heute** bei **„Nächste Einheit“**.
-Die Übungen stehen dann schon drin, mit Ziel und vorgeschlagenem Gewicht.
+Die Übungen stehen dann schon drin, mit Ziel, Ausführung und vorgeschlagenem Gewicht.
 **Wichtig:** Die Wiederholungen sind dort nur als Ziel vorausgefüllt – trag ein, was du wirklich geschafft hast,
 sonst stimmen die nächsten Vorschläge nicht.
 
-**So steigert der Plan das Gewicht:** Schaffst du in allen Sätzen die obere Zahl (z. B. 12), schlägt die App
-beim nächsten Mal mehr Gewicht vor. Schaffst du die untere Zahl nicht, etwas weniger.
-Nach mehr als 2 Wochen Pause startet sie etwas leichter.
+**So steigert der Plan das Gewicht (wie im Dokument):** Schaffst du in allen Sätzen die obere Zahl
+(z. B. 3 × 10 bei 6–10), schlägt die App beim nächsten Mal mehr Gewicht vor und sagt dazu, wie viel:
+- Oberkörper und kleine Übungen: **+2,5 kg**, bei Kurzhanteln **+2 kg** (die nächste Kurzhantel),
+- Beine (Grundübungen wie Kniebeuge, Beinpresse): **+2,5 bis 5 kg**, je nach Gewicht.
+Schaffst du die untere Zahl nicht, schlägt sie etwas weniger vor. Nach mehr als 2 Wochen Pause startet sie leichter.
 
-**Alle 6 Wochen:** Erscheint oben **„Zeit für ein Update“**. Die App zeigt, wie viele Einheiten du geschafft hast.
-- **„Plan anpassen“**: neuer Block. Warst du regelmäßig da, gibt es etwas mehr Sätze und längere Läufe.
-- **„Erst eine leichtere Woche“**: eine Woche mit weniger Sätzen und mehr Reserve, dann anpassen.
-- **„Später“**: erinnert dich in 3 Tagen wieder.
+**Kein Fortschritt seit 3 Einheiten?** Dann steht an der Übung ein Hinweis. Dein Plan rät: Wenn Schlaf und Essen
+passen, tausch die Übung gegen eine aus der Tauschliste.
 
-**Profil geändert?** Dann fragt die App, ob sie den Plan neu erstellen soll. Schwerpunkt, gewählte Übungen und Name
-bleiben dabei gleich. **„Plan behalten“** lässt alles, wie es ist.
+**Ganzer Plan mit „Warum?“:** zeigt alle Tage, die Regeln zu **Aufwärmen**, **Technik** und **Gewicht steigern**,
+die **Sätze pro Woche** je Muskel (wie im Dokument), alle Begründungen und ganz unten:
+- **„Diese Woche leichter trainieren“**: pro Übung ein Satz weniger, eine Wiederholung mehr in Reserve, kein Steigern.
+- **„Plan neu starten“**: Der Plan beginnt in dieser Woche wieder mit Woche 1. Getauschte Übungen und verschobene
+  Tage gehen zurück auf den Stand aus dem Dokument. Deine Einheiten bleiben.
+- **„Alle Quellen“**: jede Studie mit Link und dem Hinweis, wie gründlich sie geprüft wurde.
 
-**Mehr:** **„Ganzer Plan mit „Warum?““** zeigt den Aufbau, alle Begründungen, die Sätze pro Muskel und Woche,
-**„Diese Woche leichter trainieren“** und **„Plan neu erstellen“**. Unter **„Alle Quellen“** steht jede Studie
-mit Link und dem Hinweis, wie gründlich sie geprüft wurde.
+**Noch nicht in der App** (steht im Dokument, kommt vielleicht später): Blöcke mit leichter Woche (Deload),
+Zone-2-Cardio, Ernährung, Messen und Anpassen, die 4-Tage-Variante.
 
 Ohne Plan trainieren geht weiter: Im Training-Tab unter **„Frei trainieren“**.
 
 > Der Plan ist keine medizinische Beratung. Bei Schmerzen oder Vorerkrankungen frag vorher einen Arzt.
-> Tut eine Übung weh: abbrechen und tauschen.
+> Tut eine Übung weh: abbrechen und tauschen. Schmerz ist kein Trainingsreiz.
 
 ---
 
@@ -386,12 +380,14 @@ Achtung: Dabei werden **alle aktuellen Daten auf dem Gerät ersetzt**.
 
 ## Alles einmal ausprobieren (ca. 15 Minuten)
 
-Am besten nach dem Update auf Version 1.2.0 einmal durchgehen. Vorher ein Backup machen (siehe unten).
+Am besten nach dem Update auf Version 2.0.0 einmal durchgehen. Vorher ein Backup machen (siehe unten).
 
-0. **Neuer Plan (neu in 1.2):** Training → „Ganzer Plan mit „Warum?““ → ganz unten **„Neuen Plan erstellen“**.
-   Vorschlag **„Brust & Arme“** antippen, bei **Rücken** auf „Normal“ lassen. Weiter → bei **„Obere Brust“** deine
-   Lieblingsübung wählen → Weiter → in der Vorschau die Sätze, Tage, Wiederholungen und RIR ansehen → speichern.
-   Danach unter **„Deine Pläne“** einmal zum alten Plan zurückwechseln und wieder zum neuen.
+0. **Dein neuer Plan (neu in 2.0):** Training → **„Plan starten“** → bei der Nachfrage noch einmal **„Plan starten“**.
+   In der Woche stehen jetzt 5 Krafttage (Mo, Di, Do, Fr, Sa), dazu Padel und Fußball. Tipp auf **Montag**:
+   oben „Vor dem Start“, bei jeder Übung „Ausführung:“ und das Ziel, z. B. „3 × 6–10 Wdh. · RIR 1–2 · Pause 2–3 Min.“.
+   Bei **„Fliegende am Kabelzug“** auf **„Tauschen“** → oben steht die Tauschliste aus deinem Plan.
+   Öffne auch **Samstag**: Dort sind 3a und 3b ein Supersatz. Zum Schluss **„Ganzer Plan mit „Warum?““** →
+   „Sätze pro Woche“ ansehen und einen „Warum?“-Knopf aufklappen.
 1. **Heute:** Oben die drei Ringe (Woche, Energie, Level) und darunter deine Woche von Montag bis Sonntag.
    Dann ein Spruch, die nächste Einheit und dein Staunen-Moment mit Countdown.
    Tipp auf den **Level-Ring** → großer Ring mit deinen XP, alle Regeln und alle Level.
@@ -436,7 +432,8 @@ Danach startet die Einrichtung neu. Das geht nur mit einem Backup wieder rückg�
 | Kein Ton am Ende der Pause | Profil → Töne im Training → „Ton testen“. Lautstärke hoch, Lautlos-Schalter bzw. Fokus prüfen. Bei gesperrtem Bildschirm gibt es keinen Ton. |
 | Bildschirm geht während des Trainings aus | Die App bittet iOS, den Bildschirm anzulassen. Klappt das nicht, unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre eine längere Zeit wählen. |
 | Training kann nicht gestartet werden | Es läuft noch eine Einheit (Leiste „Läuft gerade“). Erst beenden oder verwerfen. |
-| Der Plan legt eine Einheit auf einen ungünstigen Tag | In der Einheit „Anderer Tag?“ wählen. In sehr vollen Wochen findet die App nicht immer einen idealen Tag. |
+| Eine Einheit passt diese Woche nicht auf ihren Tag | In der Einheit „Anderer Tag?“ wählen. Die beiden Beintage nicht direkt hintereinander legen. |
+| Ich sehe noch meinen alten Plan / „Plan starten“ | Einmal auf „Plan starten“ tippen. Der alte Plan wird ersetzt, deine Einheiten bleiben. |
 | Eine Übung tut weh oder passt nicht | Abbrechen, in der Einheit auf „Tauschen“ tippen. Bei anhaltenden Schmerzen zum Arzt. |
 | Kein Gewichts-Vorschlag | Den gibt es erst, wenn du die Übung einmal mit Gewicht gespeichert hast. |
 | Die Vorschläge passen nicht | Im Live-Modus die echten Wiederholungen eintragen, nicht die vorausgefüllten Ziele stehen lassen. |

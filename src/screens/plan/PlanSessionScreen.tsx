@@ -3,21 +3,19 @@ import { Link, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { AlertTriangle, ArrowLeftRight, ChevronLeft, Info } from 'lucide-react';
 import { db } from '../../db/db';
-import { DAY_MS, formatDate } from '../../lib/dates';
 import { LIMITATION_OPTIONS, labelOf, sportLabel, WEEKDAYS, type LimitationArea, type ProfileData, type Weekday } from '../../profile/model';
-import { swapOptions } from '../../plan/engine';
 import { usePlan, useStartSession } from '../../plan/hooks';
 import type { Plan, PlannedExercise, PlannedSession } from '../../plan/model';
-import { suggestNext, type Suggestion } from '../../plan/progression';
-import { isLighterWeek, lighterTarget, moveSession, swapPlannedExercise, workoutsBetween } from '../../plan/repo';
-import { describePlanned, Disclaimer, exerciseWhy, km, sessionSummary, WhyButton } from '../../plan/ui';
+import { programDay, programSlot, WARMUP_TEXT } from '../../plan/program';
+import { isStalled, suggestNext, type PastSession, type Suggestion } from '../../plan/progression';
+import { isLegDay, isLighterWeek, legDaysTooClose, lighterTarget, moveSession, supersetPartner, swapOptions, swapPlannedExercise } from '../../plan/repo';
+import { Disclaimer, exerciseNumbers, exerciseWhy, formatRestRange, sessionSummary, targetParts, WhyButton } from '../../plan/ui';
 import { EQUIPMENT, EXERCISES, findExercise, MUSCLES, type Exercise } from '../../training/exercises';
-import { describeConfig, describeWarmCool } from '../../training/intervals';
 import { exerciseHistory, getActiveWorkout } from '../../training/repo';
-import type { GymSet } from '../../training/model';
 
 /*
- * Eine geplante Einheit: Übungen mit Zielen und Gewichts-Vorschlag, "Warum?", Tauschen, Tag ändern, Starten.
+ * Eine geplante Einheit: Übungen mit Zielen, Ausführung und Gewichts-Vorschlag, "Warum?",
+ * Tauschen (Tauschliste aus dem Plan), Tag ändern, Starten.
  */
 
 export function PlanSessionScreen() {
@@ -31,7 +29,7 @@ export function PlanSessionScreen() {
 
   useEffect(() => {
     if (!message) return;
-    const t = window.setTimeout(() => setMessage(null), 3500);
+    const t = window.setTimeout(() => setMessage(null), 4000);
     return () => window.clearTimeout(t);
   }, [message]);
 
@@ -44,13 +42,13 @@ export function PlanSessionScreen() {
           <ChevronLeft size={22} aria-hidden="true" /> Training
         </Link>
         <h1 className="screen-title">Nicht gefunden</h1>
-        <p className="screen-intro">Diese Einheit gehört nicht zu deinem aktuellen Plan. Vielleicht wurde der Plan neu erstellt.</p>
+        <p className="screen-intro">Diese Einheit gehört nicht zu deinem aktuellen Plan. Vielleicht wurde der Plan neu gestartet.</p>
       </main>
     );
   }
 
   const lighter = isLighterWeek(plan, Date.now());
-  const weekdayLabel = WEEKDAYS[session.weekday].long;
+  const day = session.day ? programDay(session.day) : undefined;
 
   const onStart = () => {
     setBusy(true);
@@ -64,10 +62,10 @@ export function PlanSessionScreen() {
       </Link>
       <h1 className="screen-title detail-title">{session.label}</h1>
       <p className="detail-when num">
-        {weekdayLabel} · {sessionSummary(session)}
+        {WEEKDAYS[session.weekday].long} · {sessionSummary(session)}
       </p>
 
-      {lighter && session.kind === 'kraft' && (
+      {lighter && (
         <div className="notice" role="status">
           <p className="notice-title">Leichtere Woche</p>
           <p className="notice-text">Diese Woche: pro Übung ein Satz weniger und eine Wiederholung mehr in Reserve. Kein Steigern.</p>
@@ -86,19 +84,21 @@ export function PlanSessionScreen() {
         )}
       </div>
 
+      <div className="plan-warmup">
+        <p className="plan-warmup-title">Vor dem Start</p>
+        <p className="plan-warmup-text">{WARMUP_TEXT}</p>
+      </div>
+
+      {day?.tip && (
+        <p className="entry-warn plan-tip">
+          <AlertTriangle size={16} aria-hidden="true" />
+          <span>{day.tip}</span>
+        </p>
+      )}
+
       <WhyButton ids={session.why} label="Warum diese Einheit?" />
 
-      {session.kind === 'kraft' && (
-        <StrengthList plan={plan} session={session} data={data} custom={custom} lighter={lighter} onSwap={setSwapping} />
-      )}
-      {session.kind === 'lauf' && <RunInfo session={session} profileId={profileId} />}
-      {session.kind === 'intervall' && session.interval && (
-        <section className="section section--tight">
-          <p className="plan-big">{describeConfig(session.interval.config)}</p>
-          <p className="section-text">{describeWarmCool(session.interval.config)}</p>
-          <p className="section-text">„Hart“ heißt: Sprechen fällt schwer, aber du hältst das Tempo die 4 Minuten durch. Pausen locker gehen oder traben.</p>
-        </section>
-      )}
+      <StrengthList plan={plan} session={session} data={data} custom={custom} lighter={lighter} onSwap={setSwapping} />
 
       <DayPicker plan={plan} session={session} data={data} onMoved={(text) => setMessage(text)} />
 
@@ -119,7 +119,7 @@ export function PlanSessionScreen() {
           onPick={(exercise) => {
             const p = swapping;
             setSwapping(null);
-            void swapPlannedExercise(db, plan, session.id, p.id, exercise, data, custom).then(() => setMessage(`Getauscht: ${exercise.name}`));
+            void swapPlannedExercise(db, plan, session.id, p.id, exercise).then(() => setMessage(`Getauscht: ${exercise.name}`));
           }}
         />
       )}
@@ -127,7 +127,7 @@ export function PlanSessionScreen() {
   );
 }
 
-/* ---------- Kraft: Übungsliste ---------- */
+/* ---------- Übungsliste ---------- */
 
 function StrengthList({
   plan,
@@ -146,32 +146,34 @@ function StrengthList({
 }) {
   const ids = session.exercises.map((e) => e.exerciseId);
   const key = ids.join('|');
-  const [last, setLast] = useState<Map<string, { startedAt: number; sets: GymSet[] }> | null>(null);
+  const [history, setHistory] = useState<Map<string, PastSession[]> | null>(null);
   useEffect(() => {
-    void exerciseHistory(db, plan.profileId, ids, Date.now()).then((h) => setLast(h.last));
+    void exerciseHistory(db, plan.profileId, ids, Date.now()).then((h) => setHistory(h.sessions));
     // key fasst die Übungs-IDs zusammen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, plan.profileId]);
 
-  const experience = data.experience ?? 'anfaenger';
-  const careful = experience === 'anfaenger' || (experience === 'wiedereinsteiger' && plan.cycle === 1);
-  const short = (data.sessionMinutes || 60) <= 30;
+  const numbers = exerciseNumbers(session.exercises);
 
   return (
     <ol className="plan-exercises">
       {session.exercises.map((planned) => {
         const target = lighter ? lighterTarget(planned) : planned;
         const exercise = findExercise(planned.exerciseId, custom);
-        const suggestion: Suggestion | null = last ? suggestNext(exercise, target, last.get(planned.exerciseId), Date.now(), lighter) : null;
+        const past = history?.get(planned.exerciseId) ?? [];
+        const suggestion: Suggestion | null = history ? suggestNext(exercise, target, past[past.length - 1], Date.now(), lighter) : null;
+        const partner = supersetPartner(session, planned);
         return (
           <PlannedCard
             key={planned.id}
+            number={numbers.get(planned.id) ?? ''}
             planned={planned}
             target={target}
             exercise={exercise}
             suggestion={suggestion}
+            stalled={!!history && isStalled(exercise, past)}
+            superset={partner ? { name: findExercise(partner.partner.exerciseId, custom).name, first: partner.first } : undefined}
             warn={exercise.stresses.filter((a) => data.limitations.includes(a))}
-            why={exerciseWhy(exercise, planned, careful, short)}
             onSwap={() => onSwap(planned)}
           />
         );
@@ -181,27 +183,35 @@ function StrengthList({
 }
 
 function PlannedCard({
+  number,
   planned,
   target,
   exercise,
   suggestion,
+  stalled,
+  superset,
   warn,
-  why,
   onSwap,
 }: {
+  number: string;
   planned: PlannedExercise;
   target: PlannedExercise;
   exercise: Exercise;
   suggestion: Suggestion | null;
+  stalled: boolean;
+  superset?: { name: string; first: boolean };
   warn: LimitationArea[];
-  why: ReturnType<typeof exerciseWhy>;
   onSwap: () => void;
 }) {
   const [hint, setHint] = useState(false);
+  const restAfter = superset && !superset.first ? formatRestRange(planned.restSec, planned.restMaxSec) : undefined;
   return (
     <li className="plan-ex" aria-label={exercise.name}>
       <div className="entry-head">
-        <div>
+        <span className="plan-ex-no num" aria-hidden="true">
+          {number}
+        </span>
+        <div className="plan-ex-head">
           <h2 className="entry-name">{exercise.name}</h2>
           <p className="entry-sub">
             {labelOf(MUSCLES, exercise.muscle)} · {labelOf(EQUIPMENT, exercise.equipment)}
@@ -217,27 +227,42 @@ function PlannedCard({
       </div>
       {hint && <p className="entry-hint">{exercise.hint}</p>}
       <p className="plan-target num">
-        {describePlanned(target, exercise)
-          .split(' · ')
-          .map((part, i) => (
-            <span key={part}>
-              {i > 0 && ' · '}
-              <span className="plan-target-part">{part}</span>
-            </span>
-          ))}
+        {targetParts(target, exercise).map((part, i) => (
+          <span key={part}>
+            {i > 0 && ' · '}
+            <span className="plan-target-part">{part}</span>
+          </span>
+        ))}
       </p>
+      {superset && (
+        <p className="plan-superset">
+          {superset.first
+            ? `Supersatz mit ${superset.name}: nach jedem Satz ohne Pause direkt weiter.`
+            : `Supersatz mit ${superset.name}: ${restAfter} Pause erst nach dieser Übung.`}
+        </p>
+      )}
+      {planned.note && (
+        <p className="plan-note">
+          <span className="plan-note-label">Ausführung:</span> {planned.note}
+        </p>
+      )}
       {suggestion && <p className="plan-suggest">{suggestion.text}</p>}
+      {stalled && (
+        <p className="plan-stall">
+          Seit 3 Einheiten kein Fortschritt. Dein Plan rät: Wenn Schlaf und Essen passen, tausch die Übung gegen eine aus der Tauschliste.
+        </p>
+      )}
       {warn.length > 0 && (
         <p className="entry-warn">
           <AlertTriangle size={16} aria-hidden="true" />
           <span>
-            Belastet {warn.map((a) => labelOf(LIMITATION_OPTIONS, a)).join(', ')} – dort hast du Beschwerden angegeben. Es gab keine
-            passende Alternative. Tausch die Übung, wenn sie unangenehm ist, und brich bei Schmerzen ab.
+            Belastet {warn.map((a) => labelOf(LIMITATION_OPTIONS, a)).join(', ')} – dort hast du Beschwerden angegeben. Tausch die Übung, wenn
+            sie unangenehm ist, und brich bei Schmerzen ab.
           </span>
         </p>
       )}
       <div className="plan-ex-actions">
-        <WhyButton ids={why} />
+        <WhyButton ids={stalled ? [...exerciseWhy(exercise, planned), 'stall'] : exerciseWhy(exercise, planned)} />
         <button type="button" className="why-btn" onClick={onSwap} aria-label={`${exercise.name} tauschen`} data-slot={planned.slot}>
           <ArrowLeftRight size={18} aria-hidden="true" /> Tauschen
         </button>
@@ -262,7 +287,30 @@ function SwapSheet({
   onPick: (e: Exercise) => void;
 }) {
   const current = findExercise(planned.exerciseId, custom);
-  const options = swapOptions(planned, data, [...EXERCISES, ...custom]);
+  const options = swapOptions(planned, [...EXERCISES, ...custom]);
+  const original = programSlot(planned.slot)?.exerciseId;
+
+  const item = (e: Exercise) => {
+    const warn = e.stresses.filter((a) => data.limitations.includes(a));
+    return (
+      <li key={e.id}>
+        <button type="button" className="picker-item" onClick={() => onPick(e)}>
+          <span className="picker-name">{e.name}</span>
+          <span className="picker-sub">
+            {e.id === original ? 'Original aus deinem Plan · ' : ''}
+            {labelOf(MUSCLES, e.muscle)} · {labelOf(EQUIPMENT, e.equipment)}
+            {e.custom ? ' · Eigene' : ''}
+          </span>
+          {warn.length > 0 && (
+            <span className="picker-warn">
+              <AlertTriangle size={15} aria-hidden="true" /> Belastet {warn.map((a) => labelOf(LIMITATION_OPTIONS, a)).join(', ')}
+            </span>
+          )}
+        </button>
+      </li>
+    );
+  };
+
   return (
     <div className="picker" role="dialog" aria-modal="true" aria-labelledby="swap-title">
       <button type="button" className="back-link" onClick={onClose}>
@@ -271,63 +319,26 @@ function SwapSheet({
       <h2 id="swap-title" className="section-title">
         {current.name} tauschen
       </h2>
-      <p className="section-text">Übungen für dieselbe Bewegung oder Muskelgruppe. Wiederholungen und Pause passen sich an.</p>
+      <p className="section-text">Sätze, Wiederholungen, Reserve und Pause bleiben wie im Plan.</p>
       <WhyButton ids={['swap']} />
-      {options.length === 0 && <p className="section-text picker-empty">Keine passende Alternative für deinen Trainingsort.</p>}
-      <ul className="picker-list">
-        {options.map((e) => {
-          const warn = e.stresses.filter((a) => data.limitations.includes(a));
-          return (
-            <li key={e.id}>
-              <button type="button" className="picker-item" onClick={() => onPick(e)}>
-                <span className="picker-name">{e.name}</span>
-                <span className="picker-sub">
-                  {labelOf(MUSCLES, e.muscle)} · {labelOf(EQUIPMENT, e.equipment)}
-                  {e.custom ? ' · Eigene' : ''}
-                </span>
-                {warn.length > 0 && (
-                  <span className="picker-warn">
-                    <AlertTriangle size={15} aria-hidden="true" /> Belastet {warn.map((a) => labelOf(LIMITATION_OPTIONS, a)).join(', ')}
-                  </span>
-                )}
-              </button>
-            </li>
-          );
-        })}
+      {options.plan.length > 0 && (
+        <>
+          <h3 className="picker-group" id="swap-plan">
+            Tauschliste aus deinem Plan
+          </h3>
+          <ul className="picker-list" aria-labelledby="swap-plan">
+            {options.plan.map(item)}
+          </ul>
+        </>
+      )}
+      <h3 className="picker-group" id="swap-more">
+        Weitere für denselben Muskel
+      </h3>
+      {options.more.length === 0 && <p className="section-text picker-empty">Keine weitere passende Übung.</p>}
+      <ul className="picker-list" aria-labelledby="swap-more">
+        {options.more.map(item)}
       </ul>
     </div>
-  );
-}
-
-/* ---------- Laufen ---------- */
-
-function RunInfo({ session, profileId }: { session: PlannedSession; profileId: string }) {
-  const now = Date.now();
-  const recent = useLiveQuery(() => workoutsBetween(db, profileId, now - 30 * DAY_MS, now + 1), [profileId]);
-  const runs = (recent ?? []).filter((w) => w.type === 'lauf' && w.distanceKm);
-  const longest = runs.reduce<{ km: number; at: number } | null>(
-    (best, w) => (w.type === 'lauf' && w.distanceKm && (!best || w.distanceKm > best.km) ? { km: w.distanceKm, at: w.startedAt } : best),
-    null,
-  );
-  return (
-    <section className="section section--tight">
-      <p className="plan-big num">{session.run?.minutes ?? 30} Minuten locker</p>
-      <p className="section-text">
-        Locker heißt: Du kannst dabei in ganzen Sätzen reden. Gehpausen sind völlig in Ordnung.
-        {session.run?.long && ' Das ist dein längerer Lauf der Woche – genauso locker, nur etwas länger.'}
-      </p>
-      <div className="plan-limit">
-        {longest ? (
-          <p>
-            Dein längster Lauf der letzten 30 Tage: <strong className="num">{km(longest.km)}</strong> ({formatDate(longest.at)}). Heute am besten
-            höchstens etwa <strong className="num">{km(longest.km * 1.1)}</strong>.
-          </p>
-        ) : (
-          <p>Trag nach dem Lauf die Strecke ein. Dann zeigt dir die App hier, wie weit du beim nächsten Mal höchstens laufen solltest.</p>
-        )}
-        <WhyButton ids={['runSpike']} />
-      </div>
-    </section>
   );
 }
 
@@ -352,7 +363,8 @@ function DayPicker({ plan, session, data, onMoved }: { plan: Plan; session: Plan
       ) : (
         <>
           <p className="section-text">
-            Tipp: Liegt dort schon eine Einheit, tauschen beide die Tage. Möglichst keine Bein-Einheit direkt vor Padel oder Fußball.
+            Liegt dort schon eine Einheit, tauschen beide die Tage. Laut deinem Plan sind die Reihenfolge und mindestens ein Ruhetag zwischen
+            den beiden Beintagen wichtig{isLegDay(session) ? ' – das ist ein Beintag' : ''}.
           </p>
           <ul className="day-list">
             {WEEKDAYS.map((d) => (
@@ -364,7 +376,13 @@ function DayPicker({ plan, session, data, onMoved }: { plan: Plan; session: Plan
                   onClick={() => {
                     setOpen(false);
                     if (d.id === session.weekday) return;
-                    void moveSession(db, plan, session.id, d.id).then(() => onMoved(`${session.label} liegt jetzt am ${d.long}.`));
+                    void moveSession(db, plan, session.id, d.id).then((next) =>
+                      onMoved(
+                        legDaysTooClose(next)
+                          ? `${session.label} liegt jetzt am ${d.long}. Achtung: Deine Beintage liegen jetzt direkt hintereinander.`
+                          : `${session.label} liegt jetzt am ${d.long}.`,
+                      ),
+                    );
                   }}
                 >
                   <span className="day-option-name">{d.long}</span>

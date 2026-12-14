@@ -361,172 +361,124 @@ function dayInFuture(days) {
   await page.reload();
   check('Einstellung „Töne aus“ bleibt gespeichert', await visible(page, '.segments[aria-label="Töne im Training"] .segment[aria-checked=true]:text-is("Aus")'));
 
-  /* ---------- 4c. Trainingsplan (Phase 4) ---------- */
+  /* ---------- 4c. Trainingsplan „Sommer 2027 – Brust & Arme“ (ab Version 2.0) ---------- */
+  // Ein Plan aus dem früheren Plan-Baukasten liegt noch in der Datenbank (wie bei einem Update von Version 1.x).
+  await page.evaluate(async () => {
+    const open = indexedDB.open('fitness-app');
+    const dbi = await new Promise((res, rej) => ((open.onsuccess = () => res(open.result)), (open.onerror = rej)));
+    const tx = dbi.transaction(['profiles', 'plans'], 'readwrite');
+    const profiles = await new Promise((res) => (tx.objectStore('profiles').getAll().onsuccess = (e) => res(e.target.result)));
+    const now = Date.now();
+    tx.objectStore('plans').put({ id: 'alter-plan', profileId: profiles[0].id, createdAt: now, updatedAt: now, startDate: '2026-01-05', name: 'Alter Plan', sessions: [], why: [], status: 'aktiv' });
+    await new Promise((res) => (tx.oncomplete = res));
+    dbi.close();
+  });
+  await page.reload();
   await page.click('.tabbar >> text=Training');
-  check('Plan: ohne Plan erscheint „Plan erstellen“ mit Hinweis', (await visible(page, '.plan-intro a:has-text("Plan erstellen")')) && (await page.isVisible('.plan-intro .disclaimer')));
-  await shot('30-plan-erstellen', true);
-  await page.click('.plan-intro a:has-text("Plan erstellen")');
+  check('Plan: „Plan starten“ mit Name und Hinweis', (await visible(page, '.plan-intro button:has-text("Plan starten")')) && (await page.isVisible('.plan-intro-name:text-is("Sommer 2027 – Brust & Arme")')) && (await page.isVisible('.plan-intro .disclaimer')));
+  check('Plan: alter Plan wird erkannt (Hinweis „wird ersetzt“)', await page.isVisible('.plan-intro >> text=Dein bisheriger Plan aus dem Plan-Baukasten wird dabei ersetzt'));
+  await shot('30-plan-starten', true);
+  await page.click('.plan-intro button:has-text("Plan starten")');
+  check('Plan starten: Nachfrage, weil ein alter Plan da ist', await visible(page, 'dialog[open] >> text=Neuen Plan starten?'));
+  await page.click('dialog[open] >> button:has-text("Plan starten")');
 
-  // Schritt 1: Schwerpunkt
-  check('Plan erstellen: Schritt 1 mit 6 Muskelgruppen und Vorschlägen', (await visible(page, 'h1:text-is("Neuer Plan")')) && (await count(page, '.focus-group', 6)) && (await page.locator('.chips .chip').count()) === 4);
-  await page.click('.chip:text-is("Brust & Arme")');
-  check('Vorschlag „Brust & Arme“: Brust und Arme auf Schwerpunkt, Beine erhalten',
-    (await visible(page, '.segments[aria-label="Brust"] .segment[aria-checked=true]:text-is("Schwerpunkt")')) &&
-    (await page.isVisible('.segments[aria-label="Arme"] .segment[aria-checked=true]:text-is("Schwerpunkt")')) &&
-    (await page.isVisible('.segments[aria-label="Beine und Po"] .segment[aria-checked=true]:text-is("Erhalten")')));
-  const armText = await page.textContent('.focus-group:has(.segments[aria-label="Arme"]) .focus-sets');
-  check('Arme: Sätze pro Woche für Bizeps und Trizeps', /Sätze pro Woche: Bizeps \d+ · Trizeps \d+/.test(armText), armText);
-  await page.click('.segments[aria-label="Bauch und Rumpf"] .segment:text-is("Normal")');
-  check('Eigene Änderung: „Eigene Auswahl“', await visible(page, '.builder-own'));
-  await page.click('.segments[aria-label="Bauch und Rumpf"] .segment:text-is("Erhalten")');
-  check('Zurück zum Vorschlag erkannt', await visible(page, '.chip[aria-checked=true]:text-is("Brust & Arme")'));
-  await shot('30a-plan-schwerpunkt', true);
-
-  // Schritt 2: Übungen
-  await page.click('button:has-text("Weiter: Übungen wählen")');
-  const upper = '.region:has(.region-title:text-is("Obere Brust (schräg drücken)"))';
-  check('Übungen: obere Brust mit mehreren Übungen und Empfehlung', (await visible(page, upper)) && (await page.locator(`${upper} .ex-choice`).count()) >= 3 && (await page.isVisible(`${upper} .ex-choice >> nth=0 >> .tag:text-is("Empfehlung")`)));
-  check('Übungen: Bizeps gedehnt und Scottcurls bei Schwerpunkt Arme', (await page.isVisible('.region-title:has-text("Bizeps")')) && (await page.locator('.region-title:has-text("Bizeps")').count()) >= 2);
-  await page.click(`${upper} .ex-choice[data-exercise="schraegbank-lh"]`);
-  check('Übungen: eigene Wahl wird markiert', await visible(page, `${upper} .ex-choice[data-exercise="schraegbank-lh"][aria-checked=true]`));
-  check('Übungen: Hinweis bei Knie-Beschwerden', await page.isVisible('.ex-choice .tag--warn:has-text("Knie")'));
-  await shot('30b-plan-uebungen', true);
-
-  // Schritt 3: Vorschau
-  await page.click('button:has-text("Weiter: Vorschau")');
-  const rx = await page.textContent('.rx[data-slot="brust_oben"]');
-  check('Vorschau: obere Brust mit Sätzen, Tagen, Wiederholungen und Reserve', rx.includes('Schrägbankdrücken (Langhantel)') && /\d+ Sätze · an \d+ Tagen \(\d+ \+ \d+\) · \d+–\d+ Wdh\. · RIR \d–\d/.test(rx), rx);
-  const curl = await page.textContent('.rx[data-slot="bizeps_gedehnt"]');
-  check('Vorschau: kleine Übungen näher an die Grenze als große', /RIR [0-1]–[1-2]/.test(curl), curl);
-  check('Vorschau: Name vorgeschlagen', (await page.inputValue('input')) === 'Brust & Arme');
-  await shot('30c-plan-vorschau', true);
-  await page.click('button:has-text("Plan speichern und starten")');
-  check('Gespeichert: Plan heißt „Brust & Arme“ mit Schwerpunkt', (await visible(page, 'h1:text-is("Brust & Arme")')) && (await page.isVisible('.focus-summary dd[data-level="schwerpunkt"]')));
-  check('Deine Pläne: ein aktiver Plan', (await page.locator('.plan-card').count()) === 1 && (await page.isVisible('.plan-card.is-active')));
-  await page.click('.back-link');
+  // Wochenansicht
   check('Plan: Wochenansicht mit 7 Tagen', await count(page, '.week-day', 7));
-  check('Plan: Woche 1 von 6', (await page.textContent('.week-meta')).includes('Woche 1 von 6'));
+  check('Plan: Woche 1 von 28', (await page.textContent('.week-meta')).includes('Woche 1 von 28'));
   check('Plan: feste Termine Padel und Fußball in der Woche', (await page.isVisible('.week-item--fixed:has-text("Padel")')) && (await page.isVisible('.week-item--fixed:has-text("Fußball")')));
   const plannedCount = await page.locator('.week a.week-item[href*="/training/plan/"]').count();
-  check('Plan: 3 Ganzkörper-Einheiten geplant (Muskelaufbau + Abnehmen, Ausdauer kommt von Padel und Fußball)', plannedCount === 3 && (await page.isVisible('.week-item:has-text("Ganzkörper C")')), String(plannedCount));
+  check('Plan: 5 Krafttage aus dem Plan-Dokument', plannedCount === 5 && (await page.isVisible('.week-item:has-text("Oberkörper A – Brust-Fokus")')) && (await page.isVisible('.week-item:has-text("Brust & Arme – Spezialisierung")')), String(plannedCount));
+  check('Plan: Montag Oberkörper A, Mittwoch Ruhetag', (await page.isVisible('.week-day >> nth=0 >> text=Oberkörper A')) && (await page.isVisible('.week-day >> nth=2 >> .week-rest')));
   await shot('31-plan-woche', true);
 
   // Ganzer Plan
   await page.click('text=Ganzer Plan mit „Warum?“');
-  check('Plan-Übersicht: Aufteilung Ganzkörper', (await visible(page, 'h1:text-is("Brust & Arme")')) && (await page.isVisible('.stats >> text=Ganzkörper')));
+  check('Plan-Übersicht: Name, 28 Wochen, 5 Krafttage', (await visible(page, 'h1:text-is("Sommer 2027 – Brust & Arme")')) && (await page.isVisible('.detail-when:has-text("Woche 1 von 28")')) && (await page.isVisible('.stats >> text=Krafttage')));
+  check('Plan-Übersicht: Regeln zu Aufwärmen, Technik und Steigern', (await page.isVisible('.plan-subtitle:text-is("Aufwärmen")')) && (await page.locator('.plan-rules li').count()) === 8);
+  check('Plan-Übersicht: Sätze pro Woche wie im Plan (10 Muskeln, Brust 17)', (await page.locator('table.plan-sets tbody tr').count()) === 10 && (await page.isVisible('table.plan-sets tr:has-text("Brust") >> text=17')));
   await page.click('.why-list .why-btn >> nth=0');
   check('„Warum?“ zeigt Begründung mit Quelle', await visible(page, '.why-panel .why-source'));
-  check('Sätze pro Woche werden gezählt', (await page.locator('.muscle-sets > div').count()) >= 6);
   await shot('32-plan-uebersicht', true);
   await page.click('text=Alle Quellen');
-  check('Quellen-Liste mit geprüften Links', (await visible(page, 'h1:text-is("Quellen")')) && (await page.locator('.source').count()) >= 20 && (await page.isVisible('a[href="https://doi.org/10.1136/bjsports-2020-102955"]')));
+  check('Quellen-Liste mit Links (u. a. Teilwiederholungen in der Dehnung)', (await visible(page, 'h1:text-is("Quellen")')) && (await page.locator('.source').count()) >= 20 && (await page.isVisible('a[href="https://doi.org/10.7717/peerj.18904"]')));
   await shot('33-quellen');
   await page.click('.back-link');
-  await page.click('.plan-row:has-text("Ganzkörper A")');
+  await page.click('.plan-row:has-text("Oberkörper A")');
 
-  // Geplante Einheit
-  check('Einheit: Ganzkörper A mit Übungen', (await visible(page, 'h1:text-is("Ganzkörper A")')) && (await page.locator('.plan-ex').count()) >= 4);
-  check('Einheit: Ziele mit Sätzen, Wiederholungen, Reserve und Pause', /\d × \d+–\d+ Wdh\. · RIR \d–\d · Pause 2:00 Min\./.test(await page.textContent('.plan-target >> nth=0')));
-  check('Einheit: Gewichts-Vorschlag aus dem Verlauf (Bankdrücken)', await visible(page, '.plan-ex:has-text("Bankdrücken (Langhantel)") .plan-suggest:has-text("kg")'));
-  check('Einheit: Warnhinweis bei Knie-Beschwerden', await page.isVisible('.plan-ex .entry-warn:has-text("Knie")'));
+  // Geplante Einheit: Montag, Oberkörper A
+  check('Einheit: Oberkörper A mit 6 Übungen', (await visible(page, 'h1:text-is("Oberkörper A – Brust-Fokus")')) && (await count(page, '.plan-ex', 6)));
+  check('Einheit: Aufwärmen „Vor dem Start“', await page.isVisible('.plan-warmup:has-text("Aufwärmsätze")'));
+  const firstTarget = await page.textContent('.plan-ex >> nth=0 >> .plan-target');
+  check('Einheit: Ziel wie im Plan (3 × 6–10 Wdh. · RIR 1–2 · Pause 2–3 Min.)', firstTarget.includes('3 × 6–10 Wdh. · RIR 1–2 · Pause 2–3 Min.'), firstTarget);
+  check('Einheit: erste Übung Schrägbankdrücken mit Ausführung', (await page.isVisible('.plan-ex >> nth=0 >> h2:text-is("Schrägbankdrücken (Kurzhanteln)")')) && (await page.isVisible('.plan-ex >> nth=0 >> .plan-note:has-text("Bank auf 30°")')));
+  check('Einheit: Gewichts-Vorschlag aus dem Verlauf (Bankdrücken)', await page.isVisible('.plan-ex:has-text("Bankdrücken (Langhantel)") .plan-suggest:has-text("kg")'));
   await page.click('.plan-ex >> nth=0 >> .why-btn:has-text("Warum?")');
-  check('Übung: „Warum?“ erklärt Wiederholungen und Pausen', (await visible(page, '.plan-ex >> nth=0 >> .why-panel')) && (await page.textContent('.plan-ex >> nth=0 >> .why-panel')).includes('Pause'));
+  check('Übung: „Warum?“ mit Quelle', await visible(page, '.plan-ex >> nth=0 >> .why-panel .why-source'));
   await shot('34-plan-einheit', true);
-  // Eine Übung tauschen (nicht Bankdrücken – das wird unten im Live-Modus gebraucht).
-  const names = (await page.locator('.plan-ex .entry-name').allTextContents()).map((t) => t.trim());
-  const swapAt = names.findIndex((n) => n !== 'Bankdrücken (Langhantel)');
-  const firstName = names[swapAt];
-  await page.click(`.plan-ex >> nth=${swapAt} >> button:has-text("Tauschen")`);
-  check('Tauschen: Alternativen für dieselbe Bewegung', (await visible(page, '#swap-title')) && (await page.locator('.picker-item').count()) >= 2);
+  // Kabel-Fliegende gegen eine Übung aus der Tauschliste tauschen.
+  const flyAt = 2;
+  check('Dritte Übung: Fliegende am Kabelzug', await page.isVisible(`.plan-ex >> nth=${flyAt} >> h2:text-is("Fliegende am Kabelzug")`), await page.textContent(`.plan-ex >> nth=${flyAt} >> h2`));
+  await page.click(`.plan-ex >> nth=${flyAt} >> button:has-text("Tauschen")`);
+  check('Tauschen: Tauschliste aus dem Plan und weitere Übungen', (await visible(page, '#swap-title')) && (await page.isVisible('h3.picker-group:has-text("Tauschliste aus deinem Plan")')) && (await page.locator('ul[aria-labelledby="swap-plan"] .picker-item').count()) === 2);
   await shot('35-plan-tauschen');
-  const newName = (await page.textContent('.picker-item >> nth=0 >> .picker-name')).trim();
-  await page.click('.picker-item >> nth=0');
-  check('Tauschen: Übung ersetzt', (await visible(page, `.plan-ex >> nth=${swapAt} >> h2:text-is("${newName}")`)) && newName !== firstName, `${firstName} -> ${newName}`);
+  const newName = (await page.textContent('ul[aria-labelledby="swap-plan"] .picker-item >> nth=0 >> .picker-name')).trim();
+  await page.click('ul[aria-labelledby="swap-plan"] .picker-item >> nth=0');
+  check('Tauschen: Übung ersetzt, Ziel bleibt', (await visible(page, `.plan-ex >> nth=${flyAt} >> h2:text-is("${newName}")`)) && (await page.textContent(`.plan-ex >> nth=${flyAt} >> .plan-target`)).includes('3 × 10–15 Wdh.'), newName);
   await page.click('button:has-text("Anderer Tag?")');
-  await page.click('.day-option:has-text("Donnerstag")');
-  check('Tag ändern', (await visible(page, '.toast:has-text("liegt jetzt am Donnerstag")')) && (await page.textContent('.detail-when')).startsWith('Donnerstag'));
+  await page.click('.day-option:has-text("Mittwoch")');
+  check('Tag ändern (auf den freien Mittwoch)', (await visible(page, '.toast:has-text("liegt jetzt am Mittwoch")')) && (await page.textContent('.detail-when')).startsWith('Mittwoch'));
 
   // Aus dem Plan starten
-  const exCount = await page.locator('.plan-ex').count();
   await page.click('button:has-text("Einheit starten")');
-  check('Start aus dem Plan: Live-Modus mit allen Übungen', (await visible(page, 'h1:text-is("Ganzkörper A")')) && (await count(page, '.entry', exCount)));
-  check('Live: Ziel aus dem Plan wird angezeigt', await page.isVisible('.entry >> nth=0 >> .entry-target:has-text("Ziel:")'));
+  check('Start aus dem Plan: Live-Modus mit 6 Übungen', (await visible(page, 'h1:text-is("Oberkörper A – Brust-Fokus")')) && (await count(page, '.entry', 6)));
+  check('Live: Ziel und Ausführung aus dem Plan', (await page.isVisible('.entry >> nth=0 >> .entry-target:has-text("Ziel:")')) && (await page.isVisible('.entry >> nth=0 >> .plan-note:has-text("Bank auf 30°")')));
   const benchWeight = await page.inputValue(`${entry(BANK)} input[aria-label="Satz 1: Gewicht in kg"]`);
   check('Live: Gewicht ist vorgeschlagen', benchWeight !== '', benchWeight);
   await shot('36-plan-live');
   await page.click(`${entry(BANK)} button[aria-label="Satz 1 abhaken"]`);
   await page.click('.live-finish');
   await page.click('dialog[open] >> button:has-text("Speichern")');
-  check('Gespeichert mit Plan-Namen', await visible(page, 'h1:text-is("Gym · Ganzkörper A")'));
+  check('Gespeichert mit Plan-Namen', await visible(page, 'h1:text-is("Gym · Oberkörper A – Brust-Fokus")'));
   await page.click('.back-link');
-  check('Woche: Einheit als erledigt markiert', await visible(page, '.week-item.is-done:has-text("Ganzkörper A")'));
+  check('Woche: Einheit als erledigt markiert', await visible(page, '.week-item.is-done:has-text("Oberkörper A")'));
+
+  // Dienstag (Beintag): Hinweis bei Knie-Beschwerden, Beintage zu nah
+  await page.click('.week-item:has-text("Unterkörper A")');
+  check('Beintag: Warnhinweis bei Knie-Beschwerden (Kniebeuge)', (await visible(page, 'h1:text-is("Unterkörper A – Oberschenkel vorne")')) && (await page.isVisible('.plan-ex:has-text("Kniebeuge") .entry-warn:has-text("Knie")')));
+  await page.click('button:has-text("Anderer Tag?")');
+  check('Tag ändern: Hinweis „das ist ein Beintag“', await visible(page, 'text=das ist ein Beintag'));
+  await page.click('.day-option:has-text("Donnerstag")');
+  check('Beintage direkt hintereinander: Warnung', await visible(page, '.toast:has-text("Beintage liegen jetzt direkt hintereinander")'));
+  await page.click('.back-link');
+  check('Woche: Warnung „Beintage direkt hintereinander“', await visible(page, '.notice--warn:has-text("Beintage direkt hintereinander")'));
+  await page.click('.week-item:has-text("Unterkörper A")');
+  await page.click('button:has-text("Anderer Tag?")');
+  await page.click('.day-option:has-text("Dienstag")');
+  check('Zurück auf Dienstag: keine Warnung mehr', (await visible(page, '.toast:has-text("liegt jetzt am Dienstag.")')) && !(await page.isVisible('.toast:has-text("Achtung")')));
+  await page.click('.back-link');
+
+  // Samstag: Supersatz und Schmerz-Tipp
+  await page.click('.week-item:has-text("Brust & Arme – Spezialisierung")');
+  check('Samstag: Supersatz 3a/3b', (await visible(page, '.plan-ex-no:text-is("3a")')) && (await page.isVisible('.plan-ex-no:text-is("3b")')) && (await page.isVisible('.plan-superset:has-text("ohne Pause direkt weiter")')));
+  check('Samstag: Tipp bei Schulter- oder Ellbogenschmerzen', await page.isVisible('.plan-tip:has-text("Schmerz ist kein Trainingsreiz")'));
+  await shot('34b-plan-samstag', true);
+  await page.click('.back-link');
 
   // Heute: nächste Einheit
   await heute();
   check('Heute: nächste Einheit mit Start-Knopf', (await visible(page, '.next-label')) && (await page.isVisible('.next-session button:has-text("tarten")')));
   await shot('37-heute-naechste');
 
-  // Leichtere Woche
+  // Leichtere Woche, Plan neu starten (abbrechen)
   await page.click('.tabbar >> text=Training');
   await page.click('text=Ganzer Plan mit „Warum?“');
   await page.click('button:has-text("Diese Woche leichter trainieren")');
   check('Leichtere Woche einstellbar', await visible(page, 'button:has-text("Leichtere Woche beenden")'));
   await page.click('button:has-text("Leichtere Woche beenden")');
-
-  // Profil geändert -> Hinweis
-  await page.click('.tabbar >> text=Profil');
-  await page.click('.row:has-text("Training")');
-  await page.click('button[aria-label="Einheiten pro Woche: mehr"]');
-  await page.click('button:has-text("Speichern")');
-  await page.click('.tabbar >> text=Training');
-  check('Profil geändert: Hinweis „Plan neu erstellen?“', await visible(page, '.notice:has-text("Dein Profil hat sich geändert")'));
-  await page.click('button:has-text("Plan behalten")');
-  check('„Plan behalten“ blendet den Hinweis aus', await page.waitForSelector('.notice:has-text("Dein Profil hat sich geändert")', { state: 'detached', timeout: 3000 }).then(() => true, () => false));
-
-  // Nach 6 Wochen: Anpassung
-  await page.evaluate(async () => {
-    const open = indexedDB.open('fitness-app');
-    const dbi = await new Promise((res, rej) => ((open.onsuccess = () => res(open.result)), (open.onerror = rej)));
-    const tx = dbi.transaction(['plans'], 'readwrite');
-    const store = tx.objectStore('plans');
-    const all = await new Promise((res) => (store.getAll().onsuccess = (e) => res(e.target.result)));
-    const d = new Date(Date.now() - 49 * 864e5);
-    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    for (const p of all) if (p.status === 'aktiv') store.put({ ...p, startDate: key });
-    await new Promise((res) => (tx.oncomplete = res));
-    dbi.close();
-  });
-  await page.reload();
-  check('Nach 6 Wochen: Rückblick mit Regelmäßigkeit', await visible(page, '.notice:has-text("Zeit für ein Update")') && (await page.isVisible('.notice >> text=/von \\d+ geplanten Einheiten/')));
-  await shot('38-plan-anpassen', true);
-  await page.click('button:has-text("Plan anpassen")');
-  check('Plan angepasst: neuer Block, Woche 1', await page.waitForFunction(() => document.querySelector('.week-meta')?.textContent?.includes('Woche 1 von 6'), null, { timeout: 3000 }).then(() => true, () => false));
-  await page.click('text=Ganzer Plan mit „Warum?“');
-  check('Plan-Übersicht zeigt Block 2', await visible(page, '.detail-when:has-text("Block 2")'));
-  check('Block 2 behält Name und Schwerpunkt', (await page.isVisible('h1:text-is("Brust & Arme")')) && (await page.isVisible('.focus-summary dd[data-level="schwerpunkt"]')));
-
-  // Schwerpunkt ändern (abbrechen)
-  await page.click('a:has-text("Schwerpunkt & Übungen ändern")');
-  check('Plan ändern: Schwerpunkt ist vorausgewählt', (await visible(page, 'h1:text-is("Plan ändern")')) && (await page.isVisible('.chip[aria-checked=true]:text-is("Brust & Arme")')));
-  await page.click('button:has-text("Abbrechen")');
-
-  // Zweiter Plan, wechseln, löschen
-  await page.click('a:has-text("Neuen Plan erstellen")');
-  await page.click('.chip:text-is("Ausgewogen")');
-  await page.click('button:has-text("Weiter: Übungen wählen")');
-  await page.click('button:has-text("Weiter: Vorschau")');
-  check('Zweiter Plan: Hinweis, dass der bisherige gespeichert bleibt', await visible(page, '.builder-keep:has-text("Brust & Arme")'));
-  await page.click('button:has-text("Plan speichern und starten")');
-  check('Zweiter Plan ist aktiv, der erste gespeichert', (await visible(page, 'h1:text-is("Ausgewogen")')) && (await page.locator('.plan-card').count()) === 2);
-  await shot('32b-plan-liste', true);
-  await page.click('.plan-card:has-text("Brust & Arme") >> button:has-text("Zu diesem Plan wechseln")');
-  await page.click('dialog[open] >> button:has-text("Wechseln")');
-  check('Wechseln: „Brust & Arme“ ist wieder aktiv', await visible(page, '.week-meta:has-text("Brust & Arme")'));
-  await page.click('text=Ganzer Plan mit „Warum?“');
-  await page.click('.plan-card:has-text("Ausgewogen") >> button:has-text("Löschen")');
-  await page.click('dialog[open] >> button:has-text("Löschen")');
-  check('Löschen: nur noch ein Plan', await page.waitForFunction(() => document.querySelectorAll('.plan-card').length === 1, null, { timeout: 3000 }).then(() => true, () => false));
+  await page.click('button:has-text("Plan neu starten")');
+  check('Plan neu starten: Nachfrage', await visible(page, 'dialog[open] >> text=Plan neu starten?'));
+  await page.click('dialog[open] >> button:has-text("Abbrechen")');
+  check('Abbrechen: Plan bleibt (Oberkörper A weiter am Mittwoch)', await page.isVisible('.plan-row:has-text("Mittwoch"):has-text("Oberkörper A")'));
   await page.click('.back-link');
   await page.click('.tabbar >> text=Profil');
 
@@ -780,7 +732,7 @@ function dayInFuture(days) {
   check('Farbe ist zurück (Rot)', (await accent(page)) === '#ff4b3e');
   await page.click('.tabbar >> text=Training');
   check('Trainingsverlauf ist zurück (5 Einheiten)', await count(page, '.history-row', 5));
-  check('Trainingsplan ist zurück', await visible(page, '.week-meta:has-text("Woche 1 von 6")'));
+  check('Trainingsplan ist zurück', await visible(page, '.week-meta:has-text("Woche 1 von 28")'));
   await page.click('.tabbar >> text=Check-in');
   check('Check-ins sind zurück (2 + Gewicht)', await count(page, '.checkin-row', 3));
   await page.goto(APP_URL + '#/fortschritt/fotos');

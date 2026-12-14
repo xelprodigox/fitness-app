@@ -1,28 +1,25 @@
 import type { Weekday } from '../profile/model';
 import type { IntervalConfig } from '../training/model';
-import type { Focus } from './slots';
 import type { WhyId } from './why';
 
 /*
- * Datenmodell für den Trainingsplan (Phase 4).
+ * Datenmodell für den Trainingsplan.
  *
- * Der Plan wird von einem Regelwerk in der App erstellt (src/plan/engine.ts) – ohne KI und ohne Internet.
- * Ein Plan gilt für einen "Block" von 6 Wochen. Danach schlägt die App eine Anpassung vor (neuer Block).
+ * Ab Version 2.0 gibt es einen festen Plan: „Sommer 2027 – Brust & Arme“ (src/plan/program.ts).
+ * Beim Start wird er in die Datenbank kopiert. Danach kannst du Übungen tauschen und Tage verschieben.
  * Wochentage: 0 = Montag … 6 = Sonntag.
+ *
+ * Ältere Pläne (bis Version 1.2, vom Plan-Baukasten erstellt) bleiben als 'alt' in der Datenbank
+ * und in Backups erhalten. Sie haben kein Feld `program`.
  */
 
 export type PlannedKind = 'kraft' | 'lauf' | 'intervall';
-
-/** Schwerpunkt einer Kraft-Einheit. */
-export type StrengthFocus = 'ganzkoerper' | 'oberkoerper' | 'unterkoerper' | 'druecken' | 'ziehen' | 'beine';
-
-export type SplitId = 'gk' | 'okuk' | 'ppl' | 'keine';
 
 /** Eine Übung im Plan mit ihren Zielen. */
 export interface PlannedExercise {
   /** Feste ID innerhalb des Plans (bleibt beim Tauschen gleich). */
   id: string;
-  /** Bewegungsmuster (für Tausch-Vorschläge), siehe slots.ts. */
+  /** Platz im Plan (z. B. 'oka-1', siehe program.ts). Bei älteren Plänen: Bewegungsmuster. */
   slot: string;
   exerciseId: string;
   sets: number;
@@ -32,7 +29,16 @@ export interface PlannedExercise {
   /** Wiederholungen in Reserve von–bis. */
   rirMin: number;
   rirMax: number;
+  /** Pause nach jedem Satz. 0 = direkt weiter (Supersatz). */
   restSec: number;
+  /** Oberer Wert, wenn die Pause eine Spanne ist (z. B. 2–3 Minuten). */
+  restMaxSec?: number;
+  /** Wiederholungen je Bein bzw. je Arm. */
+  perSide?: boolean;
+  /** Supersatz-Gruppe: Übungen mit derselben Gruppe wechseln sich ab. */
+  superset?: string;
+  /** Ausführung laut Plan (nur bei der Original-Übung). */
+  note?: string;
 }
 
 export interface PlannedRun {
@@ -51,9 +57,12 @@ export interface PlannedSession {
   id: string;
   weekday: Weekday;
   kind: PlannedKind;
-  /** z. B. "Ganzkörper A", "Lockerer Lauf", "Intervalle 4×4" */
+  /** z. B. "Oberkörper A – Brust-Fokus" */
   label: string;
-  focus?: StrengthFocus;
+  /** Tag im festen Plan (z. B. 'oka'). */
+  day?: string;
+  /** Dauer laut Plan (ca. Minuten). */
+  minutes?: number;
   exercises: PlannedExercise[];
   run?: PlannedRun;
   interval?: PlannedInterval;
@@ -66,36 +75,23 @@ export interface Plan {
   profileId: string;
   createdAt: number;
   updatedAt: number;
-  /** Montag der ersten Woche dieses Blocks, 'JJJJ-MM-TT'. */
+  /** Montag der ersten Woche, 'JJJJ-MM-TT'. */
   startDate: string;
-  /** Block-Nummer: 1, 2, 3 … (steigt bei jeder Anpassung). */
-  cycle: number;
-  /** Zusätzliche Sätze (0–2), steigt bei regelmäßigem Training. */
-  volumeStep: number;
-  split: SplitId;
+  /** Fester Plan (z. B. 'sommer-2027'). Fehlt bei älteren Plänen. */
+  program?: string;
+  /** Name, z. B. "Sommer 2027 – Brust & Arme". */
+  name?: string;
   sessions: PlannedSession[];
   /** Gründe für den ganzen Plan (Warum?). */
   why: WhyId[];
-  /** Profil-Angaben, aus denen der Plan entstand (zum Erkennen von Änderungen). */
-  basis: string;
   /**
    * 'aktiv' = aktueller Plan (höchstens einer pro Profil),
-   * 'gespeichert' = weiterer Plan, zu dem du wechseln kannst,
-   * 'alt' = frühere Blöcke (Verlauf, nicht in der Liste).
+   * 'gespeichert' = weiterer Plan (nur bei älteren Daten),
+   * 'alt' = frühere Pläne (Verlauf).
    */
   status: 'aktiv' | 'gespeichert' | 'alt';
-  /** Name, z. B. "Brust & Arme" (ab Version 1.2; ältere Pläne haben keinen). */
-  name?: string;
-  /** Schwerpunkt je Muskelgruppe (ab Version 1.2; ältere Pläne: Aufbau nach Vorlagen). */
-  focus?: Focus;
-  /** Gewählte Übung je Bereich (Bereich-ID -> Übungs-ID). */
-  choices?: Record<string, string>;
-  /** Bereiche, bei denen die App Sätze kürzen musste, damit die Einheit in deine Zeit passt. */
-  trimmed?: string[];
   /** Montag einer leichteren Woche, 'JJJJ-MM-TT'. */
   lighterWeek?: string;
-  /** Hinweis zur Anpassung erst wieder ab diesem Zeitpunkt zeigen ("Später"). */
-  reviewSnoozedUntil?: number;
 }
 
 /** Verknüpfung einer Trainingseinheit mit dem Plan. */
@@ -112,10 +108,13 @@ export interface EntryTarget {
   repMax: number;
   rirMin: number;
   rirMax: number;
+  /** Wiederholungen je Bein bzw. je Arm. */
+  perSide?: boolean;
+  /** Ausführung laut Plan. */
+  note?: string;
+  /** Supersatz-Hinweis, z. B. "Supersatz mit …: ohne Pause direkt weiter". */
+  superset?: string;
 }
-
-/** Länge eines Blocks in Wochen. */
-export const CYCLE_WEEKS = 6;
 
 /** "8–12" oder "10" */
 export function formatRange(min: number, max: number): string {

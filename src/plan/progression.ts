@@ -1,13 +1,15 @@
 import { formatDecimal } from '../profile/model';
 import { DAY_MS } from '../lib/dates';
-import { isBodyweight, type Equipment, type Exercise } from '../training/exercises';
+import { isBodyweight, type Equipment, type Exercise, type Muscle } from '../training/exercises';
+import { formatRange } from './model';
 import type { GymSet } from '../training/model';
 
 /*
- * Gewichts-Vorschläge nach der "doppelten Progression":
+ * Gewichts-Vorschläge nach der "doppelten Progression" (so steht es auch in deinem Plan):
  * - Gleiches Gewicht, bis in allen geplanten Sätzen die obere Wiederholungszahl geschafft ist.
- * - Dann etwa 5 % mehr (mindestens ein Gewichts-Schritt) und wieder unten im Bereich anfangen.
- *   Grundlage: ACSM 2009 empfiehlt 2–10 % mehr, wenn 1–2 Wiederholungen über dem Ziel gehen.
+ * - Dann mehr Gewicht und wieder unten im Bereich anfangen. Laut Plan: Oberkörper und kleine Übungen
+ *   +1–2,5 kg bzw. die nächste Kurzhantel, Beine und Grundübungen +2,5–5 kg.
+ *   Wo genau in der Spanne (etwa 5 % des Gewichts) ist eine Faustregel der App (ACSM 2009: 2–10 %).
  * - Nach mehr als 14 Tagen Pause: 10 % weniger, nach mehr als 28 Tagen: 20 % weniger (Faustregel der App).
  * - Letztes Mal überall unter dem Bereich: einen Schritt weniger (Faustregel der App).
  */
@@ -28,6 +30,7 @@ export interface ProgressionTarget {
   repMin: number;
   repMax: number;
   rirMin: number;
+  rirMax?: number;
 }
 
 /** Kleinster sinnvoller Gewichts-Schritt je Gerät (kg). */
@@ -39,6 +42,21 @@ export const WEIGHT_STEP: Record<Equipment, number> = {
   kettlebell: 4,
   koerper: 2.5,
 };
+
+/** Muskeln, die als "Beine" zählen (für die größeren Gewichtssprünge). */
+const LOWER_BODY: Muscle[] = ['beine_vorne', 'beine_hinten', 'po', 'waden'];
+
+/**
+ * Gewichtssprung laut Plan: Bein-Grundübungen +2,5–5 kg (etwa 5 %, Faustregel der App),
+ * alles andere +1–2,5 kg bzw. die nächste Kurzhantel (kleinster Schritt des Geräts, höchstens 2,5 kg).
+ */
+export function weightIncrement(exercise: Exercise, currentKg: number): number {
+  if (exercise.compound && LOWER_BODY.includes(exercise.muscle)) {
+    return Math.min(5, Math.max(2.5, roundTo(currentKg * 0.05, 2.5, 'up')));
+  }
+  if (exercise.equipment === 'kettlebell') return WEIGHT_STEP.kettlebell;
+  return Math.min(2.5, WEIGHT_STEP[exercise.equipment]);
+}
 
 /** Tage Pause, ab denen weniger Gewicht vorgeschlagen wird. */
 export const BREAK_DAYS = 14;
@@ -66,10 +84,10 @@ export function suggestNext(
   if (working.length === 0) {
     if (sec) return { kind: 'erstes', text: `Erstes Mal: Halte so lange, wie es sauber geht – Ziel ${target.repMin}–${target.repMax} Sekunden.` };
     if (isBodyweight(exercise))
-      return { kind: 'erstes', text: `Erstes Mal: Mach ${target.repMin}–${target.repMax} saubere Wiederholungen und hör auf, wenn noch etwa ${target.rirMin} gehen würden.` };
+      return { kind: 'erstes', text: `Erstes Mal: Mach ${target.repMin}–${target.repMax} saubere Wiederholungen und hör auf, wenn noch etwa ${formatRange(target.rirMin, target.rirMax ?? target.rirMin)} gehen würden.` };
     return {
       kind: 'erstes',
-      text: `Erstes Mal: Wähle ein Gewicht, mit dem du etwa ${target.repMax} saubere Wiederholungen schaffst und noch ${target.rirMin} in Reserve hast. Lieber etwas zu leicht anfangen.`,
+      text: `Erstes Mal: Wähle ein Gewicht, mit dem du ${target.repMin} saubere Wiederholungen schaffst und dann noch etwa ${formatRange(target.rirMin, target.rirMax ?? target.rirMin)} gehen würden. Lieber etwas zu leicht anfangen.`,
     };
   }
 
@@ -123,12 +141,13 @@ export function suggestNext(
   }
 
   if (reachedTop) {
-    const weight = top + Math.max(step, roundTo(top * 0.05, step, 'up'));
+    const inc = weightIncrement(exercise, top);
+    const weight = top + inc;
     return {
       kind: 'mehr',
       weightKg: weight,
       reps: target.repMin,
-      text: `Letztes Mal alle Sätze mit ${target.repMax} ${unit} geschafft: Nimm ${extra}${kg(weight)} und fang wieder bei ${target.repMin} an.`,
+      text: `Letztes Mal alle Sätze mit ${target.repMax} ${unit} geschafft: Nimm ${extra}${kg(weight)} (+${kg(inc)}) und fang wieder bei ${target.repMin} an.`,
     };
   }
 
@@ -148,4 +167,35 @@ export function suggestNext(
     reps: Math.max(target.repMin, Math.min(target.repMax, firstReps + 1)),
     text: `Bleib bei ${extra}${kg(top)} und versuch 1 Wiederholung mehr als letztes Mal. Wenn alle Sätze ${target.repMax} schaffen, steigt das Gewicht.`,
   };
+}
+
+/** Eine frühere Einheit einer Übung. */
+export interface PastSession {
+  startedAt: number;
+  sets: GymSet[];
+}
+
+/** Leistung einer Einheit: höchstes Gewicht und Wiederholungen mit diesem Gewicht (zusammengezählt). */
+function performance(sets: GymSet[]): { top: number; reps: number } | undefined {
+  const working = sets.filter((s) => s.done && (s.reps ?? 0) > 0);
+  if (working.length === 0) return undefined;
+  const top = Math.max(...working.map((s) => s.weightKg ?? 0));
+  const reps = working.filter((s) => (s.weightKg ?? 0) === top).reduce((sum, s) => sum + (s.reps ?? 0), 0);
+  return { top, reps };
+}
+
+/** Anzahl Einheiten ohne Fortschritt, ab der die App einen Tausch vorschlägt (laut Plan: 3). */
+export const STALL_SESSIONS = 3;
+
+/**
+ * Stagniert die Übung? Ja, wenn die letzten 3 Einheiten nicht besser waren als die Einheit davor
+ * (nicht mehr Gewicht und mit gleichem Gewicht nicht mehr Wiederholungen). Braucht also 4 Einheiten.
+ * Halteübungen (Sekunden) werden nicht bewertet.
+ */
+export function isStalled(exercise: Exercise, sessions: PastSession[]): boolean {
+  if (exercise.unit === 'sek' || sessions.length < STALL_SESSIONS + 1) return false;
+  const recent = sessions.slice(-(STALL_SESSIONS + 1)).map((s) => performance(s.sets));
+  const base = recent[0];
+  if (!base || recent.some((p) => !p)) return false;
+  return recent.slice(1).every((p) => p!.top < base.top || (p!.top === base.top && p!.reps <= base.reps));
 }

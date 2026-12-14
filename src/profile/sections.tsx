@@ -132,7 +132,7 @@ function GoalsForm({ data, set, errors }: SectionProps) {
       {chosen.length >= 2 && (
         <Group
           label="Was ist dein Hauptziel?"
-          hint="Danach richtet sich dein Plan. Die anderen Ziele fließen als Nebenziele mit ein."
+          hint="Dein wichtigstes Ziel. Die anderen zählen als Nebenziele."
           error={errors.primaryGoal}
         >
           <Chips
@@ -154,7 +154,7 @@ function TrainingForm({ data, set, errors }: SectionProps) {
     <>
       <Group
         label="Einheiten pro Woche"
-        hint="Gym, Laufen oder Intervalle. Feste Termine wie Padel kommen noch dazu."
+        hint="Dein Wochenziel: Gym, Laufen oder Intervalle. Feste Termine wie Padel kommen noch dazu. Dein Trainingsplan hat 5 Krafttage."
         error={errors.sessionsPerWeek}
       >
         <Stepper
@@ -183,7 +183,7 @@ function TrainingForm({ data, set, errors }: SectionProps) {
           onToggle={(id) => set({ locations: toggleIn(data.locations, id) })}
         />
       </Group>
-      <Group label="Welche Tage passen dir meistens?" hint="Optional. Ohne Auswahl verteilt der Plan die Einheiten selbst.">
+      <Group label="Welche Tage passen dir meistens?" hint="Optional. Die Tage deines Trainingsplans verschiebst du direkt im Plan.">
         <Chips
           label="Trainingstage"
           week
@@ -333,8 +333,8 @@ function LimitsForm({ data, set }: SectionProps) {
         <div className="notice notice--warn" role="note">
           <p className="notice-title">Lass das abklären</p>
           <p className="notice-text">
-            Sprich mit einem Arzt oder Physiotherapeuten, bevor du loslegst. Dein Plan lässt Übungen weg, die diese Stellen
-            stark belasten.
+            Sprich mit einem Arzt oder Physiotherapeuten, bevor du loslegst. Die App warnt dich bei Übungen, die diese Stellen
+            stark belasten, und du kannst sie tauschen.
           </p>
           {heart && (
             <p className="notice-text">
@@ -512,7 +512,7 @@ export const SECTIONS: SectionDef[] = [
     id: 'ueber-dich',
     title: 'Über dich',
     question: 'Erzähl kurz von dir.',
-    intro: 'Damit der Plan zu dir passt.',
+    intro: 'Damit die App zu dir passt.',
     Form: AboutForm,
     validate: (d) => validateAbout(d),
     summary: summaryAbout,
@@ -538,7 +538,7 @@ export const SECTIONS: SectionDef[] = [
     id: 'termine',
     title: 'Feste Termine',
     question: 'Hast du feste Termine?',
-    intro: 'Sport, der jede Woche feststeht, z. B. Padel am Dienstag oder Fußball am Samstag. Der Plan rechnet ihn als Belastung mit ein.',
+    intro: 'Sport, der jede Woche feststeht, z. B. Padel am Dienstag oder Fußball am Samstag. Er steht mit in deiner Trainingswoche und zählt als Training.',
     optional: true,
     Form: FixedForm,
     validate: validateFixed,
