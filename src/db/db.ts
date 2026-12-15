@@ -1,5 +1,4 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { AccentId } from '../config/app';
 import { emptyProfileData, type ProfileData } from '../profile/model';
 import type { IntervalTemplate, Workout } from '../training/model';
 import type { CustomExercise } from '../training/exercises';
@@ -46,7 +45,8 @@ export function profileData(profile: Profile | undefined): ProfileData {
 /** Einstellungen pro Profil. */
 export interface Settings {
   profileId: string;
-  accent: AccentId;
+  /** Bis Version 2.0 die gewählte Akzentfarbe. Ab 2.1 sind die Farben fest; das Feld wird nur noch mitgesichert. */
+  accent?: string;
   /** Nach wie vielen Tagen ohne Backup erinnert wird. */
   backupReminderDays: number;
   /** Zeitpunkt des letzten erfolgreich gesicherten Backups. */

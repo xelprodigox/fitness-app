@@ -2,7 +2,7 @@
 
 Diese Anleitung erklärt ohne Fachwissen, wie du die App öffnest, benutzt, sicherst und aktuell hältst.
 
-**Stand:** Version 2.0.0 (dein Plan „Sommer 2027 – Brust & Arme“ aus dem Plan-Dokument). Beim ersten Start führt dich die App durch die Einrichtung.
+**Stand:** Version 2.1.0 (neue Farben Midnight Black, Azure Blue und Vermillion Orange, kompaktere Schrift; dazu dein Plan „Sommer 2027 – Brust & Arme“ seit 2.0). Beim ersten Start führt dich die App durch die Einrichtung.
 Unter **Training** steht dein Wochenplan mit Begründungen, und die App schreibt dein Training live mit.
 Unter **Check-in** hältst du regelmäßig Gewicht, Maße, Gefühl und Fotos fest. Auf **Heute** siehst du
 deine Woche auf einen Blick, dazu Sprüche, deinen Staunen-Moment und dein Level. Unter **Fortschritt** siehst du Kurven und Erkenntnisse.
@@ -15,19 +15,22 @@ Oben auf **Heute** stehen drei Ringe. Je voller ein Ring, desto weiter bist du:
 
 | Ring | Zeigt | Antippen öffnet |
 |---|---|---|
-| **Woche** (blau) | Einheiten diese Woche von deinem Ziel, z. B. 4/6 (inkl. fester Termine) | Training |
+| **Woche** (Azure Blue) | Einheiten diese Woche von deinem Ziel, z. B. 4/6 (inkl. fester Termine) | Training |
 | **Energie** (grün, gelb oder rot) | deine Energie beim letzten Check-in | Check-in |
-| **Level** (deine Akzentfarbe) | wie viel Prozent bis zum nächsten Level fehlen | Level-Seite |
+| **Level** (Vermillion Orange) | wie viel Prozent bis zum nächsten Level fehlen | Level-Seite |
 
 Darunter die Woche von Montag bis Sonntag: **gefüllter Kreis mit Haken** = erledigt, **leerer blauer Kreis** =
 geplant, **grauer Kreis** = geplant, aber nicht gemacht, **Punkt** = frei. Der Tag mit dem weißen Rand ist heute.
 
 Die Farben haben überall dieselbe Bedeutung:
 
-- **Blau** = Training (Ring „Woche“, Wochenleiste, Kurven unter Training, Kraft und Laufen)
+- **Midnight Black** (fast schwarzes Dunkelblau) = der Grund der ganzen App
+- **Azure Blue** = Training (Ring „Woche“, Wochenleiste, Kurven unter Training, Kraft und Laufen)
 - **Grün / Gelb / Rot** = Befinden: ab 7 von 10 grün, ab 4 gelb, darunter rot (Energie-Ring, Check-in-Bewertungen,
   Gefühl beim Laufen)
-- **Deine Akzentfarbe** (Profil → Akzentfarbe) = Knöpfe, Level und Körper-Kurven (Gewicht, Maße)
+- **Vermillion Orange** = Knöpfe, Level und Körper-Kurven (Gewicht, Maße)
+
+Die Farben sind ab Version 2.1 fest. Die frühere Farbauswahl im Profil gibt es nicht mehr.
 
 ---
 

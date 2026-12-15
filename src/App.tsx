@@ -4,7 +4,6 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Profile, type Settings } from './db/db';
 import { ensureProfile, getFirstStart } from './db/init';
 import { AppProvider } from './hooks/useApp';
-import { applyAccent } from './lib/accent';
 import { setSoundEnabled } from './lib/sound';
 import { useApp } from './hooks/useApp';
 import { getActiveWorkout } from './training/repo';
@@ -138,10 +137,6 @@ export default function App() {
   const last = useRef<{ settings: Settings; profile: Profile } | undefined>(undefined);
   if (loaded) last.current = loaded;
   const current = loaded ?? last.current;
-
-  useEffect(() => {
-    if (current) applyAccent(current.settings.accent);
-  }, [current?.settings.accent]);
 
   useEffect(() => {
     setSoundEnabled(!current?.settings.soundOff);

@@ -188,13 +188,11 @@ function dayInFuture(days) {
   await page.click('.back-link');
   check('Alter Wert bleibt erhalten', await visible(page, 'text=/Start 86,5 kg/'));
 
-  /* ---------- 4. Akzentfarbe ---------- */
-  await page.click('.swatch >> text=Hantel-Rot');
-  await page.waitForTimeout(150);
-  check('Akzentfarbe Rot wird übernommen', (await accent(page)) === '#ff4b3e');
-  await page.reload();
-  await visible(page, 'h1:text-is("Profil")');
-  check('Farbe bleibt nach Neuladen', (await accent(page)) === '#ff4b3e');
+  /* ---------- 4. Feste Farben (ab 2.1) ---------- */
+  const token = (name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+  check('Farben: Midnight Black, Azure Blue, Vermillion Orange', (await token('--bg')) === '#080f1b' && (await token('--c-train')) === '#329dd2' && (await accent(page)) === '#ff4c2b');
+  check('Profil: keine Farbauswahl mehr', (await page.locator('#accent-title').count()) === 0);
+  check('Schrift: Fließtext 15 px', (await page.evaluate(() => getComputedStyle(document.body).fontSize)) === '15px');
 
   /* ---------- 4b. Training (Phase 3) ---------- */
   const entry = (name) => `.entry:has(h2:text-is("${name}"))`;
@@ -500,6 +498,9 @@ function dayInFuture(days) {
   await page.click('button:has-text("Speichern")');
   check('Unsinniger Wert wird abgelehnt', await visible(page, '.field-error:has-text("zwischen 15 und 70 cm")'));
   await page.getByLabel('Oberarm').fill('36,5');
+  // Eingabefelder mindestens 16 px, sonst zoomt Safari beim Antippen hinein.
+  const minInput = await page.evaluate(() => Math.min(...[...document.querySelectorAll('input:not([type=file]):not([type=range]), textarea, select')].map((e) => parseFloat(getComputedStyle(e).fontSize))));
+  check('Eingabefelder mindestens 16 px (kein Hineinzoomen)', minInput >= 16, String(minInput));
 
   // Foto vorne mit der Kamera (Testbild)
   await page.click('button[aria-label="Foto Vorne aufnehmen"]');
@@ -721,7 +722,7 @@ function dayInFuture(days) {
   await page.fill('dialog[open] input', 'löschen');
   await page.click(confirmBtn);
   check('Nach Löschen: Begrüßung der Einrichtung', await question('Schön, dass du da bist.'));
-  check('Nach Löschen: Standardfarbe Neon', (await accent(page)) === '#b8f53a');
+  check('Nach Löschen: Farben bleiben (Vermillion)', (await accent(page)) === '#ff4c2b');
   await page.setInputFiles('input[type=file]', backupPath);
   await page.waitForSelector('dialog[open] >> text=Backup wiederherstellen?');
   await page.click('dialog[open] >> button:has-text("Wiederherstellen")');
@@ -729,7 +730,6 @@ function dayInFuture(days) {
   await page.click('.tabbar >> text=Profil');
   check('Angaben sind zurück', await visible(page, 'text=Hauptziel Muskelaufbau, dazu Abnehmen'));
   check('Eigene und ausgeblendete Sprüche sind zurück', await page.isVisible('.row:has-text("1 eigene · 1 ausgeblendet")'));
-  check('Farbe ist zurück (Rot)', (await accent(page)) === '#ff4b3e');
   await page.click('.tabbar >> text=Training');
   check('Trainingsverlauf ist zurück (5 Einheiten)', await count(page, '.history-row', 5));
   check('Trainingsplan ist zurück', await visible(page, '.week-meta:has-text("Woche 1 von 28")'));

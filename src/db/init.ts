@@ -1,10 +1,9 @@
-import { DEFAULT_ACCENT, DEFAULT_BACKUP_REMINDER_DAYS } from '../config/app';
+import { DEFAULT_BACKUP_REMINDER_DAYS } from '../config/app';
 import { META_ACTIVE_PROFILE, META_FIRST_START, type FitnessDB, type Settings } from './db';
 
 export function defaultSettings(profileId: string): Settings {
   return {
     profileId,
-    accent: DEFAULT_ACCENT,
     backupReminderDays: DEFAULT_BACKUP_REMINDER_DAYS,
   };
 }

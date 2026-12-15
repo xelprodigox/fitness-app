@@ -15,8 +15,10 @@ Sicherung über eine Backup-Datei (ZIP), die man selbst exportiert und importier
 - React + TypeScript + Vite, `vite-plugin-pwa` (Offline, installierbar)
 - Dexie.js (IndexedDB), `fflate` (ZIP für Backups), `react-router` (Hash-Routing), `lucide-react` (Symbole)
 - Schrift: Archivo (variabel, lokal eingebunden, keine externen Anfragen)
-- Design (ab 1.1.0): dunkler Nachthimmel, Karten, Ringe für die Kennzahlen. Farben mit Bedeutung:
-  Blau `--c-train` = Training, Grün/Gelb/Rot `--c-good/--c-mid/--c-low` = Befinden, `--accent` = Aktionen und Level
+- Design (ab 1.1.0): dunkler Grund, Karten, Ringe für die Kennzahlen. Ab 2.1.0 feste Farben: Midnight Black `--bg` #080F1B,
+  Azure Blue `--c-train` #329DD2 = Training, Vermillion Orange `--accent` #FF4C2B = Aktionen und Level,
+  Grün/Gelb/Rot `--c-good/--c-mid/--c-low` = Befinden. Kompakte Schrift (Fließtext 15 px, Beschriftungen 11 px in
+  Großbuchstaben mit 10 % Abstand); Eingabefelder bleiben bei 16 px, damit Safari nicht hineinzoomt
   (alles in `src/styles/tokens.css`). Große Uhren nutzen die schmalere Schriftbreite `--stretch-timer`.
 - Sicherheitsregel (CSP) im Build: `connect-src 'self'` – die App kann keine Daten an fremde Server senden
 - Hosting: GitHub Pages über GitHub Actions (`.github/workflows/deploy.yml`)
@@ -40,7 +42,7 @@ APP_URL=http://localhost:4173/fitness-app/ node scripts/smoke-test.cjs
 
 ```
 src/
-  config/app.ts        App-Name, Akzentfarben, Standardwerte
+  config/app.ts        App-Name, Standardwerte
   db/db.ts             Datenbank-Schema (Dexie) + Regeln für die Datenstruktur
   db/init.ts           Profil/Einstellungen beim Start sicherstellen
   db/backup.ts         Backup: Export/Import aller Tabellen inkl. Blobs (Fotos)
@@ -114,4 +116,5 @@ Datenbank-Versionen: 1 = `meta`, `profiles`, `settings` · 2 = `workouts`, `exer
 | 8 | Feinschliff, Abschlusstest | fertig (Version 1.0.0) |
 | – | Neues Design im Stil von Fitness-Trackern | fertig (Version 1.1.0) |
 | – | Trainingspläne mit Schwerpunkt, Übungswahl, mehrere Pläne | fertig (Version 1.2.0) |
-| – | Fester Plan „Sommer 2027 – Brust & Arme“ aus dem Plan-Dokument (ersetzt Baukasten und Schwerpunkt-Pläne) | fertig (Version 2.0.0), wartet auf Freigabe |
+| – | Fester Plan „Sommer 2027 – Brust & Arme“ aus dem Plan-Dokument (ersetzt Baukasten und Schwerpunkt-Pläne) | fertig (Version 2.0.0) |
+| – | Feste Farben (Midnight Black, Azure Blue, Vermillion Orange) und kompaktere Schrift | fertig (Version 2.1.0), wartet auf Freigabe |

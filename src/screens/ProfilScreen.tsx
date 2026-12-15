@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Check, ChevronRight } from 'lucide-react';
-import { ACCENTS, APP_NAME, type AccentId } from '../config/app';
+import { ChevronRight } from 'lucide-react';
+import { APP_NAME } from '../config/app';
 import { db } from '../db/db';
 import { useApp } from '../hooks/useApp';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -22,8 +22,6 @@ export function ProfilScreen() {
   useEffect(() => {
     void getStorageStatus().then(setStorage);
   }, []);
-
-  const chooseAccent = (accent: AccentId) => void db.settings.update(profileId, { accent });
 
   const chooseSound = (on: boolean) => {
     unlockAudio();
@@ -93,32 +91,6 @@ export function ProfilScreen() {
             </span>
             <ChevronRight className="row-chevron" aria-hidden="true" />
           </Link>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="accent-title">
-        <h2 id="accent-title" className="section-title">
-          Akzentfarbe
-        </h2>
-        <p className="section-text">Such dir aus, welche Farbe dich anspringt. Du kannst sie jederzeit wechseln.</p>
-        <div className="swatches" role="radiogroup" aria-labelledby="accent-title">
-          {(Object.keys(ACCENTS) as AccentId[]).map((id) => {
-            const selected = settings.accent === id;
-            return (
-              <button
-                key={id}
-                className="swatch"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => chooseAccent(id)}
-              >
-                <span className="swatch-chip" style={{ background: ACCENTS[id].color }} aria-hidden="true">
-                  {selected && <Check size={24} strokeWidth={3} />}
-                </span>
-                <span className="swatch-name">{ACCENTS[id].label}</span>
-              </button>
-            );
-          })}
         </div>
       </section>
 
